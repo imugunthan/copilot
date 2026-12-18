@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-18T09:59:40+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-18T10:03:13+00:00. Do not edit by hand; run `task_status.py report`.
 
-**0 of 183 tasks done (0%).** 182 todo, 1 in progress, 0 blocked, 0 done.
+**1 of 183 tasks done (0%).** 181 todo, 1 in progress, 0 blocked, 1 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 0 / 12 | 1 | 0 | 11 | open |
+| 0 | Setup | 1 / 12 | 1 | 0 | 10 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -36,12 +36,12 @@ Generated from `plan/task-status.json` at 2026-12-18T09:59:40+00:00. Do not edit
 | P0-DEV-02 | Add the Makefile and the seed command stub | infra | todo | P0-DEV-01 |  |
 | P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | todo | P0-REPO-03 |  |
 
-### repo (0 / 4)
+### repo (1 / 4)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
-| P0-REPO-01 | Scaffold the monorepo from the handover pack | infra | in progress |  | 2026-12-18 09:59 |
-| P0-REPO-02 | Add AGENTS.md, CLAUDE.md pointer and the PR template | infra | todo | P0-REPO-01 |  |
+| P0-REPO-01 | Scaffold the monorepo from the handover pack | infra | done |  | 2026-12-18 10:03 |
+| P0-REPO-02 | Add AGENTS.md, CLAUDE.md pointer and the PR template | infra | in progress | P0-REPO-01 | 2026-12-18 10:03 |
 | P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | backend | todo | P0-REPO-01 |  |
 | P0-REPO-04 | Create the empty Vite web app toolchain | infra | todo | P0-REPO-01 |  |
 
@@ -402,6 +402,8 @@ Generated from `plan/task-status.json` at 2026-12-18T09:59:40+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 10:03 | P0-REPO-02 | todo → in_progress | codex |  |
+| 2026-12-18 10:03 | P0-REPO-01 | in_progress → done | codex | Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request. |
 | 2026-12-18 09:59 | P0-REPO-01 | todo → in_progress | codex |  |
 | 2026-12-18 09:58 |  |  → plan synced to version 2 |  | 0 tasks added |
 | 2026-12-18 09:09 |  |  → plan initialised |  | 183 tasks |

@@ -176,15 +176,23 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-03-create-the-empty-alembic-baseline-with-the-three-extensions.feature"
     },
     "P0-REPO-01": {
-      "status": "in_progress",
+      "status": "done",
       "agent": "codex",
       "started_at": "2026-12-18T09:59:40+00:00",
-      "completed_at": null,
-      "commit": null,
+      "completed_at": "2026-12-18T10:03:13+00:00",
+      "commit": "0566df978745c196a716d89da1c3c55e7d614293",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:03:13+00:00",
+          "text": "Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request."
+        }
+      ],
       "title": "Scaffold the monorepo from the handover pack",
       "phase": 0,
       "module": "repo",
@@ -195,9 +203,9 @@
       "file": "plan/tasks/phase-0-setup/P0-REPO-01-scaffold-the-monorepo-from-the-handover-pack.feature"
     },
     "P0-REPO-02": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
+      "status": "in_progress",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:03:13+00:00",
       "completed_at": null,
       "commit": null,
       "pr": null,
@@ -4102,7 +4110,23 @@
       "to": "in_progress",
       "agent": "codex",
       "note": null
+    },
+    {
+      "at": "2026-12-18T10:03:13+00:00",
+      "task": "P0-REPO-01",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request."
+    },
+    {
+      "at": "2026-12-18T10:03:13+00:00",
+      "task": "P0-REPO-02",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
     }
   ],
-  "updated_at": "2026-12-18T09:59:40+00:00"
+  "updated_at": "2026-12-18T10:03:13+00:00"
 }
