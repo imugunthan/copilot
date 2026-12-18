@@ -232,15 +232,27 @@
       "file": "plan/tasks/phase-0-setup/P0-REPO-02-add-agents-md-claude-md-pointer-and-the-pr-template.feature"
     },
     "P0-REPO-03": {
-      "status": "blocked",
+      "status": "done",
       "agent": "codex",
       "started_at": "2026-12-18T10:05:23+00:00",
-      "completed_at": null,
-      "commit": null,
+      "completed_at": "2026-12-18T10:24:51+00:00",
+      "commit": "f5f8a7d29396cb54a2d9cf0ff392157224a14810",
       "pr": null,
-      "tests": null,
-      "blocked_reason": "Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending.",
-      "notes": [],
+      "tests": {
+        "passed": 6,
+        "failed": 0
+      },
+      "blocked_reason": null,
+      "notes": [
+        {
+          "at": "2026-12-18T10:24:51+00:00",
+          "text": "Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage."
+        },
+        {
+          "at": "2026-12-18T10:24:51+00:00",
+          "text": "Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred."
+        }
+      ],
       "title": "Create the empty FastAPI app with a health check and sanity test",
       "phase": 0,
       "module": "repo",
@@ -4183,7 +4195,23 @@
       "to": "done",
       "agent": "codex",
       "note": "Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-18T10:24:51+00:00",
+      "task": "P0-REPO-03",
+      "from": "blocked",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": "Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage."
+    },
+    {
+      "at": "2026-12-18T10:24:51+00:00",
+      "task": "P0-REPO-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred."
     }
   ],
-  "updated_at": "2026-12-18T10:15:49+00:00"
+  "updated_at": "2026-12-18T10:24:51+00:00"
 }
