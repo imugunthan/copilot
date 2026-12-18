@@ -1,20 +1,26 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-18T10:03:51+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-18T10:07:46+00:00. Do not edit by hand; run `task_status.py report`.
 
-**2 of 183 tasks done (1%).** 181 todo, 0 in progress, 0 blocked, 2 done.
+**2 of 183 tasks done (1%).** 180 todo, 0 in progress, 1 blocked, 2 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 2 / 12 | 0 | 0 | 10 | open |
+| 0 | Setup | 2 / 12 | 0 | 1 | 9 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
 | 4 | Engineering artifacts and tasks | 0 / 28 | 0 | 0 | 28 | open |
 | 5 | Change and traceability | 0 / 20 | 0 | 0 | 20 | open |
 | 6 | Hardening and release | 0 / 14 | 0 | 0 | 14 | open |
+
+## Blocked
+
+| Task | Title | Reason |
+| --- | --- | --- |
+| P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending. |
 
 ## Phase 0 · Setup
 
@@ -42,7 +48,7 @@ Generated from `plan/task-status.json` at 2026-12-18T10:03:51+00:00. Do not edit
 | --- | --- | --- | --- | --- | --- |
 | P0-REPO-01 | Scaffold the monorepo from the handover pack | infra | done |  | 2026-12-18 10:03 |
 | P0-REPO-02 | Add AGENTS.md, CLAUDE.md pointer and the PR template | infra | done | P0-REPO-01 | 2026-12-18 10:03 |
-| P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | backend | todo | P0-REPO-01 |  |
+| P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | backend | blocked | P0-REPO-01 | 2026-12-18 10:05 |
 | P0-REPO-04 | Create the empty Vite web app toolchain | infra | todo | P0-REPO-01 |  |
 
 ## Phase 1 · Foundation
@@ -402,6 +408,8 @@ Generated from `plan/task-status.json` at 2026-12-18T10:03:51+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 10:07 | P0-REPO-03 | in_progress → blocked | codex | Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending. |
+| 2026-12-18 10:05 | P0-REPO-03 | todo → in_progress | codex |  |
 | 2026-12-18 10:03 | P0-REPO-02 | in_progress → done | codex | Locally complete on the scaffold branch stack. PR review and merge deferred by request. |
 | 2026-12-18 10:03 | P0-REPO-02 | todo → in_progress | codex |  |
 | 2026-12-18 10:03 | P0-REPO-01 | in_progress → done | codex | Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request. |

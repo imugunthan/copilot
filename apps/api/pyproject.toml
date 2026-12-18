@@ -84,6 +84,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = [
   "unit: fast tests, no network or containers",
   "integration: needs docker compose services",

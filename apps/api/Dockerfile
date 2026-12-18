@@ -27,8 +27,10 @@ COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.
 COPY --from=deps /usr/local/bin /usr/local/bin
 COPY --chown=copilot:copilot app ./app
 COPY --chown=copilot:copilot packages ./packages
-COPY --chown=copilot:copilot migrations ./migrations
-COPY --chown=copilot:copilot alembic.ini ./
+# The migration files are added by the database baseline task.
+RUN --mount=type=bind,source=.,target=/src \
+    if [ -d /src/migrations ]; then cp -R /src/migrations ./; fi \
+ && if [ -f /src/alembic.ini ]; then cp /src/alembic.ini ./; fi
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
