@@ -13,6 +13,10 @@ RUN apt-get update \
 WORKDIR /app
 
 FROM base AS deps
+# Some locked dependencies are built from source on Linux ARM64.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential cmake pkg-config \
+ && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
 COPY requirements.lock ./
 RUN uv pip install --system --no-deps -r requirements.lock
