@@ -1,0 +1,4137 @@
+{
+  "info": {
+    "_postman_id": "e6e6e07b-e131-5a1e-8e17-4ba10707c294",
+    "name": "Engineering Co-Pilot API v1",
+    "description": "Generated from api/openapi.yaml. Sign in first (Auth \u2192 Email a sign-in link, open Mailpit at http://localhost:8025, then Auth \u2192 Sign in with an emailed link with the token). That request stores csrfToken, userId and workspaceId. Create a project next; later requests reuse the IDs saved in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "id": "73dadd3e-4fca-5697-b8c8-34671bdb824a",
+          "name": "Start OIDC sign-in",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/oidc/{{idp}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "oidc",
+                "{{idp}}",
+                "start"
+              ]
+            },
+            "description": "Redirects to Google or Microsoft with state and PKCE."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 302', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f3bfe93e-32d0-52ee-91b9-a156152460a4",
+          "name": "Finish OIDC sign-in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/oidc/callback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "oidc",
+                "callback"
+              ]
+            },
+            "description": "Sets the access and refresh cookies.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Session has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'csrfToken'));",
+                  "const s = pm.response.json(); pm.environment.set('csrfToken', s.csrfToken); pm.environment.set('userId', s.user.id); if (s.memberships?.length) pm.environment.set('workspaceId', s.memberships[0].workspaceId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2b3d7d80-82fb-5196-b43d-6034e73a86b1",
+          "name": "Email a sign-in link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/magic-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "magic-link"
+              ]
+            },
+            "description": "Email a sign-in link",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"mugunthan@reckonsys.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aaae92cc-6097-5089-80dd-57adafbab8e1",
+          "name": "Sign in with an emailed link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/magic-link/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "magic-link",
+                "verify"
+              ]
+            },
+            "description": "Sign in with an emailed link",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Session has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'csrfToken'));",
+                  "const s = pm.response.json(); pm.environment.set('csrfToken', s.csrfToken); pm.environment.set('userId', s.user.id); if (s.memberships?.length) pm.environment.set('workspaceId', s.memberships[0].workspaceId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1bf15c99-2a68-5ba6-85ce-a3e8988aa3ab",
+          "name": "Rotate the refresh token and issue a new access token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            },
+            "description": "Rotate the refresh token and issue a new access token"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Session has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'csrfToken'));",
+                  "const s = pm.response.json(); pm.environment.set('csrfToken', s.csrfToken); pm.environment.set('userId', s.user.id); if (s.memberships?.length) pm.environment.set('workspaceId', s.memberships[0].workspaceId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1bbf9528-638c-59aa-9b8a-7eee3f995bfd",
+          "name": "Issue an access token for another workspace the user belongs to",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/switch-workspace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "switch-workspace"
+              ]
+            },
+            "description": "Issue an access token for another workspace the user belongs to",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workspaceId\": \"{{workspaceId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Session has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'csrfToken'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5c4ad7af-cb4c-5c57-a6c1-29e2551410ee",
+          "name": "Sign out and revoke the refresh token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Sign out and revoke the refresh token"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "59a52737-03de-5fbb-b29f-93f1f667a867",
+          "name": "Current user and memberships",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me"
+              ]
+            },
+            "description": "Current user and memberships"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Session has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'csrfToken'));",
+                  "const s = pm.response.json(); pm.environment.set('csrfToken', s.csrfToken); pm.environment.set('userId', s.user.id); if (s.memberships?.length) pm.environment.set('workspaceId', s.memberships[0].workspaceId);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Workspaces",
+      "item": [
+        {
+          "id": "3f013c9f-009a-51bd-818f-a86209b57d58",
+          "name": "Get a workspace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}"
+              ]
+            },
+            "description": "Get a workspace"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Workspace has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bae1d039-76b2-5847-8804-8f0914f7153f",
+          "name": "Rename a workspace",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}"
+              ]
+            },
+            "description": "Rename a workspace Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Workspace has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "eb520511-f746-5efb-98ae-484d6563be14",
+          "name": "List workspace members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List workspace members"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('MemberPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "773a2f20-8a46-5a6f-8996-7b2fc2a7582a",
+          "name": "Invite a member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}",
+                "members"
+              ]
+            },
+            "description": "Invite a member Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"karthik@reckonsys.com\",\n  \"role\": \"member\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Member has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'role'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2a260ee-848b-5e63-a742-10094c82d663",
+          "name": "Change a member role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}/members/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}",
+                "members",
+                "{{userId}}"
+              ]
+            },
+            "description": "The last admin cannot be demoted (409). Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Member has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'role'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "64c00107-edfc-5bde-bd0d-8225ed783d9e",
+          "name": "Remove a member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workspaces/{{workspaceId}}/members/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workspaces",
+                "{{workspaceId}}",
+                "members",
+                "{{userId}}"
+              ]
+            },
+            "description": "Remove a member Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "id": "ef76b4b9-c198-56cc-9172-d2bbf3f8db9f",
+          "name": "List projects in the workspace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "stage",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List projects in the workspace"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ProjectPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6391ec2f-57fb-5343-be4e-3f770d84cd30",
+          "name": "Create a project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            },
+            "description": "Create a project",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Trackonomy staffing\",\n  \"client\": \"Trackonomy\",\n  \"productOwnerId\": \"{{userId}}\",\n  \"techLeadId\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Project has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'stage'));",
+                  "const b = pm.response.json(); pm.environment.set('projectId', b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e9df5d49-fdc0-5dfb-a859-08ac0dcb921e",
+          "name": "Get a project",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "Get a project"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Project has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'stage'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "607ae7ec-8bf0-578c-b523-efc8bc810de5",
+          "name": "Update a project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "Update a project Allowed: product owner, workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Project has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'stage'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7da5eb19-258f-5d81-8ad3-2ea95bff4efe",
+          "name": "Stage progress, open items and activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "overview"
+              ]
+            },
+            "description": "Stage progress, open items and activity"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Overview has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('project', 'stages'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "17203f9f-6ab5-56db-a867-861b3b35c3d3",
+          "name": "List project members and roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "members"
+              ]
+            },
+            "description": "List project members and roles"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5145218-6246-521e-a84e-9225e99440bb",
+          "name": "Add a member or change their project role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/members/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "members",
+                "{{userId}}"
+              ]
+            },
+            "description": "Add a member or change their project role Allowed: product owner, workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ProjectMember has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('user', 'role'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sources",
+      "item": [
+        {
+          "id": "21a56322-7212-5b8d-a6ff-1b0fcd591eb9",
+          "name": "List sources",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/sources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "sources"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List sources"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('SourcePage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "91d43f89-8c2d-5733-b508-43382e3ea386",
+          "name": "Get a presigned upload URL (sources and prototypes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/uploads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "uploads"
+              ]
+            },
+            "description": "Get a presigned upload URL (sources and prototypes)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileName\": \"Trackonomy_RFP_v2.pdf\",\n  \"contentType\": \"application/pdf\",\n  \"sizeBytes\": 2480113\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('UploadTicket has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('uploadId', 'uploadUrl'));",
+                  "const b = pm.response.json(); pm.environment.set('uploadId', b.uploadId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cf2f9c23-fda4-558a-beaa-b49b3ddf0ac1",
+          "name": "Register an uploaded file or link a repository; starts indexing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/sources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "sources"
+              ]
+            },
+            "description": "Register an uploaded file or link a repository; starts indexing Allowed: product owner, tech lead.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"document\",\n  \"uploadId\": \"{{uploadId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('SourceAccepted has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('source', 'job'));",
+                  "const b = pm.response.json(); pm.environment.set('sourceId', b.source?.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acbfc07f-ecb3-51e0-b29f-f606fbddf7f4",
+          "name": "Get a source",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sources/{{sourceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sources",
+                "{{sourceId}}"
+              ]
+            },
+            "description": "Get a source"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Source has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'name', 'status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4607352a-234a-5db2-933b-ac7089e9c46c",
+          "name": "Remove a source; returns outputs that become stale",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sources/{{sourceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sources",
+                "{{sourceId}}"
+              ]
+            },
+            "description": "Remove a source; returns outputs that become stale Allowed: product owner, tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('SourceRemoved has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('sourceId', 'staleOutputs'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "id": "3b0b3bee-a4aa-5c6c-b67d-59f501f9eeb5",
+          "name": "List open questions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "questions"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List open questions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('QuestionPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9304514b-34ec-58d5-8ed2-d6026d6dfe82",
+          "name": "Answer a question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/questions/{{questionId}}/answer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "questions",
+                "{{questionId}}",
+                "answer"
+              ]
+            },
+            "description": "Answer a question",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answer\": \"A delivery manager approves the escalation before it is sent.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Question has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'text', 'status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ff334373-86fe-54aa-9a5e-2687d3b00099",
+          "name": "Defer a question with a reason",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/questions/{{questionId}}/defer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "questions",
+                "{{questionId}}",
+                "defer"
+              ]
+            },
+            "description": "Defer a question with a reason",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Client to confirm in the next workshop.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Question has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'text', 'status'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chat sessions",
+      "item": [
+        {
+          "id": "62ca5461-acff-5ec1-afb9-a2caf0412db5",
+          "name": "Open a clarification or decision session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "sessions"
+              ]
+            },
+            "description": "Returns 409 if an open session already exists for the same document; the body then carries the existing session ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"spec_pack\",\n  \"documentType\": \"tdd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChatSession has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status'));",
+                  "const b = pm.response.json(); pm.environment.set('sessionId', b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4271bdb3-7ddf-51af-a049-bf8cad658eea",
+          "name": "Get a session with its turns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{sessionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{sessionId}}"
+              ]
+            },
+            "description": "Get a session with its turns"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChatSession has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8849d17d-9a42-5d8d-906b-d4137df36c5e",
+          "name": "Send a user turn; the assistant reply streams",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{sessionId}}/turns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{sessionId}}",
+                "turns"
+              ]
+            },
+            "description": "Send a user turn; the assistant reply streams",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Use the escalation service state machine.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('TurnAccepted has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('turnId', 'streamUrl'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9ae14c9c-caa5-527f-9296-5ef8dc89984e",
+          "name": "Server-sent events for assistant tokens, options and decisions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{sessionId}}/stream",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{sessionId}}",
+                "stream"
+              ]
+            },
+            "description": "Events: `token` (text delta), `options` (choices to show as buttons), `decision` (a Decision proposed or recorded), `done`, `error`. Reconnect with `Last-Event-ID`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "938e83e3-479e-570c-ab05-0cb5c3eaa5eb",
+          "name": "Close a session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{sessionId}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{sessionId}}",
+                "close"
+              ]
+            },
+            "description": "409 while blocking decisions are open."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChatSession has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2c628d78-600a-50b4-bc2b-28a31f6983a8",
+          "name": "Decisions recorded in a session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{sessionId}}/decisions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{sessionId}}",
+                "decisions"
+              ]
+            },
+            "description": "Decisions recorded in a session"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fcb27022-5ac7-5157-b7f0-008edbdcd0ae",
+          "name": "Decide or defer a decision",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/decisions/{{decisionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "decisions",
+                "{{decisionId}}"
+              ]
+            },
+            "description": "Decide or defer a decision Allowed: tech lead for Spec Pack sessions.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"choice\": \"Escalation service state machine\",\n  \"reason\": \"Owned by our team; no shared release.\",\n  \"status\": \"decided\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Decision has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'question', 'status'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Requirements",
+      "item": [
+        {
+          "id": "61e58dfe-9316-5ef0-a0ad-fa25894d4679",
+          "name": "Requirement register",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/requirements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "requirements"
+              ],
+              "query": [
+                {
+                  "key": "module",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "priority",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Requirement register"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('RequirementPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0d822338-79ec-5403-b81c-1a9808d7ed08",
+          "name": "One requirement with its trace and history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/requirements/{{code}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "requirements",
+                "{{code}}"
+              ]
+            },
+            "description": "One requirement with its trace and history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Requirement has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'statement', 'priority', 'status'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "id": "a46f74c0-cfd5-52da-a68d-8970ea140374",
+          "name": "PD and Spec Pack documents with status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "documents"
+              ]
+            },
+            "description": "PD and Spec Pack documents with status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d3ab3438-8d57-5572-9c24-ff4fb683ed8f",
+          "name": "Generate a new version",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "generate"
+              ]
+            },
+            "description": "409 when the document\u2019s session has open blocking decisions; the problem lists them."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));",
+                  "const b = pm.response.json(); pm.environment.set('jobId', b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aa420e4b-c594-5f24-a518-77c48f5a7429",
+          "name": "All versions, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "versions"
+              ]
+            },
+            "description": "All versions, newest first"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b13e885e-bbfc-5bd0-a64e-7fb93939bdc5",
+          "name": "One version with Markdown content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/versions/{{versionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "versions",
+                "{{versionId}}"
+              ]
+            },
+            "description": "One version with Markdown content"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8ce5b900-1749-5498-ae45-b05351875961",
+          "name": "Line diff of two versions of the same document",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/versions/{{versionId}}/compare/{{baseVersionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "versions",
+                "{{versionId}}",
+                "compare",
+                "{{baseVersionId}}"
+              ]
+            },
+            "description": "Line diff of two versions of the same document"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('VersionCompare has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('version', 'base', 'hunks'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "eea4e58a-3bbf-54b7-8177-7ad977845785",
+          "name": "Approve and lock a version",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/versions/{{versionId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "versions",
+                "{{versionId}}",
+                "approve"
+              ]
+            },
+            "description": "Approve and lock a version Allowed: document owner (product owner for PD, tech lead for Spec Pack)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5623bb8b-df2d-5946-8906-aba89388cf25",
+          "name": "Export as Markdown, DOCX or PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documents/{{documentId}}/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "export"
+              ]
+            },
+            "description": "Export as Markdown, DOCX or PDF",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"by_capability\",\n  \"format\": \"docx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spec Pack",
+      "item": [
+        {
+          "id": "887289a2-1a50-53f1-a6a0-9cb29635b09c",
+          "name": "Current revision, documents, manifest and slice readiness",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/spec-pack",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "spec-pack"
+              ]
+            },
+            "description": "Current revision, documents, manifest and slice readiness"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('SpecPack has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('revision', 'status', 'documents'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "749b098e-6334-55a4-9dae-2061db623238",
+          "name": "Generate the next Spec Pack revision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/spec-pack/revisions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "spec-pack",
+                "revisions"
+              ]
+            },
+            "description": "Generate the next Spec Pack revision Allowed: tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c78797a2-ec46-52d8-879d-2f26994bb291",
+          "name": "Publish a Spec Pack revision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/spec-pack-revisions/{{revisionId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "spec-pack-revisions",
+                "{{revisionId}}",
+                "approve"
+              ]
+            },
+            "description": "Publish a Spec Pack revision Allowed: tech lead and product owner."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('SpecPack has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('revision', 'status', 'documents'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UX Prototype",
+      "item": [
+        {
+          "id": "fc971aae-7ffd-5604-bc55-5d0cc4a1e455",
+          "name": "Current prototype version",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/prototype",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "prototype"
+              ]
+            },
+            "description": "Current prototype version"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Prototype has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'version', 'renderUrl'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba638560-d28c-570e-b606-b99fcee3c9ec",
+          "name": "Add a prototype link or a new HTML version",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/prototype",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "prototype"
+              ]
+            },
+            "description": "Add a prototype link or a new HTML version Allowed: product owner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"link\",\n  \"url\": \"https://prototype.example.com/trackonomy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Prototype has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'version', 'renderUrl'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8362ea58-21d6-5c5f-9aa3-7e4a186a56dc",
+          "name": "Create a signed share link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/prototype/share",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "prototype",
+                "share"
+              ]
+            },
+            "description": "Create a signed share link",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"audience\": \"workspace\",\n  \"expiresInDays\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ShareLink has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('url', 'audience'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Engineering artifacts",
+      "item": [
+        {
+          "id": "605424c6-720a-5bd8-962e-a3661912d86f",
+          "name": "The 17 artifacts with status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/artifacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "artifacts"
+              ]
+            },
+            "description": "The 17 artifacts with status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0441fa85-03fc-5a80-8e8a-006a18919e63",
+          "name": "Generate chosen or missing artifacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/artifacts/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "artifacts",
+                "generate"
+              ]
+            },
+            "description": "Generate chosen or missing artifacts Allowed: tech lead.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"missingOnly\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5c606d46-8126-5176-8951-46f93ff0f07f",
+          "name": "Versions of one artifact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/artifacts/{{artifactId}}/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artifacts",
+                "{{artifactId}}",
+                "versions"
+              ]
+            },
+            "description": "Versions of one artifact"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b49b113d-784f-5acf-b3d9-99bd90d800d4",
+          "name": "Regenerate one artifact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/artifacts/{{artifactId}}/regenerate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artifacts",
+                "{{artifactId}}",
+                "regenerate"
+              ]
+            },
+            "description": "Regenerate one artifact Allowed: tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7aba50e7-1613-5b58-b7b1-ea0cfd8dfeda",
+          "name": "Download every ready artifact as a zip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/artifacts.zip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "artifacts.zip"
+              ]
+            },
+            "description": "302 to a signed S3 URL valid for 15 minutes."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 302', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "id": "b424584e-9dca-5718-985a-133810e280c4",
+          "name": "Create tasks from the complete artifact set",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "tasks",
+                "generate"
+              ]
+            },
+            "description": "409 until all 17 artifacts are ready for the approved Spec Pack revision. Allowed: tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1ae41cfc-6e09-5c6b-986b-46d8cb8d6c03",
+          "name": "Tasks grouped by module or feature",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "group",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Tasks grouped by module or feature"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ac089832-cb2a-5b79-b46f-002c13bc9c43",
+          "name": "One task with tests and dependencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "One task with tests and dependencies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6dead156-ed47-520b-a6ec-1d177f06d9fc",
+          "name": "Send tasks to the coding agent queue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "tasks",
+                "send"
+              ]
+            },
+            "description": "Blocked tasks are skipped with a reason.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allReady\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('TaskSendResult has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('sent', 'skipped'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ef35b2c1-51c6-5b51-bc90-7219856a5c77",
+          "name": "Mark Done after review, or return to Ready",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "Mark Done after review, or return to Ready Allowed: module owner, tech lead.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\",\n  \"note\": \"Reviewed and merged.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Change requests",
+      "item": [
+        {
+          "id": "80367216-fa39-5f14-8f10-8fac60a47115",
+          "name": "Change requests, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/change-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "change-requests"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Change requests, newest first"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChangeRequestPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ecabccaf-816b-5c8d-9d90-acfc11435348",
+          "name": "Raise a change request; impact analysis starts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/change-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "change-requests"
+              ]
+            },
+            "description": "Raise a change request; impact analysis starts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Require approval before escalation\",\n  \"targetVersionId\": \"{{versionId}}\",\n  \"section\": \"PD-REQ-014\",\n  \"change\": \"A delivery manager approves before sending.\",\n  \"reason\": \"Stakeholder review\",\n  \"origin\": \"stakeholder\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChangeRequest has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'title', 'status'));",
+                  "const b = pm.response.json(); pm.environment.set('crId', b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8168fd88-04e7-55e9-b169-5f73835af316",
+          "name": "One change request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/change-requests/{{crId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "change-requests",
+                "{{crId}}"
+              ]
+            },
+            "description": "One change request"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChangeRequest has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'title', 'status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7ce4df28-53bd-50bd-a5e6-a8ce0d4ec529",
+          "name": "Impact on requirements, documents, artifacts, tasks and tests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/change-requests/{{crId}}/impact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "change-requests",
+                "{{crId}}",
+                "impact"
+              ]
+            },
+            "description": "409 while impact analysis is still running."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4a29126f-dc96-58e4-b278-b1e8252bc20b",
+          "name": "Approve, reject or defer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/change-requests/{{crId}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "change-requests",
+                "{{crId}}",
+                "decision"
+              ]
+            },
+            "description": "Approve, reject or defer Allowed: owners of affected documents.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approve\",\n  \"reason\": \"Escalations need sign-off.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('ChangeRequest has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'code', 'title', 'status'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Traceability",
+      "item": [
+        {
+          "id": "28f61672-021b-5275-b78b-c1289563198d",
+          "name": "Trace matrix",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/trace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "trace"
+              ],
+              "query": [
+                {
+                  "key": "gaps",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "impacted",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "module",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Trace matrix"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('TraceRowPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "item": [
+        {
+          "id": "0e10b3e4-9e7f-587d-828a-336b50a1e851",
+          "name": "Skills bound to document templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/skills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skills"
+              ]
+            },
+            "description": "Skills bound to document templates"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5f40cbfe-f569-5a14-91c5-4d64f2c6bfe9",
+          "name": "Create a skill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/skills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skills"
+              ]
+            },
+            "description": "Create a skill Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"pd-discovery\",\n  \"templateType\": \"clarification_chat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Skill has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'templateType'));",
+                  "const b = pm.response.json(); pm.environment.set('skillId', b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6f2933f-1e18-59b9-8b35-6e90169b282a",
+          "name": "A skill with its version history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/skills/{{skillId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skills",
+                "{{skillId}}"
+              ]
+            },
+            "description": "A skill with its version history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Skill has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'templateType'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "79aa9f3e-0c2e-5f14-b58b-715e2034c5b1",
+          "name": "Save a new version and make it active",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/skills/{{skillId}}/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skills",
+                "{{skillId}}",
+                "versions"
+              ]
+            },
+            "description": "Save a new version and make it active Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Skill has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'name', 'templateType'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c35f1d31-3258-56a4-9ac6-87f1fdef6d25",
+          "name": "Generate a sample from a project without saving",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/skills/{{skillId}}/test-run",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skills",
+                "{{skillId}}",
+                "test-run"
+              ]
+            },
+            "description": "Generate a sample from a project without saving Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202', () => pm.response.to.have.status(202));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LLM providers",
+      "item": [
+        {
+          "id": "90e8aaf6-9f4b-5202-9fc8-1f38ef587c37",
+          "name": "Providers and connection status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-providers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-providers"
+              ]
+            },
+            "description": "Providers and connection status Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b4c244e2-f9fb-54b3-85c1-ff9faddb7f84",
+          "name": "Test and save a provider key",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-providers/{{provider}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-providers",
+                "{{provider}}"
+              ]
+            },
+            "description": "The key is tested before it is stored and is never returned. Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apiKey\": \"{{providerKey}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('LlmProvider has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('provider', 'connected'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "61c7cd4e-5aa2-517e-add9-4462d6d61332",
+          "name": "Remove a provider key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-providers/{{provider}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-providers",
+                "{{provider}}"
+              ]
+            },
+            "description": "409 if the provider is the default or fallback for any task type. Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf2583fd-e949-53a9-9b67-108953a257da",
+          "name": "Test the saved key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-providers/{{provider}}/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-providers",
+                "{{provider}}",
+                "test"
+              ]
+            },
+            "description": "Test the saved key Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('LlmProvider has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('provider', 'connected'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "596cd752-8631-5963-b51e-8ada1339846c",
+          "name": "Default models, fallback, budget and data handling",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-settings"
+              ]
+            },
+            "description": "Default models, fallback, budget and data handling Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('LlmSettings has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('defaults'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0522d998-1bec-50f2-b05f-ec6cda8b1568",
+          "name": "Update model settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llm-settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llm-settings"
+              ]
+            },
+            "description": "Update model settings Allowed: workspace admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('LlmSettings has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('defaults'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "feaf7dcc-72ad-594b-935e-5e2c2a4d8fd0",
+          "name": "Token use and cost for a month",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usage"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Token use and cost for a month Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Usage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('month', 'rows'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "id": "9c2f6baa-f90d-5023-9592-8ef1e04eca8e",
+          "name": "Job status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Job status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('Job has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'kind', 'status', 'progress'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "deb0d121-41dc-5ea0-afdf-ddaf358e7e53",
+          "name": "Server-sent events with job progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/jobs/{{jobId}}/stream",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs",
+                "{{jobId}}",
+                "stream"
+              ]
+            },
+            "description": "Events: `progress`, `done`, `error`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Agent",
+      "item": [
+        {
+          "id": "950b0995-c24c-5a82-b500-7ae2ce3e83c7",
+          "name": "Agent tokens for a project",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/agent-tokens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "agent-tokens"
+              ]
+            },
+            "description": "Agent tokens for a project Allowed: tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0e48f2a0-cc78-56b7-804b-f05eee9f3949",
+          "name": "Create an agent token (shown once)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/agent-tokens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "agent-tokens"
+              ]
+            },
+            "description": "Create an agent token (shown once) Allowed: tech lead.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"claude-code-ci\",\n  \"expiresInDays\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('AgentTokenCreated has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('token'));",
+                  "pm.environment.set('agentToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c6699d60-af37-53bf-949a-688bb9a4b0a3",
+          "name": "Revoke an agent token",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agent-tokens/{{tokenId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agent-tokens",
+                "{{tokenId}}"
+              ]
+            },
+            "description": "Revoke an agent token Allowed: tech lead."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "423892a3-c122-54a6-b527-83e2a1d84bd2",
+          "name": "Task bundle for a coding agent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agent/tasks/{{taskCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agent",
+                "tasks",
+                "{{taskCode}}"
+              ],
+              "query": [
+                {
+                  "key": "pack",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "409 if the task is Blocked.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{agentToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('TaskBundle has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('task', 'specPack'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "19a22e39-3fc8-5c37-b843-87a4e9fd3807",
+          "name": "Report implementation status and test results",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agent/tasks/{{taskCode}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agent",
+                "tasks",
+                "{{taskCode}}",
+                "status"
+              ]
+            },
+            "description": "Report implementation status and test results",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{agentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"implemented\",\n  \"commitSha\": \"9f2c1ab\",\n  \"pullRequestUrl\": \"https://github.com/reckonsys/copilot/pull/142\",\n  \"tests\": {\n    \"passed\": 9,\n    \"failed\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "id": "94140f77-c051-5476-9353-f95134c43eb8",
+          "name": "Audit log for the workspace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/audit-events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit-events"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "since",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Audit log for the workspace Allowed: workspace admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON body', () => pm.response.to.be.json);",
+                  "pm.test('AuditEventPage has required fields', () => pm.expect(pm.response.json()).to.include.all.keys('items', 'pageInfo'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

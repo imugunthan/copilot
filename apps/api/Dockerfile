@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1.7
+# Engineering Co-Pilot · backend image (API and Celery workers share it; the command differs)
+
+FROM python:3.12-slim-bookworm AS base
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends pandoc git ca-certificates libmagic1 \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+
+FROM base AS deps
+COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
+COPY requirements.lock ./
+RUN uv pip install --system --no-deps -r requirements.lock
+
+FROM deps AS dev
+# Local development: source is bind-mounted by docker compose, uvicorn reloads on change.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+FROM base AS runtime
+RUN groupadd --system --gid 10001 copilot && useradd --system --uid 10001 --gid copilot --home /app copilot
+COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=deps /usr/local/bin /usr/local/bin
+COPY --chown=copilot:copilot app ./app
+COPY --chown=copilot:copilot packages ./packages
+COPY --chown=copilot:copilot migrations ./migrations
+COPY --chown=copilot:copilot alembic.ini ./
+USER 10001:10001
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+  CMD ["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).status == 200 else 1)"]
+# API (default). Workers override the command, e.g.:
+#   celery -A app.worker.celery_app worker -Q generate,artifacts --concurrency 4
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--workers", "2"]

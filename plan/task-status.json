@@ -176,9 +176,9 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-03-create-the-empty-alembic-baseline-with-the-three-extensions.feature"
     },
     "P0-REPO-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
+      "status": "in_progress",
+      "agent": "codex",
+      "started_at": "2026-12-18T09:59:40+00:00",
       "completed_at": null,
       "commit": null,
       "pr": null,
@@ -4094,7 +4094,15 @@
       "to": "plan synced to version 2",
       "agent": null,
       "note": "0 tasks added"
+    },
+    {
+      "at": "2026-12-18T09:59:40+00:00",
+      "task": "P0-REPO-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
     }
   ],
-  "updated_at": "2026-12-18T09:58:16+00:00"
+  "updated_at": "2026-12-18T09:59:40+00:00"
 }

@@ -1,0 +1,12 @@
+# Confirm these team slugs and grant them write access when configuring GitHub.
+/apps/api/**          @reckonsys/backend
+/apps/web/**          @reckonsys/frontend
+/api/openapi.yaml     @reckonsys/tech-leads @reckonsys/backend @reckonsys/frontend
+/apps/api/app/security/ @reckonsys/tech-leads
+/apps/api/migrations/ @reckonsys/tech-leads
+/migrations/          @reckonsys/tech-leads
+/packages/llm/        @reckonsys/tech-leads
+/infra/**             @reckonsys/tech-leads
+/.github/workflows/** @reckonsys/tech-leads
+/skills/**            @reckonsys/tech-leads
+/AGENTS.md            @reckonsys/tech-leads

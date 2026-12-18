@@ -1,0 +1,103 @@
+[project]
+name = "copilot-api"
+version = "1.0.0"
+description = "Engineering Co-Pilot API and workers"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  # Web
+  "fastapi==0.168.3",
+  "uvicorn[standard]==0.58.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "python-multipart==0.0.36",
+  "sse-starlette==4.0.1",
+  # Data
+  "sqlalchemy[asyncio]==2.1.10",
+  "asyncpg==0.32.0",
+  "alembic==1.20.1",
+  "pgvector==0.5.1",
+  "redis==8.2.1",
+  # Jobs
+  "celery[redis]==5.7.0",
+  # Auth and crypto
+  "pyjwt[crypto]==2.15.1",
+  "authlib==1.9.12",
+  "cryptography==51.0.1",
+  # LLM providers (wrapped by packages/llm, never called directly)
+  "anthropic==2.22.0",
+  "openai==3.73.0",
+  "google-genai==3.11.1",
+  # AWS
+  "boto3==1.45.3",
+  # Parsing and export
+  "pymupdf==2.2",
+  "python-docx==1.2.0",
+  "webvtt-py==0.9.0",
+  "tree-sitter==0.27.0",
+  "tree-sitter-language-pack==2.2.0",
+  "pypandoc==1.17",
+  "clamd==1.0.2",
+  # HTTP and observability
+  "httpx==0.29.0",
+  "structlog==26.1.0",
+  "opentelemetry-sdk==1.46.2",
+  "opentelemetry-instrumentation-fastapi==0.67b2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "factory-boy==3.3.3",
+  "respx==0.23.1",
+  "testcontainers[postgres,redis]==4.15.0",
+  "schemathesis==4.36.3",
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  "pip-audit==2.10.1",
+  "diff-cover==12.0.0",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "RUF", "PL", "SIM", "TID"]
+ignore = ["PLR0913"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"anthropic".msg = "Call LLMs through packages/llm (the gateway), never the SDK directly."
+"openai".msg = "Call LLMs through packages/llm (the gateway), never the SDK directly."
+"google.genai".msg = "Call LLMs through packages/llm (the gateway), never the SDK directly."
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+"packages/llm/**" = ["TID251"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+  "unit: fast tests, no network or containers",
+  "integration: needs docker compose services",
+  "contract: checks the API against api/openapi.yaml",
+  "flow_positive: expected behaviour",
+  "flow_negative: invalid input, missing rights, conflicts",
+  "flow_affected: behaviour of related modules after this change",
+]
+addopts = "--strict-markers -ra"
+
+[tool.coverage.run]
+branch = true
+source = ["app", "packages"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
