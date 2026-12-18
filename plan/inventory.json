@@ -1,0 +1,1125 @@
+{
+  "generated_at": "2026-12-18T08:51:47+00:00",
+  "pack": "/Users/mugunthan/Workspace/CreateX/AI-ECP/Engineering-CoPilot-Handover",
+  "sources": {
+    "pd": "docs/01-Product-Definition.md",
+    "prd": "docs/02-PRD.md",
+    "ux": "docs/07-UX-references.md",
+    "openapi": "engineering-artifacts/repo/api/openapi.yaml",
+    "schema": "engineering-artifacts/repo/db/schema.sql"
+  },
+  "requirements": [
+    {
+      "id": "CR-01",
+      "module": "Change requests",
+      "text": "Raise a change request against any approved document version",
+      "priority": "Must"
+    },
+    {
+      "id": "CR-02",
+      "module": "Change requests",
+      "text": "Show the impact on documents, artifacts, tasks and tests before approval",
+      "priority": "Must"
+    },
+    {
+      "id": "CR-03",
+      "module": "Change requests",
+      "text": "On approval, create new versions and mark affected tasks for rework",
+      "priority": "Must"
+    },
+    {
+      "id": "EA-01",
+      "module": "Engineering artifacts",
+      "text": "Generate the 17 artifacts from an approved Spec Pack version",
+      "priority": "Must"
+    },
+    {
+      "id": "EA-02",
+      "module": "Engineering artifacts",
+      "text": "Show each artifact rendered and as source; download one or all",
+      "priority": "Must"
+    },
+    {
+      "id": "EA-03",
+      "module": "Engineering artifacts",
+      "text": "Regenerate one artifact and keep its previous version",
+      "priority": "Should"
+    },
+    {
+      "id": "EA-04",
+      "module": "Engineering artifacts",
+      "text": "Allow task creation only when all 17 artifacts are ready",
+      "priority": "Must"
+    },
+    {
+      "id": "LLM-01",
+      "module": "LLM providers",
+      "text": "Admin adds keys for Anthropic Claude, OpenAI, Azure OpenAI and Google Gemini; keys are stored encrypted and never shown again",
+      "priority": "Must"
+    },
+    {
+      "id": "LLM-02",
+      "module": "LLM providers",
+      "text": "Set a default model per document type; test the connection",
+      "priority": "Should"
+    },
+    {
+      "id": "LLM-03",
+      "module": "LLM providers",
+      "text": "Show token usage and cost per project and per provider",
+      "priority": "Could"
+    },
+    {
+      "id": "PD-01",
+      "module": "Product Definition",
+      "text": "Generate opens a clarification chat with the PD skill; the LLM asks about gaps before it writes",
+      "priority": "Must"
+    },
+    {
+      "id": "PD-02",
+      "module": "Product Definition",
+      "text": "Generate the Human PD and the detailed AI PD from sources, answers and the chat",
+      "priority": "Must"
+    },
+    {
+      "id": "PD-03",
+      "module": "Product Definition",
+      "text": "Keep a requirement register: ID, module, statement, priority, status, source links",
+      "priority": "Must"
+    },
+    {
+      "id": "PD-04",
+      "module": "Product Definition",
+      "text": "Every requirement links to at least one source passage or chat answer",
+      "priority": "Must"
+    },
+    {
+      "id": "PD-05",
+      "module": "Product Definition",
+      "text": "Export the PD as one file or one file per capability (Markdown, DOCX, PDF)",
+      "priority": "Should"
+    },
+    {
+      "id": "PD-06",
+      "module": "Product Definition",
+      "text": "Approve the PD; approval locks that version and enables the next stage",
+      "priority": "Must"
+    },
+    {
+      "id": "SK-01",
+      "module": "Skills",
+      "text": "Define one versioned skill per document template",
+      "priority": "Must"
+    },
+    {
+      "id": "SK-02",
+      "module": "Skills",
+      "text": "Each session and generation uses the skill set for its document",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-01",
+      "module": "Spec Pack",
+      "text": "Run one decision session per document: PRD, TDD, ADR, product AI pipeline, engineering-agent pipeline, UX references",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-02",
+      "module": "Spec Pack",
+      "text": "Record each decision with options, choice, reason and owner in the decision log and the ADR",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-03",
+      "module": "Spec Pack",
+      "text": "Generate a document only after its session is closed",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-04",
+      "module": "Spec Pack",
+      "text": "Keep every version of every document and open any version in the viewer",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-05",
+      "module": "Spec Pack",
+      "text": "Compare two chosen versions side by side, rendered and as raw Markdown",
+      "priority": "Must"
+    },
+    {
+      "id": "SP-06",
+      "module": "Spec Pack",
+      "text": "Show a manifest of document versions, skills and models used",
+      "priority": "Should"
+    },
+    {
+      "id": "SRC-01",
+      "module": "Sources",
+      "text": "Upload requirement documents (PDF, DOCX, Markdown, TXT) and index their text by passage",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-02",
+      "module": "Sources",
+      "text": "Upload meeting notes and transcripts (TXT, VTT, DOCX) with speaker and time kept",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-03",
+      "module": "Sources",
+      "text": "Upload whiteboard photos; extract text and diagram structure with a vision model",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-04",
+      "module": "Sources",
+      "text": "Link a Git repository read-only (GitHub, GitLab, Bitbucket) and index its structure, APIs and data model",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-05",
+      "module": "Sources",
+      "text": "Extract open questions from sources, each citing the source passage that raised it",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-06",
+      "module": "Sources",
+      "text": "Answer one question, answer all in one chat, or defer a question with a reason",
+      "priority": "Must"
+    },
+    {
+      "id": "SRC-07",
+      "module": "Sources",
+      "text": "Remove a source after confirmation; mark outputs built from it as stale",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-01",
+      "module": "Tasks",
+      "text": "Create tasks by module and by feature, including related modules",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-02",
+      "module": "Tasks",
+      "text": "Each task lists the artifacts it builds on, its dependencies and the modules it affects",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-03",
+      "module": "Tasks",
+      "text": "Each task carries unit tests for positive, negative and affected flows",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-04",
+      "module": "Tasks",
+      "text": "Each task carries integration tests that run once its APIs are integrated",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-05",
+      "module": "Tasks",
+      "text": "Task status: Blocked, Ready, With agent, Implemented, Done",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-06",
+      "module": "Tasks",
+      "text": "Send ready tasks to a coding agent; give a pull command per task",
+      "priority": "Must"
+    },
+    {
+      "id": "TK-07",
+      "module": "Tasks",
+      "text": "Export tasks to CSV, Jira or Linear",
+      "priority": "Could"
+    },
+    {
+      "id": "TR-01",
+      "module": "Traceability",
+      "text": "Trace source to requirement, document section, artifact, task and test",
+      "priority": "Must"
+    },
+    {
+      "id": "TR-02",
+      "module": "Traceability",
+      "text": "Flag requirements with no task or no test",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-01",
+      "module": "UX Prototype",
+      "text": "Add a prototype by URL and render it inside the app",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-02",
+      "module": "UX Prototype",
+      "text": "Upload an HTML prototype and render it in a sandbox",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-03",
+      "module": "UX Prototype",
+      "text": "Switch desktop, tablet and mobile width; open full screen",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-04",
+      "module": "UX Prototype",
+      "text": "Share a view link with project members",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-05",
+      "module": "UX Prototype",
+      "text": "Use the prototype’s screens and flows as input to Spec Pack generation",
+      "priority": "Must"
+    }
+  ],
+  "nfrs": [
+    {
+      "id": "NFR-01",
+      "area": "Tenancy",
+      "text": "Every row carries a workspace ID; Postgres row-level security blocks cross-workspace reads. Files sit under a per-workspace storage prefix"
+    },
+    {
+      "id": "NFR-02",
+      "area": "Secrets",
+      "text": "LLM keys and Git tokens are encrypted with a per-workspace data key (envelope encryption, cloud KMS). Keys are write-only in the UI"
+    },
+    {
+      "id": "NFR-03",
+      "area": "Data use",
+      "text": "Client sources are sent only to the providers the workspace admin enabled. No source is used to train models; providers are called with zero-retention settings where offered"
+    },
+    {
+      "id": "NFR-04",
+      "area": "Access",
+      "text": "SSO with OIDC (Google, Microsoft) plus email sign-in; role-based access per workspace and per project"
+    },
+    {
+      "id": "NFR-05",
+      "area": "Audit",
+      "text": "Every approval, generation, change request, key change and export is logged with user, time, document version, skill version and model"
+    },
+    {
+      "id": "NFR-06",
+      "area": "Versioning",
+      "text": "Documents, artifacts, skills and tasks are append-only versions; nothing approved is edited in place"
+    },
+    {
+      "id": "NFR-07",
+      "area": "Performance",
+      "text": "Screens load in under 2 s at the 95th percentile. Long jobs (generation, indexing) run in the background and stream progress"
+    },
+    {
+      "id": "NFR-08",
+      "area": "Generation time",
+      "text": "A Spec Pack document is generated in under 3 minutes; the full artifact set in under 15 minutes"
+    },
+    {
+      "id": "NFR-09",
+      "area": "Reliability",
+      "text": "A failed LLM call retries with backoff and can fall back to a second provider; partial outputs are never marked ready"
+    },
+    {
+      "id": "NFR-10",
+      "area": "Prototype safety",
+      "text": "Uploaded HTML prototypes render in a sandboxed iframe on a separate origin, with no access to app cookies or APIs"
+    },
+    {
+      "id": "NFR-11",
+      "area": "Accessibility",
+      "text": "WCAG 2.2 AA for all screens; keyboard access to chat, viewer and task lists"
+    },
+    {
+      "id": "NFR-12",
+      "area": "Availability",
+      "text": "99.5% monthly for the web app and API; scheduled maintenance announced in the app"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "requirement": "SRC-05",
+      "given": "A transcript is indexed",
+      "when": "Indexing finishes",
+      "then": "Open questions appear, each citing the transcript and the time of the passage"
+    },
+    {
+      "id": "AC-02",
+      "requirement": "SRC-06",
+      "given": "7 open questions",
+      "when": "The user picks Answer all and answers 5, defers 2",
+      "then": "5 questions are Answered with the chat turn linked; 2 are Deferred with reasons"
+    },
+    {
+      "id": "AC-03",
+      "requirement": "SRC-07",
+      "given": "The PD was built from a source",
+      "when": "The user removes that source",
+      "then": "The PD shows a Stale badge and the Overview lists it as an open item"
+    },
+    {
+      "id": "AC-04",
+      "requirement": "PD-01",
+      "given": "Sources are Ready",
+      "when": "The user clicks Generate product definition",
+      "then": "The chat opens with the PD skill and the LLM asks its first gap question before any PD text is written"
+    },
+    {
+      "id": "AC-05",
+      "requirement": "PD-04",
+      "given": "A PD is generated",
+      "when": "The user opens any requirement",
+      "then": "It shows at least one source passage or chat answer"
+    },
+    {
+      "id": "AC-06",
+      "requirement": "PD-05",
+      "given": "An approved PD with 6 capabilities",
+      "when": "The user exports one file per capability as DOCX",
+      "then": "A zip with 6 DOCX files downloads"
+    },
+    {
+      "id": "AC-07",
+      "requirement": "UX-02",
+      "given": "An HTML prototype is uploaded",
+      "when": "It renders",
+      "then": "Its scripts run in the sandbox origin and cannot read the app’s cookies or call its API"
+    },
+    {
+      "id": "AC-08",
+      "requirement": "SP-03",
+      "given": "The TDD session has 2 open blocking decisions",
+      "when": "The user opens the TDD card",
+      "then": "Generate is disabled and names the 2 decisions"
+    },
+    {
+      "id": "AC-09",
+      "requirement": "SP-05",
+      "given": "The PRD has r3 and r4",
+      "when": "The user picks r4 and base r3",
+      "then": "Both show side by side; added lines green, removed lines red, in preview and source"
+    },
+    {
+      "id": "AC-10",
+      "requirement": "EA-04",
+      "given": "14 of 17 artifacts are ready",
+      "when": "The user opens Engineering artifacts",
+      "then": "Create tasks is disabled and the banner names the 3 missing artifacts"
+    },
+    {
+      "id": "AC-11",
+      "requirement": "TK-03",
+      "given": "A task is created for an API",
+      "when": "The user opens it",
+      "then": "It has at least one positive, one negative and one affected-flow unit test"
+    },
+    {
+      "id": "AC-12",
+      "requirement": "TK-05",
+      "given": "TASK-213 depends on TASK-212",
+      "when": "TASK-212 is not Implemented",
+      "then": "TASK-213 shows Blocked and is not sent by Send ready tasks"
+    },
+    {
+      "id": "AC-13",
+      "requirement": "CR-02",
+      "given": "An approved TDD",
+      "when": "A change request targets its data model section",
+      "then": "The impact panel lists the affected tables, APIs, tasks and tests before anyone can approve"
+    },
+    {
+      "id": "AC-14",
+      "requirement": "TR-02",
+      "given": "A requirement has no task",
+      "when": "The user filters Traceability by gaps",
+      "then": "The requirement is listed with “No task”"
+    },
+    {
+      "id": "AC-15",
+      "requirement": "LLM-01",
+      "given": "The admin saved an OpenAI key",
+      "when": "Anyone opens LLM providers",
+      "then": "Only the last 4 characters show; the API never returns the key"
+    }
+  ],
+  "operations": [
+    {
+      "id": "startOidc",
+      "method": "GET",
+      "path": "/auth/oidc/{idp}/start",
+      "tag": "Auth"
+    },
+    {
+      "id": "oidcCallback",
+      "method": "POST",
+      "path": "/auth/oidc/callback",
+      "tag": "Auth"
+    },
+    {
+      "id": "requestMagicLink",
+      "method": "POST",
+      "path": "/auth/magic-link",
+      "tag": "Auth"
+    },
+    {
+      "id": "verifyMagicLink",
+      "method": "POST",
+      "path": "/auth/magic-link/verify",
+      "tag": "Auth"
+    },
+    {
+      "id": "refreshSession",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "tag": "Auth"
+    },
+    {
+      "id": "switchWorkspace",
+      "method": "POST",
+      "path": "/auth/switch-workspace",
+      "tag": "Auth"
+    },
+    {
+      "id": "logout",
+      "method": "POST",
+      "path": "/auth/logout",
+      "tag": "Auth"
+    },
+    {
+      "id": "getMe",
+      "method": "GET",
+      "path": "/me",
+      "tag": "Auth"
+    },
+    {
+      "id": "getWorkspace",
+      "method": "GET",
+      "path": "/workspaces/{workspaceId}",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "updateWorkspace",
+      "method": "PATCH",
+      "path": "/workspaces/{workspaceId}",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "listMembers",
+      "method": "GET",
+      "path": "/workspaces/{workspaceId}/members",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "inviteMember",
+      "method": "POST",
+      "path": "/workspaces/{workspaceId}/members",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "updateMember",
+      "method": "PATCH",
+      "path": "/workspaces/{workspaceId}/members/{userId}",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "removeMember",
+      "method": "DELETE",
+      "path": "/workspaces/{workspaceId}/members/{userId}",
+      "tag": "Workspaces"
+    },
+    {
+      "id": "listProjects",
+      "method": "GET",
+      "path": "/projects",
+      "tag": "Projects"
+    },
+    {
+      "id": "createProject",
+      "method": "POST",
+      "path": "/projects",
+      "tag": "Projects"
+    },
+    {
+      "id": "getProject",
+      "method": "GET",
+      "path": "/projects/{projectId}",
+      "tag": "Projects"
+    },
+    {
+      "id": "updateProject",
+      "method": "PATCH",
+      "path": "/projects/{projectId}",
+      "tag": "Projects"
+    },
+    {
+      "id": "getOverview",
+      "method": "GET",
+      "path": "/projects/{projectId}/overview",
+      "tag": "Projects"
+    },
+    {
+      "id": "listProjectMembers",
+      "method": "GET",
+      "path": "/projects/{projectId}/members",
+      "tag": "Projects"
+    },
+    {
+      "id": "setProjectMember",
+      "method": "PUT",
+      "path": "/projects/{projectId}/members/{userId}",
+      "tag": "Projects"
+    },
+    {
+      "id": "listSources",
+      "method": "GET",
+      "path": "/projects/{projectId}/sources",
+      "tag": "Sources"
+    },
+    {
+      "id": "addSource",
+      "method": "POST",
+      "path": "/projects/{projectId}/sources",
+      "tag": "Sources"
+    },
+    {
+      "id": "createUpload",
+      "method": "POST",
+      "path": "/projects/{projectId}/uploads",
+      "tag": "Sources"
+    },
+    {
+      "id": "getSource",
+      "method": "GET",
+      "path": "/sources/{sourceId}",
+      "tag": "Sources"
+    },
+    {
+      "id": "removeSource",
+      "method": "DELETE",
+      "path": "/sources/{sourceId}",
+      "tag": "Sources"
+    },
+    {
+      "id": "listQuestions",
+      "method": "GET",
+      "path": "/projects/{projectId}/questions",
+      "tag": "Questions"
+    },
+    {
+      "id": "answerQuestion",
+      "method": "POST",
+      "path": "/questions/{questionId}/answer",
+      "tag": "Questions"
+    },
+    {
+      "id": "deferQuestion",
+      "method": "POST",
+      "path": "/questions/{questionId}/defer",
+      "tag": "Questions"
+    },
+    {
+      "id": "createSession",
+      "method": "POST",
+      "path": "/projects/{projectId}/sessions",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "getSession",
+      "method": "GET",
+      "path": "/sessions/{sessionId}",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "postTurn",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/turns",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "streamSession",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/stream",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "closeSession",
+      "method": "POST",
+      "path": "/sessions/{sessionId}/close",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "listDecisions",
+      "method": "GET",
+      "path": "/sessions/{sessionId}/decisions",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "updateDecision",
+      "method": "PATCH",
+      "path": "/decisions/{decisionId}",
+      "tag": "Chat sessions"
+    },
+    {
+      "id": "listRequirements",
+      "method": "GET",
+      "path": "/projects/{projectId}/requirements",
+      "tag": "Requirements"
+    },
+    {
+      "id": "getRequirement",
+      "method": "GET",
+      "path": "/projects/{projectId}/requirements/{code}",
+      "tag": "Requirements"
+    },
+    {
+      "id": "listDocuments",
+      "method": "GET",
+      "path": "/projects/{projectId}/documents",
+      "tag": "Documents"
+    },
+    {
+      "id": "generateDocument",
+      "method": "POST",
+      "path": "/documents/{documentId}/generate",
+      "tag": "Documents"
+    },
+    {
+      "id": "listVersions",
+      "method": "GET",
+      "path": "/documents/{documentId}/versions",
+      "tag": "Documents"
+    },
+    {
+      "id": "getVersion",
+      "method": "GET",
+      "path": "/versions/{versionId}",
+      "tag": "Documents"
+    },
+    {
+      "id": "compareVersions",
+      "method": "GET",
+      "path": "/versions/{versionId}/compare/{baseVersionId}",
+      "tag": "Documents"
+    },
+    {
+      "id": "approveVersion",
+      "method": "POST",
+      "path": "/versions/{versionId}/approve",
+      "tag": "Documents"
+    },
+    {
+      "id": "exportDocument",
+      "method": "POST",
+      "path": "/documents/{documentId}/export",
+      "tag": "Documents"
+    },
+    {
+      "id": "getSpecPack",
+      "method": "GET",
+      "path": "/projects/{projectId}/spec-pack",
+      "tag": "Spec Pack"
+    },
+    {
+      "id": "generateSpecPack",
+      "method": "POST",
+      "path": "/projects/{projectId}/spec-pack/revisions",
+      "tag": "Spec Pack"
+    },
+    {
+      "id": "approveSpecPack",
+      "method": "POST",
+      "path": "/spec-pack-revisions/{revisionId}/approve",
+      "tag": "Spec Pack"
+    },
+    {
+      "id": "getPrototype",
+      "method": "GET",
+      "path": "/projects/{projectId}/prototype",
+      "tag": "UX Prototype"
+    },
+    {
+      "id": "addPrototype",
+      "method": "POST",
+      "path": "/projects/{projectId}/prototype",
+      "tag": "UX Prototype"
+    },
+    {
+      "id": "sharePrototype",
+      "method": "POST",
+      "path": "/projects/{projectId}/prototype/share",
+      "tag": "UX Prototype"
+    },
+    {
+      "id": "listArtifacts",
+      "method": "GET",
+      "path": "/projects/{projectId}/artifacts",
+      "tag": "Engineering artifacts"
+    },
+    {
+      "id": "generateArtifacts",
+      "method": "POST",
+      "path": "/projects/{projectId}/artifacts/generate",
+      "tag": "Engineering artifacts"
+    },
+    {
+      "id": "listArtifactVersions",
+      "method": "GET",
+      "path": "/artifacts/{artifactId}/versions",
+      "tag": "Engineering artifacts"
+    },
+    {
+      "id": "regenerateArtifact",
+      "method": "POST",
+      "path": "/artifacts/{artifactId}/regenerate",
+      "tag": "Engineering artifacts"
+    },
+    {
+      "id": "downloadArtifacts",
+      "method": "GET",
+      "path": "/projects/{projectId}/artifacts.zip",
+      "tag": "Engineering artifacts"
+    },
+    {
+      "id": "generateTasks",
+      "method": "POST",
+      "path": "/projects/{projectId}/tasks/generate",
+      "tag": "Tasks"
+    },
+    {
+      "id": "listTasks",
+      "method": "GET",
+      "path": "/projects/{projectId}/tasks",
+      "tag": "Tasks"
+    },
+    {
+      "id": "getTask",
+      "method": "GET",
+      "path": "/tasks/{taskId}",
+      "tag": "Tasks"
+    },
+    {
+      "id": "updateTask",
+      "method": "PATCH",
+      "path": "/tasks/{taskId}",
+      "tag": "Tasks"
+    },
+    {
+      "id": "sendTasks",
+      "method": "POST",
+      "path": "/projects/{projectId}/tasks/send",
+      "tag": "Tasks"
+    },
+    {
+      "id": "listChangeRequests",
+      "method": "GET",
+      "path": "/projects/{projectId}/change-requests",
+      "tag": "Change requests"
+    },
+    {
+      "id": "createChangeRequest",
+      "method": "POST",
+      "path": "/projects/{projectId}/change-requests",
+      "tag": "Change requests"
+    },
+    {
+      "id": "getChangeRequest",
+      "method": "GET",
+      "path": "/change-requests/{crId}",
+      "tag": "Change requests"
+    },
+    {
+      "id": "getImpact",
+      "method": "GET",
+      "path": "/change-requests/{crId}/impact",
+      "tag": "Change requests"
+    },
+    {
+      "id": "decideChangeRequest",
+      "method": "POST",
+      "path": "/change-requests/{crId}/decision",
+      "tag": "Change requests"
+    },
+    {
+      "id": "getTrace",
+      "method": "GET",
+      "path": "/projects/{projectId}/trace",
+      "tag": "Traceability"
+    },
+    {
+      "id": "listSkills",
+      "method": "GET",
+      "path": "/skills",
+      "tag": "Skills"
+    },
+    {
+      "id": "createSkill",
+      "method": "POST",
+      "path": "/skills",
+      "tag": "Skills"
+    },
+    {
+      "id": "getSkill",
+      "method": "GET",
+      "path": "/skills/{skillId}",
+      "tag": "Skills"
+    },
+    {
+      "id": "createSkillVersion",
+      "method": "POST",
+      "path": "/skills/{skillId}/versions",
+      "tag": "Skills"
+    },
+    {
+      "id": "testSkill",
+      "method": "POST",
+      "path": "/skills/{skillId}/test-run",
+      "tag": "Skills"
+    },
+    {
+      "id": "listProviders",
+      "method": "GET",
+      "path": "/llm-providers",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "putProviderKey",
+      "method": "PUT",
+      "path": "/llm-providers/{provider}",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "removeProviderKey",
+      "method": "DELETE",
+      "path": "/llm-providers/{provider}",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "testProvider",
+      "method": "POST",
+      "path": "/llm-providers/{provider}/test",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "getLlmSettings",
+      "method": "GET",
+      "path": "/llm-settings",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "putLlmSettings",
+      "method": "PUT",
+      "path": "/llm-settings",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "getUsage",
+      "method": "GET",
+      "path": "/usage",
+      "tag": "LLM providers"
+    },
+    {
+      "id": "getJob",
+      "method": "GET",
+      "path": "/jobs/{jobId}",
+      "tag": "Jobs"
+    },
+    {
+      "id": "streamJob",
+      "method": "GET",
+      "path": "/jobs/{jobId}/stream",
+      "tag": "Jobs"
+    },
+    {
+      "id": "listAgentTokens",
+      "method": "GET",
+      "path": "/projects/{projectId}/agent-tokens",
+      "tag": "Agent"
+    },
+    {
+      "id": "createAgentToken",
+      "method": "POST",
+      "path": "/projects/{projectId}/agent-tokens",
+      "tag": "Agent"
+    },
+    {
+      "id": "revokeAgentToken",
+      "method": "DELETE",
+      "path": "/agent-tokens/{tokenId}",
+      "tag": "Agent"
+    },
+    {
+      "id": "pullTaskBundle",
+      "method": "GET",
+      "path": "/agent/tasks/{taskCode}",
+      "tag": "Agent"
+    },
+    {
+      "id": "reportTaskStatus",
+      "method": "POST",
+      "path": "/agent/tasks/{taskCode}/status",
+      "tag": "Agent"
+    },
+    {
+      "id": "listAuditEvents",
+      "method": "GET",
+      "path": "/audit-events",
+      "tag": "Audit"
+    }
+  ],
+  "tables": [
+    "agent_tokens",
+    "artifact_versions",
+    "artifacts",
+    "audit_events",
+    "change_requests",
+    "chat_sessions",
+    "chat_turns",
+    "cr_impacts",
+    "decisions",
+    "document_versions",
+    "documents",
+    "jobs",
+    "llm_providers",
+    "llm_settings",
+    "llm_usage",
+    "memberships",
+    "project_members",
+    "projects",
+    "prototypes",
+    "questions",
+    "requirements",
+    "skill_versions",
+    "skills",
+    "source_chunks",
+    "sources",
+    "spec_pack_revisions",
+    "task_dependencies",
+    "task_tests",
+    "tasks",
+    "trace_links",
+    "users",
+    "workspaces"
+  ],
+  "screens": [
+    {
+      "id": "01-Projects",
+      "board": "01",
+      "name": "Projects",
+      "route": "/projects"
+    },
+    {
+      "id": "02-Overview",
+      "board": "02",
+      "name": "Overview",
+      "route": "/p/:projectId"
+    },
+    {
+      "id": "03-Sources",
+      "board": "03",
+      "name": "Sources",
+      "route": "/p/:projectId/sources"
+    },
+    {
+      "id": "04-Product-definition",
+      "board": "04",
+      "name": "Product definition",
+      "route": "/p/:projectId/pd?tab=human|ai|register"
+    },
+    {
+      "id": "05-Requirement-detail",
+      "board": "05",
+      "name": "Requirement detail",
+      "route": "/p/:projectId/pd/requirements/:code"
+    },
+    {
+      "id": "06-UX-Prototype",
+      "board": "06",
+      "name": "UX Prototype",
+      "route": "/p/:projectId/prototype"
+    },
+    {
+      "id": "07-Engineering-Spec-Pack",
+      "board": "07",
+      "name": "Engineering Spec Pack",
+      "route": "/p/:projectId/spec-pack`, viewer `/spec-pack/:docType/r/:rev?base=:rev"
+    },
+    {
+      "id": "08-Engineering-artifacts",
+      "board": "08",
+      "name": "Engineering artifacts",
+      "route": "/p/:projectId/artifacts/:kind?view=rendered|source"
+    },
+    {
+      "id": "08b-Tasks",
+      "board": "08b",
+      "name": "Tasks",
+      "route": "/p/:projectId/tasks?group=module|feature&task=:code"
+    },
+    {
+      "id": "09-Change-requests",
+      "board": "09",
+      "name": "Change requests",
+      "route": "/p/:projectId/change-requests/:code"
+    },
+    {
+      "id": "10-Traceability",
+      "board": "10",
+      "name": "Traceability",
+      "route": "/p/:projectId/trace?gaps=true"
+    },
+    {
+      "id": "11-LLM-providers",
+      "board": "11",
+      "name": "LLM providers",
+      "route": "/admin/llm-providers"
+    },
+    {
+      "id": "12-Skills",
+      "board": "12",
+      "name": "Skills",
+      "route": "/admin/skills/:skillId"
+    }
+  ],
+  "artifacts": [
+    "01-OpenAPI-spec",
+    "02-ERD",
+    "03-Tables-and-fields",
+    "04-Sample-env",
+    "05-Codebase-structure",
+    "06-Branching-strategy",
+    "07-Best-practices",
+    "08-Skills-for-coding-agents",
+    "09-Third-party-integrations",
+    "10-CI-pipeline",
+    "11-Docker-setup",
+    "12-Package-dependency-check",
+    "13-Router-design",
+    "14-State-management",
+    "15-Authentication",
+    "16-Test-strategy",
+    "17-Postman-collection"
+  ],
+  "coding_skills": [
+    "celery-job",
+    "contract-first-api",
+    "fastapi-endpoint",
+    "llm-gateway-call",
+    "midnight-ui",
+    "playwright-e2e",
+    "pytest-cases",
+    "react-feature-module",
+    "rls-and-tenancy",
+    "sqlalchemy-model-and-migration",
+    "sse-streaming-ui",
+    "tanstack-query-hooks",
+    "task-bundle-workflow",
+    "vitest-rtl-cases"
+  ]
+}
