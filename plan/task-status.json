@@ -203,15 +203,23 @@
       "file": "plan/tasks/phase-0-setup/P0-REPO-01-scaffold-the-monorepo-from-the-handover-pack.feature"
     },
     "P0-REPO-02": {
-      "status": "in_progress",
+      "status": "done",
       "agent": "codex",
       "started_at": "2026-12-18T10:03:13+00:00",
-      "completed_at": null,
-      "commit": null,
+      "completed_at": "2026-12-18T10:03:51+00:00",
+      "commit": "b69a3aa",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:03:51+00:00",
+          "text": "Locally complete on the scaffold branch stack. PR review and merge deferred by request."
+        }
+      ],
       "title": "Add AGENTS.md, CLAUDE.md pointer and the PR template",
       "phase": 0,
       "module": "repo",
@@ -4126,7 +4134,15 @@
       "to": "in_progress",
       "agent": "codex",
       "note": null
+    },
+    {
+      "at": "2026-12-18T10:03:51+00:00",
+      "task": "P0-REPO-02",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete on the scaffold branch stack. PR review and merge deferred by request."
     }
   ],
-  "updated_at": "2026-12-18T10:03:13+00:00"
+  "updated_at": "2026-12-18T10:03:51+00:00"
 }
