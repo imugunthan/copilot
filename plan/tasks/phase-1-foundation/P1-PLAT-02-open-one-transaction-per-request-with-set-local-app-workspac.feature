@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Tenant isolation); 07a-Best-practices-backend.md § Design (one transaction per request), § Data access; rls-and-tenancy SKILL
 # paths: apps/api/app/db.py, apps/api/app/deps.py, apps/api/tests/unit/test_db_session.py, apps/api/tests/factories.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_db_session.py and read the first scenario: "The workspace is set at the start of each transaction". Its effect shows in the tasks that build on it.
 # note: The session reads the workspace from the verified token claim "ws" (P1-AUTH-01). Until then tests inject the claim.
 @task:P1-PLAT-02 @phase:1 @module:platform @feature:platform @area:backend @size:M
 @depends:P0-DEV-03,P1-PLAT-01 @nfr:NFR-01

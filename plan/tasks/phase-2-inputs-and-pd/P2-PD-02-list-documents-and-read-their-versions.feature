@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Documents; 02-PRD.md § Product Definition (item 3); 03-Tables-and-fields.md (document_versions)
 # paths: apps/api/app/routers/documents.py, apps/api/app/services/documents.py, apps/api/app/schemas/documents.py, apps/api/tests/unit/documents/test_read.py, apps/api/tests/integration/test_documents_read.py
+# done: How to try it: on the compose stack, call listDocuments,listVersions,getVersion from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Versions list newest first with status". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/documents/test_read.py.
 @task:P2-PD-02 @phase:2 @module:product-definition @feature:review-and-approve-pd @area:backend @size:S
 @depends:P2-PD-01,P1-AUTH-05 @req:SP-04
 @api:listDocuments,listVersions,getVersion @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

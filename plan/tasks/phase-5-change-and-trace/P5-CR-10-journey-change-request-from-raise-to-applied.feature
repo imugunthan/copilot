@@ -1,5 +1,6 @@
 # docs: 16-Test-strategy.md § End-to-end journeys (Change request); playwright-e2e SKILL
 # paths: apps/web/e2e/change-request.spec.ts
+# done: How to try it: run the suite yourself: apps/web/e2e/change-request.spec.ts (journeys: npx playwright test apps/web/e2e/change-request.spec.ts against the compose stack). It must pass for the phase gate.
 @task:P5-CR-10 @phase:5 @module:change-requests @feature:change-requests @area:test @size:M
 @depends:P5-CR-09,P5-CR-06,P5-TRACE-04 @req:CR-03 @ac:AC-13
 @skills:playwright-e2e,task-bundle-workflow

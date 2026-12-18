@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § UX Prototype (item 4); 01-OpenAPI-spec.md § Prototype; 03-TDD.md (prototype share route)
 # paths: apps/api/app/routers/prototypes.py, apps/api/app/services/prototype_share.py, apps/api/tests/unit/prototypes/test_share.py, apps/api/tests/integration/test_prototype_share.py
+# done: How to try it: on the compose stack, call getPrototype,sharePrototype from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Sharing a view creates a project-members-only link". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/prototypes/test_share.py.
 # note: The TDD names GET /prototype/{id}/share; the contract has POST /projects/{id}/prototype/share. Build the contract (OP-19).
 @task:P3-UX-04 @phase:3 @module:prototype @feature:review-prototype @area:backend @size:M
 @depends:P3-UX-02,P1-AUDIT-02 @req:UX-04 @nfr:NFR-10

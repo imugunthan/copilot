@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 02 · Overview; 02-PRD.md § Projects and Overview (item 3); 14-State-management.md § Cache settings; ux-screens/dark/02-Overview.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/index.tsx, apps/web/src/features/overview/
+# done: How to try it: open /p/<project> in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The stage strip and stat cards show the project state". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/overview/.
 # note: Show the live source count from the sources list in both places (OP-12: prototype said 9 on Overview and 6 on Sources).
 @task:P2-OVW-03 @phase:2 @module:overview @feature:manage-projects @area:frontend @size:M
 @depends:P2-OVW-01,P2-OVW-02 @req:SRC-07 @ac:AC-03 @nfr:NFR-07,NFR-11

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Sources (item 4), § Acceptance criteria (AC-02); 01-OpenAPI-spec.md § Questions; 03-Tables-and-fields.md (questions)
 # paths: apps/api/app/routers/questions.py, apps/api/app/services/questions.py, apps/api/tests/unit/questions/test_answer_defer.py, apps/api/tests/integration/test_answer_defer.py
+# done: How to try it: on the compose stack, call answerQuestion,deferQuestion from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Answering links the chat turn". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/questions/test_answer_defer.py.
 # note: The prototype says an answer is "saved as a decision straight away" (D-xxx). The schema links an answer to a chat turn. OP-13: decide whether an answer also creates a decision.
 @task:P2-QST-04 @phase:2 @module:questions @feature:answer-open-questions @area:backend @size:M
 @depends:P2-QST-03,P2-CHAT-02,P1-AUDIT-02 @req:SRC-06 @ac:AC-02

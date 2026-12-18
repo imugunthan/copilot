@@ -1,5 +1,6 @@
 # docs: 16-Test-strategy.md § End-to-end journeys (Sources to PD); playwright-e2e SKILL; 09-Screen-flow-and-navigation.md § Journeys by role
 # paths: apps/web/e2e/sources-to-pd.spec.ts, apps/web/e2e/fixtures/
+# done: How to try it: run the suite yourself: apps/web/e2e/sources-to-pd.spec.ts (journeys: npx playwright test apps/web/e2e/sources-to-pd.spec.ts against the compose stack). It must pass for the phase gate.
 # note: Runs on the seeded Trackonomy staffing project with the fake LLM provider; assert structure, not wording.
 @task:P2-PD-11 @phase:2 @module:product-definition @feature:generate-pd @area:test @size:M
 @depends:P2-PD-10,P2-QST-06,P2-OVW-02,P2-REQ-04 @req:PD-04 @ac:AC-05 @nfr:NFR-11

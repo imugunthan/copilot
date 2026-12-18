@@ -1,6 +1,7 @@
 # docs: 05-AI-pipeline-product-AI.md § Generation pipeline, § AI features (#4), § Skills and output checks; 02-PRD.md § Product Definition (items 2, 3); ux-screens/dark/04-Product-definition.png
 # paths: apps/api/app/worker/tasks/generate_document.py, apps/api/app/pipelines/pd.py, apps/api/tests/unit/pipelines/test_pd.py, apps/api/tests/fixtures/llm/pd/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_pd.py (fake provider, recorded fixtures) and read the output for "Human PD and AI PD are saved as a pair at the same revision". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-PD-04 @phase:2 @module:product-definition @feature:generate-pd @area:ai @size:M
 @depends:P2-PD-03,P2-SRC-10,P2-CHAT-05 @req:PD-02 @nfr:NFR-08,NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

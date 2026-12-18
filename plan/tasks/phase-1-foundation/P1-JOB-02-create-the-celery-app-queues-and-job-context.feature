@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Background jobs; celery-job SKILL; 05-Codebase-structure.md § Backend (worker/)
 # paths: apps/api/app/worker/celery_app.py, apps/api/app/worker/context.py, apps/api/app/services/jobs.py, apps/api/tests/unit/worker/
+# done: How to try it: run pytest apps/api/tests/unit/worker/ (fake provider, recorded fixtures) and read the output for "A job runs under the right workspace and reports progress". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 # note: No API operation here; the job read endpoints are P1-JOB-03.
 @task:P1-JOB-02 @phase:1 @module:jobs @feature:platform @area:ai @size:M
 @depends:P1-JOB-01,P1-PLAT-02,P0-DEV-01 @nfr:NFR-09

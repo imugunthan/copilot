@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Uploads); 09-Third-party-integrations.md (ClamAV row); 07a-Best-practices-backend.md § Security and tenancy
 # paths: apps/api/app/integrations/clamav.py, apps/api/app/ingest/scan.py, apps/api/tests/unit/ingest/test_scan.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/ingest/test_scan.py and read the first scenario: "A clean file moves on to parsing". Its effect shows in the tasks that build on it.
 @task:P2-SRC-03 @phase:2 @module:sources @feature:add-sources @area:backend @size:S
 @depends:P2-SRC-02,P1-JOB-02 @req:SRC-01 @nfr:NFR-03
 @skills:celery-job,rls-and-tenancy,pytest-cases

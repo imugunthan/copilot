@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Spec Pack (item 4); 10-Screen-summaries.md § 07 · Spec Pack; ux-screens/states/07c-*.png
 # paths: apps/web/src/features/spec-pack/DocViewer.tsx, apps/web/src/components/MarkdownView.tsx
+# done: How to try it: open /p/<project>/spec-pack in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Open a version rendered or as source". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/spec-pack/DocViewer.tsx.
 @task:P3-DOC-02 @phase:3 @module:documents @feature:compare-versions @area:frontend @size:M
 @depends:P2-PD-02,P3-SPEC-06 @req:SP-04 @nfr:NFR-11
 @screen:07-Spec-Pack @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

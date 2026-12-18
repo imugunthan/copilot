@@ -1,5 +1,6 @@
 # docs: 10-CI-pipeline.md § Frontend workflow, § Targets; 07b-Best-practices-frontend.md § Performance; 16-Test-strategy.md § Coverage and quality gates
 # paths: .github/workflows/frontend.yml, apps/web/scripts/check-bundle-size.mjs, apps/web/playwright.config.ts, apps/web/e2e/smoke.spec.ts
+# done: How to try it: not visible in the app. Run it as described in its paths (.github/workflows/frontend.yml) and check the first scenario: "The initial bundle is measured against 350 KB gzip"; the CI job or the compose stack shows the result.
 @task:P0-CI-03 @phase:0 @module:ci @feature:platform @area:infra @size:M
 @depends:P0-REPO-04,P0-CI-02 @nfr:NFR-07
 @skills:task-bundle-workflow,vitest-rtl-cases,playwright-e2e

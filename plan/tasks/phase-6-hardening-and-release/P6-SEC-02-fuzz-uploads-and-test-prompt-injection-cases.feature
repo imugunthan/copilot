@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Uploads); 05-AI-pipeline-product-AI.md § Context and retrieval (sources are data)
 # paths: apps/api/tests/security/test_upload_fuzz.py, apps/api/tests/security/test_injection.py, apps/api/tests/fixtures/security/
+# done: How to try it: run the suite yourself: apps/api/tests/security/test_upload_fuzz.py (journeys: npx playwright test apps/api/tests/security/test_upload_fuzz.py against the compose stack). It must pass for the phase gate.
 @task:P6-SEC-02 @phase:6 @module:security @feature:harden-security @area:test @size:M
 @depends:P2-SRC-05,P2-CHAT-05,P2-SRC-03 @nfr:NFR-03,NFR-09
 @skills:pytest-cases,celery-job

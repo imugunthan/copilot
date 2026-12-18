@@ -1,5 +1,6 @@
 # docs: 15-Authentication.md § Magic link, § Tests; 09-Third-party-integrations.md (Amazon SES row); 04-Sample-env.md (Email row)
 # paths: apps/api/app/security/magic_link.py, apps/api/app/integrations/ses.py, apps/api/app/routers/auth.py, apps/api/tests/unit/auth/test_magic_link.py, apps/api/tests/integration/test_magic_link.py
+# done: How to try it: on the compose stack, call requestMagicLink,verifyMagicLink from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A valid link signs the user in". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/auth/test_magic_link.py.
 @task:P1-AUTH-02 @phase:1 @module:auth @feature:sign-in @area:backend @size:M
 @depends:P1-AUTH-01,P1-PLAT-05 @nfr:NFR-04
 @api:requestMagicLink,verifyMagicLink @skills:fastapi-endpoint,contract-first-api,pytest-cases

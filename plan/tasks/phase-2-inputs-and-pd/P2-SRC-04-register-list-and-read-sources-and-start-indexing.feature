@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Sources (items 2, 3); 01-OpenAPI-spec.md § Sources; 03-TDD.md § Background jobs (Index source)
 # paths: apps/api/app/routers/sources.py, apps/api/app/services/sources.py, apps/api/app/schemas/sources.py, apps/api/tests/unit/sources/, apps/api/tests/integration/test_sources.py
+# done: How to try it: on the compose stack, call addSource,listSources,getSource from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Registering an upload returns 202 and starts indexing". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/sources/.
 @task:P2-SRC-04 @phase:2 @module:sources @feature:add-sources @area:backend @size:M
 @depends:P2-SRC-03,P1-AUDIT-02 @req:SRC-01,SRC-02,SRC-03,SRC-04
 @api:addSource,listSources,getSource @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job

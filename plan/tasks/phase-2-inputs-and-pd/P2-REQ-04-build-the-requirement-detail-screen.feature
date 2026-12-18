@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 05 · Requirement detail; 02-PRD.md § Product Definition (item 4); ux-screens/dark/05-Requirement-detail.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/pd.requirements.$code.tsx, apps/web/src/features/requirements/
+# done: How to try it: open /p/<project>/pd/requirements/<code> in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "PD-REQ-014 shows the changes in r5 and its trace strip". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/requirements/.
 # note: "Approve r5" on one requirement and "Request changes" have no API (approveVersion locks a whole version; change requests are P5). Render Request changes as a link to a new change request once P5-CR-09 exists; hide per-requirement Approve until OP-14 is decided.
 @task:P2-REQ-04 @phase:2 @module:requirements @feature:review-and-approve-pd @area:frontend @size:M
 @depends:P2-REQ-02,P2-PD-08 @req:PD-03,PD-04 @ac:AC-05 @nfr:NFR-11

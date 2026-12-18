@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Projects and Overview (items 1, 2); 10-Screen-summaries.md § 01 · Projects; ux-screens/dark/01-Projects.png
 # paths: apps/web/src/routes/w.$workspaceSlug/projects.tsx, apps/web/src/features/projects/
+# done: How to try it: open /projects in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The table lists project, stage, PD revision, Spec Pack and open CRs". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/projects/.
 # note: "Needs your review", "Documents generated this month", Export and the stat card totals have no API in the contract (OP-18). Build the table and New project; render the other panels from the list data where possible and the rest as empty states.
 @task:P2-OVW-02 @phase:2 @module:overview @feature:manage-projects @area:frontend @size:M
 @depends:P1-SHELL-03,P1-PROJ-02 @nfr:NFR-07,NFR-11

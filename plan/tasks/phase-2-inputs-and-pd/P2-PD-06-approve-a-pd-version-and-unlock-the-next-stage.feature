@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition (item 6), § Status models; 01-OpenAPI-spec.md § Documents (approveVersion); 03-TDD.md § Security and tenancy (Authorisation)
 # paths: apps/api/app/routers/documents.py, apps/api/app/services/approval.py, apps/api/tests/unit/documents/test_approve.py, apps/api/tests/integration/test_approve.py
+# done: How to try it: on the compose stack, call approveVersion from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The product owner approves r5 and it locks". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/documents/test_approve.py.
 # note: The prototype blocks Approve until every section is reviewed (Section review panel); there is no section-review field in the schema or API. OP-14.
 @task:P2-PD-06 @phase:2 @module:product-definition @feature:review-and-approve-pd @area:backend @size:M
 @depends:P2-PD-02,P2-REQ-02,P1-AUDIT-02 @req:PD-06 @nfr:NFR-05,NFR-06

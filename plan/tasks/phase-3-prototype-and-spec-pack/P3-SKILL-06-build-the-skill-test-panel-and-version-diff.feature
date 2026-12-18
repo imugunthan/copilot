@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 12 · Skills; ux-screens/dark/12-Skills.png
 # paths: apps/web/src/features/skills/TestPanel.tsx, apps/web/src/features/skills/VersionDiff.tsx
+# done: How to try it: open /admin/skills in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The test panel shows output and checks". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/skills/TestPanel.tsx.
 @task:P3-SKILL-06 @phase:3 @module:skills @feature:configure-skills @area:frontend @size:M
 @depends:P3-SKILL-05,P3-SKILL-03 @req:SK-01 @nfr:NFR-11
 @screen:12-Skills @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

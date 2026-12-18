@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy; 16-Test-strategy.md § Integration tests; rls-and-tenancy SKILL (Tests)
 # paths: apps/api/tests/integration/test_cross_tenant.py, apps/api/tests/integration/conftest.py, apps/api/app/tools/check_rls.py
+# done: How to try it: run the suite yourself: apps/api/tests/integration/test_cross_tenant.py (journeys: npx playwright test apps/api/tests/integration/test_cross_tenant.py against the compose stack). It must pass for the phase gate.
 # note: The harness reads operations from api/openapi.yaml and skips those with no router yet; each later task adds its operation fixture.
 @task:P1-PLAT-08 @phase:1 @module:platform @feature:platform @area:test @size:M
 @depends:P1-PLAT-02,P1-AUTH-05 @nfr:NFR-01

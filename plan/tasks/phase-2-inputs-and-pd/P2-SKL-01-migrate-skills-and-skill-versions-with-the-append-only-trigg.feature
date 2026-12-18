@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Admin (skills, skill_versions); schema.sql (skills_active_version_id_fk, skill_versions_append_only); 04-ADR-log.md § ADR-007
 # paths: apps/api/migrations/versions/0007_skills.py, apps/api/app/models/skill.py, apps/api/tests/unit/models/test_skills.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check skills,skill_versions with psql (\d) and run pytest apps/api/tests/unit/models/test_skills.py.
 @task:P2-SKL-01 @phase:2 @module:skills-seed @feature:configure-skills @area:data @size:S
 @depends:P1-WS-01 @nfr:NFR-06
 @table:skills,skill_versions @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition (items 1, 2); 01-OpenAPI-spec.md § Chat sessions; 03-Tables-and-fields.md (chat_sessions)
 # paths: apps/api/app/routers/sessions.py, apps/api/app/services/sessions.py, apps/api/app/schemas/sessions.py, apps/api/tests/unit/sessions/, apps/api/tests/integration/test_sessions.py
+# done: How to try it: on the compose stack, call createSession,getSession,closeSession from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A PD clarification session starts with the active PD skill". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/sessions/.
 @task:P2-CHAT-02 @phase:2 @module:chat @feature:generate-pd @area:backend @size:M
 @depends:P2-CHAT-01,P2-SKL-02,P1-AUTH-05 @req:PD-01
 @api:createSession,getSession,closeSession @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

@@ -1,5 +1,6 @@
 # docs: 07-UX-references.md § Product components to build (Artifact renderers); ux-screens/states/08a-*.png, 08b-*.png; 07b-Best-practices-frontend.md § Performance
 # paths: apps/web/src/features/artifacts/ViewerBar.tsx, apps/web/src/features/artifacts/renderers/OpenApi.tsx
+# done: How to try it: open /p/<project>/artifacts in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Rendered and source views switch on the URL". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/artifacts/ViewerBar.tsx.
 # note: Lazy-load renderers so the main bundle stays under 350 KB gzip.
 @task:P4-ART-10 @phase:4 @module:artifacts @feature:generate-artifacts @area:frontend @size:M
 @depends:P4-ART-09 @req:EA-02 @nfr:NFR-11

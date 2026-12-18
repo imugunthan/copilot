@@ -1,5 +1,6 @@
 # docs: 09-Third-party-integrations.md (Azure OpenAI, Google Gemini rows); 08-Data-hierarchy.md § Alignment with the prototype (Google provider); 02-PRD.md § LLM providers (item 1)
 # paths: packages/llm/adapters/azure_openai.py, packages/llm/adapters/google.py, packages/llm/tests/test_adapters_b.py
+# done: How to try it: run pytest packages/llm/tests/test_adapters_b.py (fake provider, recorded fixtures) and read the output for "Azure uses the configured endpoint and deployment name". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P1-LLM-04 @phase:1 @module:llm @feature:configure-llm-providers @area:ai @size:M
 @depends:P1-LLM-03 @nfr:NFR-03
 @skills:llm-gateway-call,pytest-cases

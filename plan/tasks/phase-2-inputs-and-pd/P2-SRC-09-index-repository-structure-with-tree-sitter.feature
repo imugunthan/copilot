@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#1), § Context and retrieval (Chunking by symbol); 12-Package-dependency-check.md (tree-sitter)
 # paths: apps/api/app/ingest/repo.py, apps/api/tests/unit/ingest/test_repo.py, apps/api/tests/fixtures/llm/code/
+# done: How to try it: run pytest apps/api/tests/unit/ingest/test_repo.py (fake provider, recorded fixtures) and read the output for "Chunks are symbols with file:line locators". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-SRC-09 @phase:2 @module:sources @feature:add-sources @area:ai @size:M
 @depends:P2-SRC-08,P1-LLM-03 @req:SRC-04
 @skills:celery-job,llm-gateway-call,pytest-cases

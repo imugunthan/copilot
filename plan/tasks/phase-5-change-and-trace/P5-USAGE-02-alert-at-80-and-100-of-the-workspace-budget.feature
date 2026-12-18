@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Cost and limits; 03-TDD.md § Background jobs
 # paths: apps/api/app/services/budget.py, apps/api/tests/unit/usage/test_budget.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/usage/test_budget.py and read the first scenario: "80% sends one alert and the call goes on". Its effect shows in the tasks that build on it.
 @task:P5-USAGE-02 @phase:5 @module:usage @feature:track-usage @area:backend @size:S
 @depends:P5-USAGE-01 @req:LLM-03 @nfr:NFR-09
 @skills:celery-job,pytest-cases,rls-and-tenancy

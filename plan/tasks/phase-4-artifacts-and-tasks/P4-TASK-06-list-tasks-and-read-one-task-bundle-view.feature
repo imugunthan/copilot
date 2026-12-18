@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Tasks; 02-PRD.md § Tasks; 10-Screen-summaries.md § 08b · Tasks
 # paths: apps/api/app/routers/tasks.py, apps/api/app/services/tasks.py, apps/api/tests/unit/tasks/test_read.py, apps/api/tests/integration/test_tasks_read.py
+# done: How to try it: on the compose stack, call listTasks,getTask from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Group by module and by feature". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/tasks/test_read.py.
 @task:P4-TASK-06 @phase:4 @module:tasks @feature:create-tasks @area:backend @size:M
 @depends:P4-TASK-04,P4-TASK-05 @req:TK-01,TK-02
 @api:listTasks,getTask @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

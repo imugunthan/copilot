@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § LLM providers; 10-Screen-summaries.md § 11 · LLM providers; 13-Router-design.md (/admin/llm-providers); ux-screens/dark/11-LLM-providers.png
 # paths: apps/web/src/routes/w.$workspaceSlug/admin/llm-providers.tsx, apps/web/src/features/llm-admin/
+# done: How to try it: open /admin/llm-providers in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Anthropic shows its key ending and last test". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/llm-admin/.
 @task:P1-ADMIN-01 @phase:1 @module:llm-admin @feature:configure-llm-providers @area:frontend @size:M
 @depends:P1-SHELL-03,P1-LLM-05 @req:LLM-01 @ac:AC-15 @nfr:NFR-02,NFR-11
 @screen:11-LLM-providers @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

@@ -1,5 +1,6 @@
 # docs: 17-Postman-collection.md § What every request carries, § Running it, § Keeping it in sync; 10-CI-pipeline.md § Backend workflow (Integration job)
 # paths: tools/postman/generate.py, api/postman/, Makefile, .github/workflows/backend.yml
+# done: How to try it: not visible in the app. Run it as described in its paths (tools/postman/generate.py) and check the first scenario: "The generator reproduces the committed collection"; the CI job or the compose stack shows the result.
 @task:P0-CI-04 @phase:0 @module:ci @feature:platform @area:infra @size:M
 @depends:P0-CI-02,P0-DEV-01
 @skills:contract-first-api,task-bundle-workflow

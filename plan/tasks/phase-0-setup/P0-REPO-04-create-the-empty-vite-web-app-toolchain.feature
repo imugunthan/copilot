@@ -1,5 +1,6 @@
 # docs: 05-Codebase-structure.md § Frontend: apps/web; 07b-Best-practices-frontend.md § TypeScript and code style, § Performance; 12-Package-dependency-check.md § Frontend (Node 22, npm)
 # paths: apps/web/package.json, apps/web/package-lock.json, apps/web/vite.config.ts, apps/web/vitest.config.ts, apps/web/tsconfig.json, apps/web/eslint.config.js, apps/web/src/main.tsx, apps/web/src/test/setup.ts
+# done: How to try it: not visible in the app. Run it as described in its paths (apps/web/package.json) and check the first scenario: "The app builds and renders a placeholder"; the CI job or the compose stack shows the result.
 # note: React stays on 18.3.1 and TypeScript on 5.9.3 (Midnight bundle, openapi-typescript); npm is the package manager.
 @task:P0-REPO-04 @phase:0 @module:repo @feature:platform @area:infra @size:S
 @depends:P0-REPO-01 @nfr:NFR-07

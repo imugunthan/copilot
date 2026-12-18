@@ -1,6 +1,7 @@
 # docs: 02-PRD.md § LLM providers (items 1, 2); 01-OpenAPI-spec.md § LLM providers; 03-TDD.md § Security and tenancy (Secrets); 02-PRD.md § Acceptance criteria (AC-15)
 # paths: apps/api/app/routers/llm.py, apps/api/app/services/llm_providers.py, apps/api/app/schemas/llm.py, apps/api/tests/unit/llm/, apps/api/tests/integration/test_llm_providers.py
 # done: Security-sensitive: reviewed by the tech lead
+# done: How to try it: on the compose stack, call listProviders,putProviderKey,removeProviderKey,testProvider from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A key is tested, encrypted and saved". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/llm/.
 @task:P1-LLM-05 @phase:1 @module:llm @feature:configure-llm-providers @area:backend @size:M
 @depends:P1-LLM-04,P1-AUTH-05,P1-AUDIT-02,P1-PLAT-06 @req:LLM-01 @ac:AC-15 @nfr:NFR-02,NFR-05
 @api:listProviders,putProviderKey,removeProviderKey,testProvider @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

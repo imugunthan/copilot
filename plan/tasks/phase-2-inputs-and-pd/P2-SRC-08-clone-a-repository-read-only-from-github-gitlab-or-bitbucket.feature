@@ -1,5 +1,6 @@
 # docs: 09-Third-party-integrations.md § Contracts with each provider (Git providers), (GitHub, GitLab, Bitbucket rows); 04-Sample-env.md (Git providers row)
 # paths: apps/api/app/integrations/git_github.py, apps/api/app/integrations/git_gitlab.py, apps/api/app/integrations/git_bitbucket.py, apps/api/app/ingest/repo_fetch.py, apps/api/tests/unit/integrations/, apps/api/tests/fixtures/repos/
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/integrations/ and read the first scenario: "A shallow single-branch clone is deleted after indexing". Its effect shows in the tasks that build on it.
 @task:P2-SRC-08 @phase:2 @module:sources @feature:add-sources @area:backend @size:M
 @depends:P2-SRC-04,P1-PLAT-06 @req:SRC-04 @nfr:NFR-02
 @skills:celery-job,rls-and-tenancy,pytest-cases

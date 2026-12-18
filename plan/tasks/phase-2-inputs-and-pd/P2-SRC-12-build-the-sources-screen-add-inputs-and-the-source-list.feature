@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 03 · Sources; 02-PRD.md § Sources (items 1, 2, 5); 07-UX-references.md § Interaction rules; ux-screens/dark/03-Sources.png, ux-screens/states/03c-Sources-remove-source-dialog.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/sources.tsx, apps/web/src/features/sources/
+# done: How to try it: open /p/<project>/sources in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The four input tiles and the source list show". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/sources/.
 # note: Shows "Max 100 MB per file" until OP-03 is decided (the prototype says 200 MB). The right column shows the live source count (OP-12: Overview said 9, Sources 6).
 @task:P2-SRC-12 @phase:2 @module:sources @feature:add-sources @area:frontend @size:M
 @depends:P1-SHELL-03,P2-SRC-04,P2-SRC-11 @req:SRC-01,SRC-02,SRC-03,SRC-04,SRC-07 @ac:AC-03 @nfr:NFR-11

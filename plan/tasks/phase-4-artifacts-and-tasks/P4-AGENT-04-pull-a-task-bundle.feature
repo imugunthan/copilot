@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Task bundle; 01-OpenAPI-spec.md § Agent (pullTaskBundle)
 # paths: apps/api/app/routers/agent.py, apps/api/app/services/task_bundle.py, apps/api/tests/unit/agent/test_bundle.py, apps/api/tests/integration/test_bundle.py
+# done: How to try it: on the compose stack, call pullTaskBundle from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The bundle has the task, artifacts, skills and tests". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/agent/test_bundle.py.
 @task:P4-AGENT-04 @phase:4 @module:agent @feature:run-coding-agent @area:backend @size:M
 @depends:P4-AGENT-03,P4-TASK-07 @req:TK-06
 @api:pullTaskBundle @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

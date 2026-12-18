@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Sources (item 4), AC-02; 10-Screen-summaries.md § 03 · Sources; ux-screens/states/03a-Sources-answer-question-chat.png, 03b-Sources-answer-all-chat.png
 # paths: apps/web/src/features/questions/useAnswerFlow.ts, apps/web/src/features/questions/AnswerDrawer.tsx
+# done: How to try it: open /p/<project>/sources in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Answer one question in the drawer". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/questions/useAnswerFlow.ts.
 # note: Uses MSW handlers until P2-CHAT-04 (stream) is merged.
 @task:P2-QST-06 @phase:2 @module:questions @feature:answer-open-questions @area:frontend @size:M
 @depends:P2-QST-05,P2-CHAT-06 @req:SRC-06 @ac:AC-02 @nfr:NFR-11

@@ -1,5 +1,6 @@
 # docs: 16-Test-strategy.md § Traceability of tests; 06-AI-pipeline-engineering-agents.md § Quality gates
 # paths: tools/trace-check/, apps/api/tests/conftest.py, apps/web/vitest.setup.ts, .github/workflows/ci.yml
+# done: How to try it: run the suite yourself: apps/api/tests/conftest.py (journeys: npx playwright test apps/api/tests/conftest.py against the compose stack). It must pass for the phase gate.
 # note: Marker names (req, ac) are an assumption (OP-30).
 @task:P5-TRACE-04 @phase:5 @module:traceability @feature:traceability @area:test @size:M
 @depends:P5-TRACE-01,P4-TASK-05 @req:TR-02 @nfr:NFR-06

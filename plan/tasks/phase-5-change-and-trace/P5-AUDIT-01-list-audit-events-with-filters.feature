@@ -1,5 +1,6 @@
 # docs: 15-Authentication.md § Audit; 01-OpenAPI-spec.md § Audit (listAuditEvents); 03-Tables-and-fields.md (audit_events)
 # paths: apps/api/app/routers/audit.py, apps/api/app/services/audit_read.py, apps/api/tests/unit/audit/test_list.py, apps/api/tests/integration/test_audit_list.py
+# done: How to try it: on the compose stack, call listAuditEvents from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Events list newest first with actor and action". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/audit/test_list.py.
 @task:P5-AUDIT-01 @phase:5 @module:audit @feature:audit-log @area:backend @size:S
 @depends:P1-AUDIT-02 @nfr:NFR-04
 @api:listAuditEvents @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

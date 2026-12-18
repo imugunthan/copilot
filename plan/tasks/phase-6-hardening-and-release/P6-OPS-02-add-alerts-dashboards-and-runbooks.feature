@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Observability; 07a-Best-practices-backend.md § Logging and tracing
 # paths: infra/terraform/modules/alerts/, docs/runbooks/
+# done: How to try it: not visible in the app. Run it as described in its paths (infra/terraform/modules/alerts/) and check the first scenario: "Each alert links to a runbook"; the CI job or the compose stack shows the result.
 @task:P6-OPS-02 @phase:6 @module:operations @feature:operate-in-production @area:infra @size:M
 @depends:P6-OPS-01,P1-PLAT-05 @nfr:NFR-05
 @skills:task-bundle-workflow

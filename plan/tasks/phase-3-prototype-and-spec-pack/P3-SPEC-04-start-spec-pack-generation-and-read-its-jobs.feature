@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Spec Pack (generateSpecPack); 03-TDD.md § Background jobs; 02-PRD.md § Spec Pack (item 3)
 # paths: apps/api/app/routers/spec_pack.py, apps/api/app/services/spec_pack_generate.py, apps/api/tests/unit/spec_pack/test_generate.py, apps/api/tests/integration/test_spec_pack_generate.py
+# done: How to try it: on the compose stack, call generateSpecPack from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Generate creates candidate revision r4 and a job". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/spec_pack/test_generate.py.
 @task:P3-SPEC-04 @phase:3 @module:spec-pack @feature:generate-spec-pack @area:backend @size:M
 @depends:P3-SPEC-03,P3-SPEC-02,P3-DEC-04 @req:SP-01 @nfr:NFR-08
 @api:generateSpecPack @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job

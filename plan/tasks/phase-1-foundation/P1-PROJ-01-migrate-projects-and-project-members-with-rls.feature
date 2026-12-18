@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Projects; schema.sql (projects_tenant, project_members_tenant)
 # paths: apps/api/migrations/versions/0003_projects.py, apps/api/app/models/project.py, apps/api/tests/unit/models/test_projects.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check projects,project_members with psql (\d) and run pytest apps/api/tests/unit/models/test_projects.py.
 @task:P1-PROJ-01 @phase:1 @module:projects @feature:manage-projects @area:data @size:S
 @depends:P1-WS-01 @nfr:NFR-01
 @table:projects,project_members @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

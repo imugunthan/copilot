@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Spec Pack, § Status models; 01-OpenAPI-spec.md § Spec Pack (approveSpecPack)
 # paths: apps/api/app/routers/spec_pack.py, apps/api/app/services/spec_pack_approval.py, apps/api/tests/unit/spec_pack/test_approve.py, apps/api/tests/integration/test_spec_pack_approve.py
+# done: How to try it: on the compose stack, call approveSpecPack from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Approval publishes r4 and supersedes r3". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/spec_pack/test_approve.py.
 # note: Approver differs between documents: PRD says tech lead, the contract says tech lead and product owner, summary 08 says engineering lead and product owner (OP-21). Build the contract: both roles.
 @task:P3-SPEC-05 @phase:3 @module:spec-pack @feature:generate-spec-pack @area:backend @size:M
 @depends:P3-SPEC-04,P1-AUDIT-02 @req:SP-05 @nfr:NFR-05,NFR-06

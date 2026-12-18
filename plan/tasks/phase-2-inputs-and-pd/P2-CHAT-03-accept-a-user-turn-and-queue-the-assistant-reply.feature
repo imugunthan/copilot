@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Conventions (Chat), § Chat sessions; 03-TDD.md § Background jobs (Chat turns are not jobs); 03-Tables-and-fields.md (chat_turns)
 # paths: apps/api/app/routers/sessions.py, apps/api/app/services/turns.py, apps/api/tests/unit/sessions/test_turns.py, apps/api/tests/integration/test_turns.py
+# done: How to try it: on the compose stack, call postTurn from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A user turn returns 202 with the turn id". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/sessions/test_turns.py.
 @task:P2-CHAT-03 @phase:2 @module:chat @feature:generate-pd @area:backend @size:M
 @depends:P2-CHAT-02,P1-LLM-02,P1-PLAT-05 @req:PD-01 @nfr:NFR-09
 @api:postTurn @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,llm-gateway-call

@@ -1,6 +1,7 @@
 # docs: 02-PRD.md § Tasks (items 3, 4), AC-11; 16-Test-strategy.md; 06-AI-pipeline-engineering-agents.md § Quality gates
 # paths: apps/api/app/pipelines/task_tests.py, apps/api/tests/unit/pipelines/test_task_tests.py, apps/api/tests/fixtures/llm/task_tests/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/app/pipelines/task_tests.py (fake provider, recorded fixtures) and read the output for "AC-11: an API task has one positive, one negative and one affected unit test". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P4-TASK-05 @phase:4 @module:tasks @feature:create-tasks @area:ai @size:M
 @depends:P4-TASK-03 @req:TK-03,TK-04 @ac:AC-11 @nfr:NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

@@ -1,5 +1,6 @@
 # docs: 06-Branching-strategy.md § Release; README.md; 00-README.md
 # paths: CHANGELOG.md, docs/, README.md
+# done: How to try it: not visible in the app. Run it as described in its paths (CHANGELOG.md) and check the first scenario: "The notes list features by module and the changes to the contract"; the CI job or the compose stack shows the result.
 @task:P6-REL-02 @phase:6 @module:release @feature:release-v1 @area:infra @size:S
 @depends:P6-REL-01
 @skills:task-bundle-workflow

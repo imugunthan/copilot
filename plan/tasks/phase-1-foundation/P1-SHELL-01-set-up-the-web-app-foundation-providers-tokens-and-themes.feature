@@ -1,5 +1,6 @@
 # docs: 07-UX-references.md § Design system; 14-State-management.md § Zustand stores; 07b-Best-practices-frontend.md § UI and design system; 12-Package-dependency-check.md (Midnight note)
 # paths: apps/web/src/main.tsx, apps/web/src/styles/tokens.css, apps/web/src/styles/app.css, apps/web/src/stores/ui.ts, apps/web/src/stores/toasts.ts, apps/web/src/test/renderWithProviders.tsx
+# done: How to try it: open the web app on the compose stack, then do the first scenario by hand: "Dark is the default and light is remembered". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test.
 # note: Midnight is not yet an npm package (name @reckonsys/midnight is a placeholder). Open point OP-08. Use a local vendored copy until published.
 @task:P1-SHELL-01 @phase:1 @module:web-shell @feature:platform @area:frontend @size:M
 @depends:P0-REPO-04 @nfr:NFR-11

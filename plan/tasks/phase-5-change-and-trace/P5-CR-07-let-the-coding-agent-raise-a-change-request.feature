@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Repository rules, § Change requests from agents; 02-PRD.md § Change requests
 # paths: apps/api/app/routers/agent.py, apps/api/app/services/agent_cr.py, apps/api/tests/unit/agent/test_cr.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/agent/test_cr.py and read the first scenario: "An agent raises a CR for its task". Its effect shows in the tasks that build on it.
 # note: The contract has no separate agent operation. This reuses createChangeRequest with an agent token; confirm in OP-28.
 @task:P5-CR-07 @phase:5 @module:change-requests @feature:change-requests @area:backend @size:S
 @depends:P5-CR-02,P4-AGENT-03 @req:CR-01 @nfr:NFR-04

@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Conventions (Chat: token, options, decision, done, error, Last-Event-ID); 03-TDD.md (120-second timeout per turn); sse-streaming-ui SKILL
 # paths: apps/api/app/routers/sessions.py, apps/api/app/services/session_stream.py, apps/api/tests/unit/sessions/test_stream.py, apps/api/tests/integration/test_session_stream.py
+# done: How to try it: on the compose stack, call streamSession from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Events arrive in order and end with done". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/sessions/test_stream.py.
 @task:P2-CHAT-04 @phase:2 @module:chat @feature:generate-pd @area:backend @size:M
 @depends:P2-CHAT-03,P1-JOB-03 @req:PD-01 @nfr:NFR-07
 @api:streamSession @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job

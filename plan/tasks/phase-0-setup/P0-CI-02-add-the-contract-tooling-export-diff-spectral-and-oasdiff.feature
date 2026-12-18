@@ -1,5 +1,6 @@
 # docs: 10-CI-pipeline.md § Backend workflow (Contract job), § Files the team creates with the first tasks; 01-OpenAPI-spec.md § Conventions (Versioning); contract-first-api SKILL § Steps, § Rules
 # paths: apps/api/app/tools/export_openapi.py, apps/api/app/tools/diff_openapi.py, apps/api/tests/unit/tools/test_diff_openapi.py, .spectral.yaml, .github/workflows/backend.yml
+# done: How to try it: not visible in the app. Run it as described in its paths (apps/api/app/tools/export_openapi.py) and check the first scenario: "Identical contracts produce no diff"; the CI job or the compose stack shows the result.
 # note: The empty app exports no operations yet, so the diff job is allowed to treat missing operations as "not yet implemented" until P1 routers land. Decide the switch-over point in this task.
 @task:P0-CI-02 @phase:0 @module:ci @feature:platform @area:infra @size:M
 @depends:P0-CI-01

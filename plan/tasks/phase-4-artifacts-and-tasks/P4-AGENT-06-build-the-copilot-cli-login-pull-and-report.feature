@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Task bundle; 02-PRD.md § Tasks (item 6); 08-Skills-for-coding-agents.md
 # paths: tools/copilot-cli/, tools/copilot-cli/tests/
+# done: How to try it: no screen or endpoint of its own; run pytest tools/copilot-cli/tests/ and read the first scenario: "Pull writes the bundle files into the repository". Its effect shows in the tasks that build on it.
 # note: The CLI location is not in the repository layout (OP-26). Assumed: tools/copilot-cli, Python, run with an agent token.
 @task:P4-AGENT-06 @phase:4 @module:agent @feature:run-coding-agent @area:backend @size:M
 @depends:P4-AGENT-05 @req:TK-06

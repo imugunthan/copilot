@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Spec Pack (item 3), AC-08; 01-OpenAPI-spec.md § Documents (generateDocument 409)
 # paths: apps/api/app/services/generation_gate.py, apps/api/tests/unit/documents/test_gate.py, apps/api/tests/integration/test_generate_gate.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/documents/test_gate.py and read the first scenario: "AC-08: two open blocking decisions stop the TDD generate". Its effect shows in the tasks that build on it.
 @task:P3-DEC-04 @phase:3 @module:decisions @feature:spec-pack-sessions @area:backend @size:S
 @depends:P3-DEC-03,P3-SPEC-03 @req:SP-03 @ac:AC-08
 @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

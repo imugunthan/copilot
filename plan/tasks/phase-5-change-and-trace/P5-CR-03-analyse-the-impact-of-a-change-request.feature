@@ -1,6 +1,7 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#8 Impact analysis); 02-PRD.md § Change requests (item 2), AC-13; 08-Data-hierarchy.md § Trace chain
 # paths: apps/api/app/worker/tasks/impact.py, apps/api/app/pipelines/impact.py, apps/api/tests/unit/pipelines/test_impact.py, apps/api/tests/fixtures/llm/impact/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_impact.py (fake provider, recorded fixtures) and read the output for "AC-13: a CR on the TDD data model lists tables, APIs, tasks and tests". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 # note: Impact-analyst skill is seeded in this task (not in P2-SKL-02 or P3-SKILL-04).
 @task:P5-CR-03 @phase:5 @module:change-requests @feature:change-requests @area:ai @size:M
 @depends:P5-CR-02,P4-TASK-06,P2-REQ-03 @req:CR-02 @ac:AC-13 @nfr:NFR-09

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Change requests (item 1); 01-OpenAPI-spec.md § Change requests; 10-Screen-summaries.md § 09 · Change requests
 # paths: apps/api/app/routers/change_requests.py, apps/api/app/services/change_requests.py, apps/api/tests/unit/change_requests/, apps/api/tests/integration/test_change_requests.py
+# done: How to try it: on the compose stack, call listChangeRequests,createChangeRequest,getChangeRequest from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Raising a CR against an approved TDD returns CR-xxx and a job". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/change_requests/.
 @task:P5-CR-02 @phase:5 @module:change-requests @feature:change-requests @area:backend @size:M
 @depends:P5-CR-01,P1-AUDIT-02 @req:CR-01
 @api:listChangeRequests,createChangeRequest,getChangeRequest @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

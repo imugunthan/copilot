@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Spec Pack (item 5), AC-09; 01-OpenAPI-spec.md § Documents (compareVersions)
 # paths: apps/api/app/routers/documents.py, apps/api/app/services/compare.py, apps/api/tests/unit/documents/test_compare.py, apps/api/tests/integration/test_compare.py
+# done: How to try it: on the compose stack, call compareVersions from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "AC-09: r4 against base r3 returns added and removed lines". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/documents/test_compare.py.
 # note: The prototype compare groups lines by section ("Changed", "Only in r3"); the contract is a line diff. The client groups the lines by heading (OP-20).
 @task:P3-DOC-01 @phase:3 @module:documents @feature:compare-versions @area:backend @size:M
 @depends:P2-PD-02 @req:SP-05 @ac:AC-09

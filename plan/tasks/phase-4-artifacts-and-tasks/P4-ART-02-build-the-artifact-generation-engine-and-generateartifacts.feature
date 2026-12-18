@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Engineering artifacts; 01-OpenAPI-spec.md § Artifacts (generateArtifacts); 03-TDD.md § Background jobs (Generate artifacts)
 # paths: apps/api/app/routers/artifacts.py, apps/api/app/services/artifact_engine.py, apps/api/tests/unit/artifacts/test_engine.py, apps/api/tests/integration/test_artifacts_generate.py
+# done: How to try it: on the compose stack, call generateArtifacts from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Generate returns 202 with one job for all 17". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/artifacts/test_engine.py.
 @task:P4-ART-02 @phase:4 @module:artifacts @feature:generate-artifacts @area:backend @size:M
 @depends:P4-ART-01,P3-SPEC-05,P1-JOB-03 @req:EA-01 @nfr:NFR-08
 @api:generateArtifacts @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job

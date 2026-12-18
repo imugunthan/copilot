@@ -1,5 +1,6 @@
 # docs: 07-UX-references.md § Product components to build (Chat drawer), § Interaction rules; sse-streaming-ui SKILL; ux-screens/states/03a-Sources-answer-question-chat.png, 04a-PD-clarification-chat.png
 # paths: apps/web/src/components/ChatDrawer.tsx, apps/web/src/components/__examples__/ChatDrawer.tsx, apps/web/src/stores/ui.ts
+# done: How to try it: open /p/<project>/sources in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Streamed tokens build the assistant message then commit on done". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/components/ChatDrawer.tsx.
 # note: Shared by Sources, Product definition and Spec Pack sessions. Develop against MSW SSE handlers.
 @task:P2-CHAT-06 @phase:2 @module:chat @feature:answer-open-questions @area:frontend @size:M
 @depends:P1-SHELL-05,P2-CHAT-04 @nfr:NFR-11

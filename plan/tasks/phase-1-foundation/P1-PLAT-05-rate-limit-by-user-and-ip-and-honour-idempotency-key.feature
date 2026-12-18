@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Conventions (Idempotency, Rate limits); 04-Sample-env.md (Rate limits row); 15-Authentication.md § Magic link
 # paths: apps/api/app/ratelimit.py, apps/api/app/idempotency.py, apps/api/tests/unit/test_ratelimit.py, apps/api/tests/unit/test_idempotency.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_ratelimit.py and read the first scenario: "A repeated key within 24 hours returns the first result". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-05 @phase:1 @module:platform @feature:platform @area:backend @size:M
 @depends:P1-PLAT-03 @nfr:NFR-04
 @skills:fastapi-endpoint,celery-job,pytest-cases

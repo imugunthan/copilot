@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Context and retrieval (Embeddings, Retrieval, Citations); 07a-Best-practices-backend.md § Performance targets; 04-ADR-log.md § ADR-003
 # paths: apps/api/app/pipelines/retrieval.py, apps/api/app/ingest/embed.py, apps/api/tests/unit/pipelines/test_retrieval.py
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_retrieval.py (fake provider, recorded fixtures) and read the output for "Retrieval returns 12 chunks after reciprocal rank fusion and rerank". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-SRC-10 @phase:2 @module:sources @feature:add-sources @area:ai @size:M
 @depends:P2-SRC-05,P1-LLM-03 @nfr:NFR-07
 @skills:celery-job,llm-gateway-call,pytest-cases

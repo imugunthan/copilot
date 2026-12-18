@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 09 · Change requests; 02-PRD.md § Change requests, AC-13; ux-screens/dark/09-Change-requests.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/change-requests.tsx, apps/web/src/features/change-requests/
+# done: How to try it: open /p/<project>/change-requests in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The list shows each CR with status and target". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/change-requests/.
 @task:P5-CR-08 @phase:5 @module:change-requests @feature:change-requests @area:frontend @size:M
 @depends:P5-CR-04,P1-SHELL-03 @req:CR-01,CR-02 @ac:AC-13 @nfr:NFR-11
 @screen:09-Change-requests @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

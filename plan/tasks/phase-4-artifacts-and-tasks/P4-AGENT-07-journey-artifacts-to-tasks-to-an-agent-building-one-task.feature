@@ -1,5 +1,6 @@
 # docs: 16-Test-strategy.md § End-to-end journeys (Artifacts to tasks); playwright-e2e SKILL
 # paths: apps/web/e2e/artifacts-to-tasks.spec.ts, tools/copilot-cli/tests/e2e/
+# done: How to try it: run the suite yourself: apps/web/e2e/artifacts-to-tasks.spec.ts (journeys: npx playwright test apps/web/e2e/artifacts-to-tasks.spec.ts against the compose stack). It must pass for the phase gate.
 @task:P4-AGENT-07 @phase:4 @module:agent @feature:run-coding-agent @area:test @size:M
 @depends:P4-AGENT-06,P4-TASK-10,P4-ART-11,P4-TASK-09 @req:TK-06 @ac:AC-12 @nfr:NFR-08
 @skills:playwright-e2e,task-bundle-workflow

@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 07 · Spec Pack; 02-PRD.md § Spec Pack; ux-screens/states/07a-*.png, 07b-*.png
 # paths: apps/web/src/features/spec-pack/DecisionSession.tsx, apps/web/src/features/spec-pack/DecisionList.tsx
+# done: How to try it: open /p/<project>/spec-pack in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Open a session and choose an option". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/spec-pack/DecisionSession.tsx.
 @task:P3-DEC-05 @phase:3 @module:decisions @feature:spec-pack-sessions @area:frontend @size:M
 @depends:P3-DEC-03,P3-SPEC-06,P2-CHAT-06 @req:SP-01,SP-02 @ac:AC-08 @nfr:NFR-11
 @screen:07-Spec-Pack @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases,sse-streaming-ui

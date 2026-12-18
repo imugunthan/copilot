@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § LLM providers (item 3); 05-AI-pipeline-product-AI.md § Model routing, fallback and cost; 03-Tables-and-fields.md (llm_settings, workspaces)
 # paths: apps/api/app/routers/llm.py, apps/api/app/services/llm_settings.py, apps/api/tests/unit/llm/test_settings.py, apps/api/tests/integration/test_llm_settings.py
+# done: How to try it: on the compose stack, call getLlmSettings,putLlmSettings from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Defaults and fallback are saved per task type". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/llm/test_settings.py.
 # note: The prototype shows one default and one fallback model; the PRD and schema are per task type. Open point OP-05. Build per task type; the screen task maps one pair onto all five until decided.
 @task:P1-LLM-06 @phase:1 @module:llm @feature:configure-llm-providers @area:backend @size:S
 @depends:P1-LLM-05 @req:LLM-02 @nfr:NFR-03

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition; 10-Screen-summaries.md § 04 · Product definition; 13-Router-design.md (/pd?tab=); ux-screens/dark/04-Product-definition.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/pd.tsx, apps/web/src/features/pd/
+# done: How to try it: open /p/<project>/pd in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The Human PD shows with chips and the section list". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/pd/.
 # note: Section review status has no API (OP-14). Build the panel from document sections and keep review marks client-side behind a flag until decided.
 @task:P2-PD-08 @phase:2 @module:product-definition @feature:review-and-approve-pd @area:frontend @size:M
 @depends:P1-SHELL-03,P2-PD-02,P2-PD-03,P2-CHAT-06 @req:PD-01,PD-06 @ac:AC-04 @nfr:NFR-11

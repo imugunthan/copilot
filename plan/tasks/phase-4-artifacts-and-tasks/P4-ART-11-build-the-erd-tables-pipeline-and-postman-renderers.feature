@@ -1,5 +1,6 @@
 # docs: 07-UX-references.md § Product components to build; ux-screens/states/08e-*.png, 08j-*.png, 08l-*.png, 08m-*.png
 # paths: apps/web/src/features/artifacts/renderers/
+# done: How to try it: open /p/<project>/artifacts in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The ERD renders tables and relations". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/artifacts/renderers/.
 # note: The prototype examples show the Trackonomy product data. The Co-Pilot's own artifacts will show the Co-Pilot (OP-22).
 @task:P4-ART-11 @phase:4 @module:artifacts @feature:generate-artifacts @area:frontend @size:M
 @depends:P4-ART-10 @req:EA-02 @nfr:NFR-11

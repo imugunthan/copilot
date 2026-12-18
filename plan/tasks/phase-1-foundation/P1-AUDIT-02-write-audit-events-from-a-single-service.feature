@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Audit); 07a-Best-practices-backend.md § Security and tenancy; 01-Product-Definition.md § Non-functional requirements (NFR-05)
 # paths: apps/api/app/services/audit.py, apps/api/tests/unit/audit/test_audit_service.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/audit/test_audit_service.py and read the first scenario: "A service call writes who, what, when and which versions". Its effect shows in the tasks that build on it.
 @task:P1-AUDIT-02 @phase:1 @module:audit @feature:platform @area:backend @size:S
 @depends:P1-AUDIT-01,P1-PLAT-02 @nfr:NFR-05
 @skills:fastapi-endpoint,pytest-cases,rls-and-tenancy

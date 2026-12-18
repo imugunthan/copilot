@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Engineering artifacts (artifacts, artifact_versions); schema.sql (artifacts_current_version_id_fk, artifact_versions_append_only)
 # paths: apps/api/migrations/versions/0016_artifacts.py, apps/api/app/models/artifact.py, apps/api/tests/unit/models/test_artifacts.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check artifacts,artifact_versions with psql (\d) and run pytest apps/api/tests/unit/models/test_artifacts.py.
 @task:P4-ART-01 @phase:4 @module:artifacts @feature:generate-artifacts @area:data @size:S
 @depends:P3-SPEC-01 @nfr:NFR-06
 @table:artifacts,artifact_versions @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

@@ -1,6 +1,7 @@
 # docs: 05-AI-pipeline-product-AI.md § Model routing, fallback and cost, § Skills and output checks (Guardrails); 05-Codebase-structure.md § LLM gateway: packages/llm; llm-gateway-call SKILL; 09-Third-party-integrations.md § Contracts with each provider
 # paths: packages/llm/gateway.py, packages/llm/messages.py, packages/llm/fake.py, packages/llm/budget.py, packages/llm/scrub.py, packages/llm/tests/, apps/api/tests/fixtures/llm/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest packages/llm/tests/ (fake provider, recorded fixtures) and read the output for "The fake provider replays a recorded response by request hash". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P1-LLM-02 @phase:1 @module:llm @feature:configure-llm-providers @area:ai @size:M
 @depends:P1-LLM-01,P1-PLAT-06,P1-JOB-02 @req:LLM-02 @nfr:NFR-09,NFR-03
 @skills:llm-gateway-call,celery-job,pytest-cases

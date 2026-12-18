@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 09 · Change requests; 02-PRD.md § Change requests; ux-screens/dark/09-Change-requests.png, ux-screens/states/
 # paths: apps/web/src/features/change-requests/DecisionPanel.tsx, apps/web/src/features/change-requests/RaiseDialog.tsx
+# done: How to try it: open /p/<project>/change-requests in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Approve CR-007 with a reason". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/change-requests/DecisionPanel.tsx.
 # note: The prototype lifecycle (submitted, assessing, approved, implementing, verified, closed) has API transitions only for approve and reject (OP-29). Show later steps read-only.
 @task:P5-CR-09 @phase:5 @module:change-requests @feature:change-requests @area:frontend @size:M
 @depends:P5-CR-08,P5-CR-05 @req:CR-01,CR-03 @nfr:NFR-11

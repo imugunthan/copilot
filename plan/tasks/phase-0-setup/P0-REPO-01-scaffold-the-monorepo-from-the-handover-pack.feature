@@ -1,6 +1,7 @@
 # docs: 05-Codebase-structure.md § Repository root, § Ownership (CODEOWNERS); 06-Branching-strategy.md § Branches; 00-README.md § Where this goes in the repository
 # paths: api/, apps/api/, apps/web/, packages/llm/, skills/, infra/, docs/, db/, .github/, .spectral.yaml, docker-compose.yml, .gitignore, .dockerignore, README.md
 # done: Branches main and develop exist with protection rules written down in README.md
+# done: How to try it: not visible in the app. Run it as described in its paths (api/) and check the first scenario: "The pack files land where the structure document puts them"; the CI job or the compose stack shows the result.
 @task:P0-REPO-01 @phase:0 @module:repo @feature:platform @area:infra @size:M
 @skills:task-bundle-workflow
 Feature: Scaffold the monorepo from the handover pack

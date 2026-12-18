@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Evaluation; 10-CI-pipeline.md; .github/workflows/
 # paths: .github/workflows/eval.yml, apps/api/tests/eval/judge.py, apps/api/tests/eval/thresholds.yml
+# done: How to try it: not visible in the app. Run it as described in its paths (.github/workflows/eval.yml) and check the first scenario: "A change to a skill runs the evaluation job"; the CI job or the compose stack shows the result.
 # note: Metrics and thresholds are proposals (OP-32).
 @task:P5-EVAL-02 @phase:5 @module:evaluation @feature:evaluate-ai @area:infra @size:M
 @depends:P5-EVAL-01,P0-CI-04 @nfr:NFR-09

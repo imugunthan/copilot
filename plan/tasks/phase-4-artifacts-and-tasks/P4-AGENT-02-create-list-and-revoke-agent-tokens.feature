@@ -1,5 +1,6 @@
 # docs: 15-Authentication.md § Agent tokens; 01-OpenAPI-spec.md § Agent tokens; 03-TDD.md § Security and tenancy
 # paths: apps/api/app/routers/agent_tokens.py, apps/api/app/services/agent_tokens.py, apps/api/tests/unit/agent_tokens/, apps/api/tests/integration/test_agent_tokens.py
+# done: How to try it: on the compose stack, call listAgentTokens,createAgentToken,revokeAgentToken from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Creating shows the token once". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/agent_tokens/.
 # note: No UI screen for agent tokens exists in the 13 boards (OP-25). Admin creates them by API or the CLI until a screen is designed.
 @task:P4-AGENT-02 @phase:4 @module:agent @feature:run-coding-agent @area:backend @size:M
 @depends:P4-AGENT-01,P1-AUTH-05,P1-AUDIT-02 @nfr:NFR-04

@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy; 15-Authentication.md; 09-Third-party-integrations.md; 07a-Best-practices-backend.md § Security and tenancy
 # paths: docs/security/review-v1.md, apps/api/tests/security/
+# done: How to try it: run the suite yourself: apps/api/tests/security/ (journeys: npx playwright test apps/api/tests/security/ against the compose stack). It must pass for the phase gate.
 @task:P6-SEC-01 @phase:6 @module:security @feature:harden-security @area:test @size:M
 @depends:P5-CR-07,P4-AGENT-03,P3-UX-05 @nfr:NFR-02,NFR-03,NFR-04,NFR-05,NFR-10
 @skills:rls-and-tenancy,task-bundle-workflow

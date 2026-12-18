@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Skills and output checks; 10-Screen-summaries.md § 12 · Skills; 02-PRD.md § Skills; ux-screens/dark/12-Skills.png
 # paths: apps/api/app/pipelines/skills/defaults/, apps/api/app/services/skills_seed.py, apps/api/tests/unit/skills/test_seed.py
+# done: How to try it: run pytest apps/api/tests/unit/skills/test_seed.py (fake provider, recorded fixtures) and read the output for "A new workspace gets the PD skills at v1 and active". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 # note: The other six Spec Pack skills and impact-analyst are seeded in P3-SKILL-04 and P5-CR-03. The prototype binds 11 templates; the PRD also mentions one skill per artifact kind (OP-10).
 @task:P2-SKL-02 @phase:2 @module:skills-seed @feature:configure-skills @area:ai @size:M
 @depends:P2-SKL-01,P1-LLM-02 @req:SK-02 @nfr:NFR-06

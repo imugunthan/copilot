@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#4 register JSON), § Skills and output checks (Structured parts); 08-Data-hierarchy.md § ID conventions; 03-Tables-and-fields.md (requirements)
 # paths: apps/api/app/pipelines/register.py, apps/api/app/services/requirements.py, apps/api/tests/unit/pipelines/test_register.py, apps/api/tests/fixtures/llm/register/
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_register.py (fake provider, recorded fixtures) and read the output for "The register parses against its schema and keeps IDs". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-PD-05 @phase:2 @module:product-definition @feature:generate-pd @area:ai @size:M
 @depends:P2-PD-04,P2-REQ-01,P2-SKL-02 @req:PD-03 @nfr:NFR-06
 @skills:celery-job,llm-gateway-call,pytest-cases

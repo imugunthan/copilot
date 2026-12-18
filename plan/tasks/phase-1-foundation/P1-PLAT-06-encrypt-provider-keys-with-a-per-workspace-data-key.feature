@@ -1,6 +1,7 @@
 # docs: 03-TDD.md § Security and tenancy (Secrets); 09-Third-party-integrations.md (AWS KMS row); 05-Codebase-structure.md § Backend (security/crypto.py)
 # paths: apps/api/app/security/crypto.py, apps/api/tests/unit/security/test_crypto.py
 # done: Security-sensitive: reviewed by the tech lead
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/security/test_crypto.py and read the first scenario: "A secret round-trips through the workspace data key". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-06 @phase:1 @module:platform @feature:platform @area:backend @size:M
 @depends:P1-PLAT-01 @nfr:NFR-02
 @skills:rls-and-tenancy,pytest-cases

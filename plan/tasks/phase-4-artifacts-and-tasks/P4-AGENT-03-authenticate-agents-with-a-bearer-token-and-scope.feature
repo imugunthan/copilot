@@ -1,5 +1,6 @@
 # docs: 15-Authentication.md § Agent tokens; 03-TDD.md § Security and tenancy (Authorisation)
 # paths: apps/api/app/auth/agent.py, apps/api/tests/unit/auth/test_agent_auth.py, apps/api/tests/integration/test_agent_scope.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/auth/test_agent_auth.py and read the first scenario: "A valid token reaches the bundle endpoint of its project". Its effect shows in the tasks that build on it.
 @task:P4-AGENT-03 @phase:4 @module:agent @feature:run-coding-agent @area:backend @size:M
 @depends:P4-AGENT-02 @nfr:NFR-04,NFR-05
 @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

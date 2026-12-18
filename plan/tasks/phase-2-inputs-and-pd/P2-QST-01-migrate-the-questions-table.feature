@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Sources and questions (questions); 08-Data-hierarchy.md § Alignment with the prototype (Open unknowns)
 # paths: apps/api/migrations/versions/0010_questions.py, apps/api/app/models/question.py, apps/api/tests/unit/models/test_questions.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check questions with psql (\d) and run pytest apps/api/tests/unit/models/test_questions.py.
 @task:P2-QST-01 @phase:2 @module:questions @feature:answer-open-questions @area:data @size:S
 @depends:P2-SRC-01,P2-CHAT-01 @nfr:NFR-01
 @table:questions @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

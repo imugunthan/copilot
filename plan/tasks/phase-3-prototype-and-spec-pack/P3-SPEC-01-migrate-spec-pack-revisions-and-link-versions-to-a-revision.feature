@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Documents (spec_pack_revisions); schema.sql (spec_pack_revisions_pd_version_id_fk, document_versions_spec_pack_revision_fk); 08-Data-hierarchy.md § Versioning
 # paths: apps/api/migrations/versions/0015_spec_pack_revisions.py, apps/api/app/models/spec_pack.py, apps/api/tests/unit/models/test_spec_pack.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check spec_pack_revisions with psql (\d) and run pytest apps/api/tests/unit/models/test_spec_pack.py.
 # note: Adds the FK on document_versions.spec_pack_revision_id left open in P2-PD-01.
 @task:P3-SPEC-01 @phase:3 @module:spec-pack @feature:generate-spec-pack @area:data @size:M
 @depends:P2-PD-01,P3-DEC-01 @nfr:NFR-06

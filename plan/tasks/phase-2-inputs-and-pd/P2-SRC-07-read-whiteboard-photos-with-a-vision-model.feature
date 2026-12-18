@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#1 Source understanding), § Model routing (Vision); 10-Screen-summaries.md § 03 · Sources
 # paths: apps/api/app/ingest/image.py, apps/api/tests/unit/ingest/test_image.py, apps/api/tests/fixtures/llm/vision/
+# done: How to try it: run pytest apps/api/tests/unit/ingest/test_image.py (fake provider, recorded fixtures) and read the output for "A photo gets a text and diagram description". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-SRC-07 @phase:2 @module:sources @feature:add-sources @area:ai @size:M
 @depends:P2-SRC-04,P1-LLM-03 @req:SRC-03 @nfr:NFR-09
 @skills:llm-gateway-call,celery-job,pytest-cases

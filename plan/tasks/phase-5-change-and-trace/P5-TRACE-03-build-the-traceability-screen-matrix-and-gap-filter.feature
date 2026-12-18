@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 10 · Traceability; 02-PRD.md § Traceability, AC-14; ux-screens/dark/10-Traceability.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/trace.tsx, apps/web/src/features/trace/
+# done: How to try it: open /p/<project>/trace in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The matrix shows each requirement with its chain". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/trace/.
 @task:P5-TRACE-03 @phase:5 @module:traceability @feature:traceability @area:frontend @size:M
 @depends:P5-TRACE-01,P1-SHELL-03 @req:TR-01,TR-02 @ac:AC-14 @nfr:NFR-11
 @screen:10-Traceability @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

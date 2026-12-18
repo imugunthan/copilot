@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § LLM providers; 10-Screen-summaries.md § 11 · LLM providers; ux-screens/dark/11-LLM-providers.png
 # paths: apps/web/src/features/llm-admin/UsagePanel.tsx
+# done: How to try it: open /admin/llm-providers in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The panel shows tokens, cost and budget". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/llm-admin/UsagePanel.tsx.
 # note: The prototype shows no usage panel on the LLM providers board (OP-31). Built as a section below the provider list.
 @task:P5-USAGE-03 @phase:5 @module:usage @feature:track-usage @area:frontend @size:S
 @depends:P5-USAGE-01,P1-ADMIN-02 @req:LLM-03 @nfr:NFR-11

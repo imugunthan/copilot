@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Platform (jobs); 03-TDD.md § Background jobs
 # paths: apps/api/migrations/versions/0004_jobs.py, apps/api/app/models/job.py, apps/api/tests/unit/models/test_jobs.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check jobs with psql (\d) and run pytest apps/api/tests/unit/models/test_jobs.py.
 @task:P1-JOB-01 @phase:1 @module:jobs @feature:platform @area:data @size:S
 @depends:P1-PROJ-01 @nfr:NFR-09
 @table:jobs @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Repository rules for agents; 06-Branching-strategy.md § Pull request rules; 08-Skills-for-coding-agents.md § How skills are maintained
 # paths: AGENTS.md, CLAUDE.md, .github/pull_request_template.md, README.md
+# done: How to try it: not visible in the app. Run it as described in its paths (AGENTS.md) and check the first scenario: "CLAUDE.md points to AGENTS.md"; the CI job or the compose stack shows the result.
 @task:P0-REPO-02 @phase:0 @module:repo @feature:platform @area:infra @size:S
 @depends:P0-REPO-01
 @skills:task-bundle-workflow

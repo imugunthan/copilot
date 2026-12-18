@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Platform (audit_events), § Rules (append-only); schema.sql (audit_events_append_only)
 # paths: apps/api/migrations/versions/0005_audit_events.py, apps/api/app/models/audit_event.py, apps/api/tests/unit/models/test_audit.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check audit_events with psql (\d) and run pytest apps/api/tests/unit/models/test_audit.py.
 @task:P1-AUDIT-01 @phase:1 @module:audit @feature:platform @area:data @size:S
 @depends:P1-WS-01 @nfr:NFR-05
 @table:audit_events @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

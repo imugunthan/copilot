@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Tasks (tasks, task_dependencies, task_tests); 08-Data-hierarchy.md § ID conventions (TASK-211); schema.sql (tasks_tenant)
 # paths: apps/api/migrations/versions/0017_tasks.py, apps/api/app/models/task.py, apps/api/tests/unit/models/test_tasks.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check tasks,task_dependencies,task_tests with psql (\d) and run pytest apps/api/tests/unit/models/test_tasks.py.
 @task:P4-TASK-01 @phase:4 @module:tasks @feature:create-tasks @area:data @size:M
 @depends:P4-ART-01,P2-REQ-01 @nfr:NFR-06
 @table:tasks,task_dependencies,task_tests @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

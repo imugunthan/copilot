@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Workspaces; 15-Authentication.md § OIDC (first sign-in of an invited email); 03-TDD.md § Security and tenancy (Audit)
 # paths: apps/api/app/routers/workspaces.py, apps/api/app/services/members.py, apps/api/app/integrations/ses.py, apps/api/tests/unit/members/, apps/api/tests/integration/test_members.py
+# done: How to try it: on the compose stack, call listMembers,inviteMember,updateMember,removeMember from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Inviting a new email creates a membership and sends the invite". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/members/.
 @task:P1-WS-03 @phase:1 @module:workspaces @feature:workspace-admin @area:backend @size:M
 @depends:P1-WS-01,P1-AUTH-05,P1-AUDIT-02,P1-AUTH-02 @nfr:NFR-05
 @api:listMembers,inviteMember,updateMember,removeMember @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

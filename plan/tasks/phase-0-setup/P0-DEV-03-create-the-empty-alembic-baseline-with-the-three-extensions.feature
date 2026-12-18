@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Rules for every table; schema.sql (header, functions); sqlalchemy-model-and-migration SKILL § Migration
 # paths: apps/api/alembic.ini, apps/api/migrations/env.py, apps/api/migrations/versions/0001_baseline.py, apps/api/migrations/templates/rls.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check the tables with psql (\d) and run pytest apps/api/alembic.ini.
 # note: Open point OP-04: pg_uuidv7 is not in RDS or the pgvector image. The baseline must define uuidv7() through the chosen route once decided.
 @task:P0-DEV-03 @phase:0 @module:dev-env @feature:platform @area:data @size:S
 @depends:P0-REPO-03 @nfr:NFR-01

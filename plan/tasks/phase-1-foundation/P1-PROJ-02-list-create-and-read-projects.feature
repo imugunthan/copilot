@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Projects and Overview (items 1, 2); 01-OpenAPI-spec.md § Projects; 03-Tables-and-fields.md (projects)
 # paths: apps/api/app/routers/projects.py, apps/api/app/services/projects.py, apps/api/app/schemas/projects.py, apps/api/tests/unit/projects/, apps/api/tests/integration/test_projects.py
+# done: How to try it: on the compose stack, call listProjects,createProject,getProject from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Creating a project starts it at the Sources stage". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/projects/.
 @task:P1-PROJ-02 @phase:1 @module:projects @feature:manage-projects @area:backend @size:M
 @depends:P1-PROJ-01,P1-AUTH-05,P1-AUDIT-02 @nfr:NFR-01
 @api:listProjects,createProject,getProject @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

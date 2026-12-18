@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition (items 5, 6); 07-UX-references.md § Interaction rules (Confirmation); ux-screens/states/04b-PD-export-dialog.png
 # paths: apps/web/src/features/pd/ExportDialog.tsx, apps/web/src/features/pd/ApproveDialog.tsx
+# done: How to try it: open /p/<project>/pd in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "AC-06: export by capability as DOCX downloads a zip". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/pd/ExportDialog.tsx.
 # note: Dialog fields follow the PRD (scope and Markdown, DOCX, PDF) until OP-15 is decided; the prototype shows Register format Markdown or JSON.
 @task:P2-PD-10 @phase:2 @module:product-definition @feature:export-pd @area:frontend @size:M
 @depends:P2-PD-09,P2-PD-06,P2-PD-07 @req:PD-05,PD-06 @ac:AC-06 @nfr:NFR-11

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Tasks (items 5, 6), AC-12; 01-OpenAPI-spec.md § Tasks (sendTasks, updateTask); 10-Screen-summaries.md § 08b · Tasks
 # paths: apps/api/app/routers/tasks.py, apps/api/app/services/task_send.py, apps/api/tests/unit/tasks/test_send.py, apps/api/tests/integration/test_tasks_send.py
+# done: How to try it: on the compose stack, call sendTasks,updateTask from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Send moves Ready tasks to With agent and gives pull commands". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/tasks/test_send.py.
 @task:P4-TASK-07 @phase:4 @module:tasks @feature:send-tasks-to-agent @area:backend @size:M
 @depends:P4-TASK-06,P1-AUDIT-02 @req:TK-05,TK-06 @ac:AC-12
 @api:sendTasks,updateTask @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

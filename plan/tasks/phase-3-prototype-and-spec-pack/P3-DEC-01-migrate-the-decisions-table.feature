@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Sessions and decisions (decisions); 08-Data-hierarchy.md § ID conventions (D-004)
 # paths: apps/api/migrations/versions/0014_decisions.py, apps/api/app/models/decision.py, apps/api/tests/unit/models/test_decisions.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check decisions with psql (\d) and run pytest apps/api/tests/unit/models/test_decisions.py.
 @task:P3-DEC-01 @phase:3 @module:decisions @feature:spec-pack-sessions @area:data @size:S
 @depends:P2-CHAT-01
 @table:decisions @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

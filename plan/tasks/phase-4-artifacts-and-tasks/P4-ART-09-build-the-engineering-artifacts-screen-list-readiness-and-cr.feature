@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 08 · Engineering artifacts; 02-PRD.md AC-10; ux-screens/dark/08-Engineering-artifacts.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/artifacts.tsx, apps/web/src/features/artifacts/
+# done: How to try it: open /p/<project>/artifacts in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The list shows 17 artifacts with readiness". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/artifacts/.
 @task:P4-ART-09 @phase:4 @module:artifacts @feature:generate-artifacts @area:frontend @size:M
 @depends:P4-ART-08,P1-SHELL-03 @req:EA-01,EA-02,EA-04 @ac:AC-10 @nfr:NFR-11
 @screen:08-Engineering-artifacts @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

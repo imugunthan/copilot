@@ -1,5 +1,5 @@
 {
-  "plan_version": 1,
+  "plan_version": 2,
   "created_at": "2026-12-18T09:09:22+00:00",
   "tasks": {
     "P0-CI-01": {
@@ -4086,7 +4086,15 @@
       "to": "plan initialised",
       "agent": null,
       "note": "183 tasks"
+    },
+    {
+      "at": "2026-12-18T09:58:16+00:00",
+      "task": null,
+      "from": null,
+      "to": "plan synced to version 2",
+      "agent": null,
+      "note": "0 tasks added"
     }
   ],
-  "updated_at": "2026-12-18T09:09:22+00:00"
+  "updated_at": "2026-12-18T09:58:16+00:00"
 }

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § UX Prototype; 10-Screen-summaries.md § 06 · UX Prototype; ux-screens/dark/06-UX-prototype.png, ux-screens/states/06a-*.png, 06b-*.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/ux.tsx, apps/web/src/features/prototype/
+# done: How to try it: open /p/<project>/prototype in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The prototype renders with the screen list". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/prototype/.
 @task:P3-UX-06 @phase:3 @module:prototype @feature:review-prototype @area:frontend @size:M
 @depends:P3-UX-04,P3-UX-05,P1-SHELL-03 @req:UX-01,UX-02,UX-03,UX-04 @ac:AC-07 @nfr:NFR-10,NFR-11
 @screen:06-UX-prototype @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases,sse-streaming-ui

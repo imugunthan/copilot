@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Change requests (item 3); 01-OpenAPI-spec.md § Change requests (decideChangeRequest); 03-TDD.md § Security and tenancy (Authorisation)
 # paths: apps/api/app/routers/change_requests.py, apps/api/app/services/cr_decision.py, apps/api/tests/unit/change_requests/test_decide.py, apps/api/tests/integration/test_cr_decide.py
+# done: How to try it: on the compose stack, call decideChangeRequest from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The owner approves CR-007 with a reason". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/change_requests/test_decide.py.
 # note: The PRD says the owners of the affected documents approve; the prototype shows the decision panel to the product owner (OP-27). Build: owner of the target document, with a workspace-admin override.
 @task:P5-CR-05 @phase:5 @module:change-requests @feature:change-requests @area:backend @size:M
 @depends:P5-CR-04,P1-AUDIT-02 @req:CR-03

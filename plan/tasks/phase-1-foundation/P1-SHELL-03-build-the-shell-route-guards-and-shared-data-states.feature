@@ -1,5 +1,6 @@
 # docs: 13-Router-design.md § Route tree, § Guards, § Navigation shell; 09-Screen-flow-and-navigation.md § Navigation structure; 07-UX-references.md § Interaction rules; 07b-Best-practices-frontend.md § UI and design system
 # paths: apps/web/src/routes/__root.tsx, apps/web/src/routes/w.$workspaceSlug/route.tsx, apps/web/src/routes/w.$workspaceSlug/admin/route.tsx, apps/web/src/components/SideNav.tsx, apps/web/src/components/TopBar.tsx, apps/web/src/components/states/
+# done: How to try it: open the web app on the compose stack, then do the first scenario by hand: "The side navigation groups Workspace, the project and Administration". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/components/SideNav.tsx.
 # note: Search (Ctrl K) and the Filters button show in the prototype but no search API exists in the contract. Open point OP-07. Render them disabled with a reason.
 @task:P1-SHELL-03 @phase:1 @module:web-shell @feature:platform @area:frontend @size:M
 @depends:P1-SHELL-02,P1-AUTH-04 @nfr:NFR-11

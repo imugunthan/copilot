@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Tenant isolation); 04-Sample-env.md (Storage row); 09-Third-party-integrations.md (Amazon S3 row)
 # paths: apps/api/app/integrations/s3.py, apps/api/tests/unit/integrations/test_s3.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/integrations/test_s3.py and read the first scenario: "Keys start with the workspace prefix". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-07 @phase:1 @module:platform @feature:platform @area:backend @size:S
 @depends:P1-PLAT-01 @nfr:NFR-01
 @skills:rls-and-tenancy,pytest-cases

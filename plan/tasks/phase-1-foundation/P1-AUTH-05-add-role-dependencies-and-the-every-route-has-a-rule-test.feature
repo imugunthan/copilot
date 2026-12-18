@@ -1,6 +1,7 @@
 # docs: 15-Authentication.md § Authorisation, § Agent tokens; 03-TDD.md § Security and tenancy (Authorisation); 05-Codebase-structure.md § Backend (deps.py)
 # paths: apps/api/app/deps.py, apps/api/tests/unit/test_route_authorisation.py
 # done: Security-sensitive: reviewed by the tech lead
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_route_authorisation.py and read the first scenario: "require_project_role accepts the listed roles". Its effect shows in the tasks that build on it.
 @task:P1-AUTH-05 @phase:1 @module:auth @feature:sign-in @area:backend @size:M
 @depends:P1-AUTH-01,P1-PROJ-01 @nfr:NFR-04
 @skills:fastapi-endpoint,rls-and-tenancy,pytest-cases

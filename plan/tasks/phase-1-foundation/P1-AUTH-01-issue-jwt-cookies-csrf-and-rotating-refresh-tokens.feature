@@ -1,6 +1,7 @@
 # docs: 15-Authentication.md § Tokens and cookies, § Tests; 03-TDD.md § Security and tenancy (Authentication); 01-OpenAPI-spec.md § Auth
 # paths: apps/api/app/security/jwt.py, apps/api/app/security/csrf.py, apps/api/app/routers/auth.py, apps/api/app/services/sessions.py, apps/api/tests/unit/auth/, apps/api/tests/integration/test_session.py
 # done: Security-sensitive: reviewed by the tech lead
+# done: How to try it: on the compose stack, call refreshSession,logout from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Refresh rotates the token and issues a new access token". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/auth/.
 @task:P1-AUTH-01 @phase:1 @module:auth @feature:sign-in @area:backend @size:M
 @depends:P1-PLAT-02,P1-PLAT-05,P1-WS-01 @nfr:NFR-04
 @api:refreshSession,logout @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

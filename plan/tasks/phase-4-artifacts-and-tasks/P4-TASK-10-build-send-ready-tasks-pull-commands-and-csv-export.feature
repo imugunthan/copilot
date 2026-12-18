@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Tasks (items 5, 6); 10-Screen-summaries.md § 08b · Tasks; ux-screens/dark/08b-Tasks.png
 # paths: apps/web/src/features/tasks/SendButton.tsx, apps/web/src/features/tasks/csv.ts
+# done: How to try it: open /p/<project>/tasks in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Send ready tasks confirms the count and the Blocked ones left out". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/tasks/SendButton.tsx.
 # note: Jira and Linear export have no API; only CSV is built (OP-23). TK-07 stays Could.
 @task:P4-TASK-10 @phase:4 @module:tasks @feature:send-tasks-to-agent @area:frontend @size:M
 @depends:P4-TASK-08,P4-TASK-07 @req:TK-06,TK-07 @ac:AC-12 @nfr:NFR-11

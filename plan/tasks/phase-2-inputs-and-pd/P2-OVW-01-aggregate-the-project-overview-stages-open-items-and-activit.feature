@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Projects and Overview (item 3); 01-OpenAPI-spec.md § Projects (getOverview); 07a-Best-practices-backend.md § Data access (query-count test); 10-Screen-summaries.md § 02 · Overview
 # paths: apps/api/app/routers/projects.py, apps/api/app/services/overview.py, apps/api/tests/unit/projects/test_overview.py, apps/api/tests/integration/test_overview.py
+# done: How to try it: on the compose stack, call getOverview from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The overview returns six stages with a status". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/projects/test_overview.py.
 @task:P2-OVW-01 @phase:2 @module:overview @feature:manage-projects @area:backend @size:M
 @depends:P2-QST-04,P2-PD-06,P2-SRC-11 @req:SRC-07 @ac:AC-03 @nfr:NFR-07
 @api:getOverview @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

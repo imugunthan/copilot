@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Admin (agent_tokens); 15-Authentication.md § Agent tokens; schema.sql (agent_tokens_tenant)
 # paths: apps/api/migrations/versions/0018_agent_tokens.py, apps/api/app/models/agent_token.py, apps/api/tests/unit/models/test_agent_tokens.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check agent_tokens with psql (\d) and run pytest apps/api/tests/unit/models/test_agent_tokens.py.
 # note: Token lifetime is 30 days in the TDD and up to 90 days in the schema and auth doc (OP-24). Build the schema limit with a configurable default.
 @task:P4-AGENT-01 @phase:4 @module:agent @feature:run-coding-agent @area:data @size:S
 @depends:P1-WS-01 @nfr:NFR-04

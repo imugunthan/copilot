@@ -1,5 +1,6 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Quality gates; 01-OpenAPI-spec.md § Agent (reportTaskStatus)
 # paths: apps/api/app/routers/agent.py, apps/api/app/services/task_report.py, apps/api/tests/unit/agent/test_report.py, apps/api/tests/integration/test_report.py
+# done: How to try it: on the compose stack, call reportTaskStatus from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Reporting implemented unblocks dependents". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/agent/test_report.py.
 @task:P4-AGENT-05 @phase:4 @module:agent @feature:run-coding-agent @area:backend @size:M
 @depends:P4-AGENT-04,P4-TASK-04 @req:TK-05 @ac:AC-12
 @api:reportTaskStatus @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

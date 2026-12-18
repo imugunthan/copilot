@@ -1,5 +1,6 @@
 # docs: 13-Router-design.md § Routes (/sign-in, /auth/callback); 15-Authentication.md § Sign-in with OIDC, § Magic link; 04-Sample-env.md § Frontend variables (VITE_AUTH_PROVIDERS)
 # paths: apps/web/src/routes/sign-in.tsx, apps/web/src/routes/auth.callback.tsx, apps/web/src/features/auth/
+# done: How to try it: open the web app on the compose stack, then do the first scenario by hand: "The screen offers the providers in VITE_AUTH_PROVIDERS". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/auth/.
 # note: Sign-in is not one of the 13 prototype boards; it follows the Midnight sign-in pattern. Open point OP-09.
 @task:P1-SHELL-04 @phase:1 @module:web-shell @feature:sign-in @area:frontend @size:M
 @depends:P1-SHELL-03,P1-AUTH-02,P1-AUTH-03 @nfr:NFR-04

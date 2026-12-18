@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Engineering artifacts; 01-OpenAPI-spec.md § Artifacts
 # paths: apps/api/app/routers/artifacts.py, apps/api/app/services/artifacts.py, apps/api/tests/unit/artifacts/test_read.py, apps/api/tests/integration/test_artifacts_read.py
+# done: How to try it: on the compose stack, call listArtifacts,listArtifactVersions,regenerateArtifact,downloadArtifacts from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The list shows 17 artifacts with status and version". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/artifacts/test_read.py.
 @task:P4-ART-08 @phase:4 @module:artifacts @feature:generate-artifacts @area:backend @size:M
 @depends:P4-ART-02,P1-PLAT-07 @req:EA-02,EA-03
 @api:listArtifacts,listArtifactVersions,regenerateArtifact,downloadArtifacts @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job

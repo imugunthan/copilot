@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#6 Spec Pack decision session); 02-PRD.md § Spec Pack (items 1, 2); ux-screens/states/07a-*.png
 # paths: apps/api/app/pipelines/decision_session.py, apps/api/tests/unit/pipelines/test_decision_session.py, apps/api/tests/fixtures/llm/decisions/
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_decision_session.py (fake provider, recorded fixtures) and read the output for "The TDD session raises decisions with options and a recommendation". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P3-DEC-02 @phase:3 @module:decisions @feature:spec-pack-sessions @area:ai @size:M
 @depends:P3-DEC-01,P2-CHAT-05,P3-SKILL-04 @req:SP-01 @ac:AC-08 @nfr:NFR-09
 @skills:llm-gateway-call,celery-job,pytest-cases

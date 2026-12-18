@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Context and retrieval (Citations), § AI features (#4 checks); 08-Data-hierarchy.md § Trace chain; 03-Tables-and-fields.md (trace_links)
 # paths: apps/api/app/pipelines/citations.py, apps/api/app/pipelines/checks/pd_links.py, apps/api/tests/unit/pipelines/test_citations.py
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_citations.py (fake provider, recorded fixtures) and read the output for "Inline [S12] citations become links and leave the visible text". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-REQ-03 @phase:2 @module:requirements @feature:generate-pd @area:ai @size:M
 @depends:P2-PD-05,P2-REQ-01 @req:PD-04 @ac:AC-05 @nfr:NFR-06
 @skills:celery-job,llm-gateway-call,pytest-cases

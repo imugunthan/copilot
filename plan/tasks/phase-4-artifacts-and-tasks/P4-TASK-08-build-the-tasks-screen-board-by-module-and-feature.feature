@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 08b · Tasks; 02-PRD.md § Tasks; ux-screens/dark/08b-Tasks.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/tasks.tsx, apps/web/src/features/tasks/
+# done: How to try it: open /p/<project>/tasks in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Group by module or by feature". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/tasks/.
 @task:P4-TASK-08 @phase:4 @module:tasks @feature:create-tasks @area:frontend @size:M
 @depends:P4-TASK-06,P4-ART-09 @req:TK-01,TK-05 @ac:AC-12 @nfr:NFR-11
 @screen:08b-Tasks @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

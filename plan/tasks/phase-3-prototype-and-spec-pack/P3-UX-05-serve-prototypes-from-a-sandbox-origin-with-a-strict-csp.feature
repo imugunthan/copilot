@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Security and tenancy (Prototype sandbox); 08-Auth-and-access-model.md (or 15-Auth-and-access-model); prototype-sandbox.conf; 02-PRD.md AC-07
 # paths: infra/prototype-sandbox.conf, infra/terraform/modules/sandbox/, apps/web/e2e/sandbox-isolation.spec.ts, docker-compose.yml
+# done: How to try it: not visible in the app. Run it as described in its paths (infra/prototype-sandbox.conf) and check the first scenario: "The sandbox serves the file with CSP and sandbox headers"; the CI job or the compose stack shows the result.
 # note: Local origin is a different port or host name so cookies and CORS differ, as in the compose file.
 @task:P3-UX-05 @phase:3 @module:prototype @feature:review-prototype @area:infra @size:M
 @depends:P3-UX-02,P0-DEV-01 @req:UX-02 @ac:AC-07 @nfr:NFR-10

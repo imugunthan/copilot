@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Sources and questions (sources, source_chunks); 04-ADR-log.md § ADR-003
 # paths: apps/api/migrations/versions/0009_sources.py, apps/api/app/models/source.py, apps/api/tests/unit/models/test_sources.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check sources,source_chunks with psql (\d) and run pytest apps/api/tests/unit/models/test_sources.py.
 # note: ADR-003 (pgvector) is Proposed; see OP-02. The column is vector(1536); the dimension follows the workspace embedding model.
 @task:P2-SRC-01 @phase:2 @module:sources @feature:add-sources @area:data @size:M
 @depends:P1-PROJ-01 @nfr:NFR-01

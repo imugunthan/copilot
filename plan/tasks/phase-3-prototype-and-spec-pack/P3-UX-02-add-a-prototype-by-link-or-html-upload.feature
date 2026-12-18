@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § UX Prototype (items 1, 2); 01-OpenAPI-spec.md § Prototype (addPrototype); 03-TDD.md § Security and tenancy (Prototype sandbox)
 # paths: apps/api/app/routers/prototypes.py, apps/api/app/services/prototypes.py, apps/api/tests/unit/prototypes/, apps/api/tests/integration/test_prototype_add.py
+# done: How to try it: on the compose stack, call addPrototype from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A link prototype is stored and its screens extraction starts". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/prototypes/.
 # note: Sandbox rendering is in P3-UX-04; this task stores the file under a prefix served only from the sandbox origin.
 @task:P3-UX-02 @phase:3 @module:prototype @feature:review-prototype @area:backend @size:M
 @depends:P3-UX-01,P2-SRC-02,P1-AUTH-05 @req:UX-01,UX-02 @ac:AC-07 @nfr:NFR-10

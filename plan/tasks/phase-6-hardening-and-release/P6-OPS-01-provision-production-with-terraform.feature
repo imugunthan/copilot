@@ -1,6 +1,7 @@
 # docs: 03-TDD.md § Environments; 11-Docker-setup.md; 04-Sample-env.md; 04-ADR-log.md § ADR-001
 # paths: infra/terraform/, infra/terraform/envs/prod/
 # why-large: One module set (network, ECS, RDS, Redis, S3, KMS) that is one reviewable plan; splitting leaves unusable partial environments.
+# done: How to try it: not visible in the app. Run it as described in its paths (infra/terraform/) and check the first scenario: "A plan for production has no unexpected change and applies cleanly on staging"; the CI job or the compose stack shows the result.
 # note: RDS has no pg_uuidv7 (OP-04); IDs must come from the app or an allowed extension.
 @task:P6-OPS-01 @phase:6 @module:operations @feature:operate-in-production @area:infra @size:L
 @depends:P0-DEV-03,P5-EVAL-02,P3-UX-05 @nfr:NFR-04,NFR-05

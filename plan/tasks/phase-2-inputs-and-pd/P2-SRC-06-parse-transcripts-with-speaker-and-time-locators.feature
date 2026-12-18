@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Context and retrieval (Chunking); 01-Product-Definition.md § Requirement register (SRC-02); 12-Package-dependency-check.md (webvtt-py)
 # paths: apps/api/app/ingest/transcript.py, apps/api/tests/unit/ingest/test_transcript.py, apps/api/tests/fixtures/sources/discovery_call_03_dec.vtt
+# done: How to try it: run pytest apps/api/tests/unit/ingest/test_transcript.py (fake provider, recorded fixtures) and read the output for "Speaker turns group to about 800 tokens with a start time". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-SRC-06 @phase:2 @module:sources @feature:add-sources @area:ai @size:S
 @depends:P2-SRC-04 @req:SRC-02
 @skills:celery-job,pytest-cases

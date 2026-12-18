@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Sessions and decisions (chat_sessions, chat_turns); schema.sql (chat_sessions_tenant, chat_turns_tenant)
 # paths: apps/api/migrations/versions/0008_chat.py, apps/api/app/models/chat.py, apps/api/tests/unit/models/test_chat.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check chat_sessions,chat_turns with psql (\d) and run pytest apps/api/tests/unit/models/test_chat.py.
 @task:P2-CHAT-01 @phase:2 @module:chat @feature:answer-open-questions @area:data @size:S
 @depends:P2-SKL-01,P1-PROJ-01
 @table:chat_sessions,chat_turns @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

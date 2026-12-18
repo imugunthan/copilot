@@ -1,6 +1,7 @@
 # docs: 02-PRD.md § Sources (item 3), § Acceptance criteria (AC-01); 05-AI-pipeline-product-AI.md § AI features (#2); 03-TDD.md § Background jobs (Extract questions)
 # paths: apps/api/app/worker/tasks/extract_questions.py, apps/api/app/pipelines/questions.py, apps/api/app/services/questions.py, apps/api/tests/unit/questions/, apps/api/tests/fixtures/llm/questions/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/tests/unit/questions/ (fake provider, recorded fixtures) and read the output for "AC-01: questions cite the transcript and its time". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-QST-02 @phase:2 @module:questions @feature:answer-open-questions @area:ai @size:M
 @depends:P2-QST-01,P2-SRC-10,P2-SKL-02 @req:SRC-05 @ac:AC-01 @nfr:NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

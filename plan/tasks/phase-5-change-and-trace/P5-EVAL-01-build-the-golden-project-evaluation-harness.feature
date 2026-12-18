@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § Evaluation; 16-Test-strategy.md § AI evaluation
 # paths: apps/api/tests/eval/, apps/api/tests/eval/golden/trackonomy/, apps/api/tests/eval/README.md
+# done: How to try it: run the suite yourself: apps/api/tests/eval/ (journeys: npx playwright test apps/api/tests/eval/ against the compose stack). It must pass for the phase gate.
 @task:P5-EVAL-01 @phase:5 @module:evaluation @feature:evaluate-ai @area:test @size:M
 @depends:P2-PD-05,P3-SPEC-02,P4-TASK-03 @nfr:NFR-09
 @skills:pytest-cases,llm-gateway-call,task-bundle-workflow

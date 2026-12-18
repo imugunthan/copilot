@@ -1,6 +1,7 @@
 # docs: 05-AI-pipeline-product-AI.md § Generation pipeline, § AI features (#7); 02-PRD.md § Spec Pack (item 3)
 # paths: apps/api/app/pipelines/spec_pack_docs.py, apps/api/app/worker/tasks/generate_spec_doc.py, apps/api/tests/unit/pipelines/test_spec_docs.py, apps/api/tests/fixtures/llm/specpack/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_spec_docs.py (fake provider, recorded fixtures) and read the output for "The TDD is written from decisions with every requirement referenced". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P3-SPEC-02 @phase:3 @module:spec-pack @feature:generate-spec-pack @area:ai @size:M
 @depends:P3-SPEC-01,P3-DEC-02,P2-SRC-10 @req:SP-01 @nfr:NFR-08,NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § LLM providers (items 3, 4); 10-Screen-summaries.md § 11 · LLM providers; 14-State-management.md § Optimistic updates; ux-screens/dark/11-LLM-providers.png
 # paths: apps/web/src/features/llm-admin/, apps/web/e2e/admin-providers.spec.ts
+# done: How to try it: open /admin/llm-providers in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "Save models stores the default and the fallback". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/llm-admin/.
 # note: Gate G1 journey. Prototype has one default and one fallback model; PRD has five task types. Open point OP-05.
 @task:P1-ADMIN-02 @phase:1 @module:llm-admin @feature:configure-llm-providers @area:frontend @size:M
 @depends:P1-ADMIN-01,P1-LLM-06 @req:LLM-02 @nfr:NFR-03,NFR-11

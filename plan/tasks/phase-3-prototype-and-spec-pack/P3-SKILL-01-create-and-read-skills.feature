@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Skills; 01-OpenAPI-spec.md § Skills; 03-Tables-and-fields.md (skills)
 # paths: apps/api/app/routers/skills.py, apps/api/app/services/skills.py, apps/api/app/schemas/skills.py, apps/api/tests/unit/skills/, apps/api/tests/integration/test_skills.py
+# done: How to try it: on the compose stack, call listSkills,getSkill,createSkill from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The list shows each skill with its active version". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/skills/.
 @task:P3-SKILL-01 @phase:3 @module:skills @feature:configure-skills @area:backend @size:M
 @depends:P2-SKL-01,P1-AUTH-05 @req:SK-01 @nfr:NFR-06
 @api:listSkills,getSkill,createSkill @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

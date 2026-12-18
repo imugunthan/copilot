@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Environments, § Non-functional targets; docs/runbooks/
 # paths: docs/runbooks/failover.md, docs/runbooks/restore.md, docs/runbooks/drill-results.md
+# done: How to try it: not visible in the app. Run it as described in its paths (docs/runbooks/failover.md) and check the first scenario: "A restore from last night's backup finishes in under 1 hour"; the CI job or the compose stack shows the result.
 @task:P6-OPS-03 @phase:6 @module:operations @feature:operate-in-production @area:infra @size:M
 @depends:P6-OPS-02 @nfr:NFR-05
 @skills:task-bundle-workflow

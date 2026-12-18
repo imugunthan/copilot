@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Projects; 15-Authentication.md § Authorisation (Product owner, Tech lead, Reviewer); 01-Product-Definition.md § Users and roles
 # paths: apps/api/app/routers/projects.py, apps/api/app/services/project_members.py, apps/api/tests/unit/projects/, apps/api/tests/integration/test_project_members.py
+# done: How to try it: on the compose stack, call updateProject,listProjectMembers,setProjectMember from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A product owner sets a tech lead". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/projects/.
 @task:P1-PROJ-03 @phase:1 @module:projects @feature:manage-projects @area:backend @size:M
 @depends:P1-PROJ-02 @nfr:NFR-04
 @api:updateProject,listProjectMembers,setProjectMember @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

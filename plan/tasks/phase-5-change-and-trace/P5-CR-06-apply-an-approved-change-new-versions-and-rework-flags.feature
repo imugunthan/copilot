@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Change requests (item 3); 06-AI-pipeline-engineering-agents.md § Quality gates; 08-Data-hierarchy.md § Versioning
 # paths: apps/api/app/worker/tasks/apply_change.py, apps/api/app/services/apply_change.py, apps/api/tests/unit/change_requests/test_apply.py
+# done: How to try it: run pytest apps/api/tests/unit/change_requests/test_apply.py (fake provider, recorded fixtures) and read the output for "Approval creates candidate versions and marks the rest impacted". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P5-CR-06 @phase:5 @module:change-requests @feature:change-requests @area:ai @size:M
 @depends:P5-CR-05,P3-SPEC-04,P4-TASK-04 @req:CR-03 @ac:AC-13 @nfr:NFR-06
 @skills:celery-job,llm-gateway-call,pytest-cases,rls-and-tenancy

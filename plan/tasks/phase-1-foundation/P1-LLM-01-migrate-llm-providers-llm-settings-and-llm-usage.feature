@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Admin (llm_providers, llm_settings, llm_usage); schema.sql (llm_provider enum)
 # paths: apps/api/migrations/versions/0006_llm.py, apps/api/app/models/llm.py, apps/api/tests/unit/models/test_llm_tables.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check llm_providers,llm_settings,llm_usage with psql (\d) and run pytest apps/api/tests/unit/models/test_llm_tables.py.
 @task:P1-LLM-01 @phase:1 @module:llm @feature:configure-llm-providers @area:data @size:M
 @depends:P1-PROJ-01 @nfr:NFR-02
 @table:llm_providers,llm_settings,llm_usage @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

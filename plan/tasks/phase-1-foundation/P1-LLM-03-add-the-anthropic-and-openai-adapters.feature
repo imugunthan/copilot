@@ -1,5 +1,6 @@
 # docs: 04-ADR-log.md § ADR-004; 09-Third-party-integrations.md (Anthropic API, OpenAI API rows, § Contracts with each provider); 05-AI-pipeline-product-AI.md § Model routing
 # paths: packages/llm/adapters/anthropic.py, packages/llm/adapters/openai.py, packages/llm/tests/test_adapters_a.py
+# done: How to try it: run pytest packages/llm/tests/test_adapters_a.py (fake provider, recorded fixtures) and read the output for "Both adapters return the same normalised reply". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 # note: ADR-004 is Proposed, not Accepted. See Open point OP-02. The adapter interface is the same either way.
 @task:P1-LLM-03 @phase:1 @module:llm @feature:configure-llm-providers @area:ai @size:M
 @depends:P1-LLM-02 @nfr:NFR-03

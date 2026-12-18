@@ -1,5 +1,6 @@
 # docs: 05-AI-pipeline-product-AI.md § AI features (#5 UX reference input); 02-PRD.md § UX Prototype (item 5); 07-UX-references.md § The 13 screens
 # paths: apps/api/app/pipelines/prototype_extract.py, apps/api/tests/unit/pipelines/test_prototype_extract.py, apps/api/tests/fixtures/prototypes/
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_prototype_extract.py (fake provider, recorded fixtures) and read the output for "The extraction lists screens with routes and linked requirements". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P3-UX-03 @phase:3 @module:prototype @feature:review-prototype @area:ai @size:M
 @depends:P3-UX-02,P1-LLM-03 @req:UX-05 @nfr:NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

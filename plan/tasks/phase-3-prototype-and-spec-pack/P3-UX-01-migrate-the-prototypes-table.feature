@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Prototypes (prototypes); schema.sql (prototypes_tenant)
 # paths: apps/api/migrations/versions/0013_prototypes.py, apps/api/app/models/prototype.py, apps/api/tests/unit/models/test_prototypes.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check prototypes with psql (\d) and run pytest apps/api/tests/unit/models/test_prototypes.py.
 @task:P3-UX-01 @phase:3 @module:prototype @feature:review-prototype @area:data @size:S
 @depends:P2-PD-01 @nfr:NFR-10
 @table:prototypes @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

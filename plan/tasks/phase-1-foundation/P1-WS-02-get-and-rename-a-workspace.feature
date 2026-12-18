@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Workspaces; 15-Authentication.md § Authorisation; 03-Tables-and-fields.md (workspaces)
 # paths: apps/api/app/routers/workspaces.py, apps/api/app/services/workspaces.py, apps/api/app/schemas/workspaces.py, apps/api/tests/unit/workspaces/, apps/api/tests/integration/test_workspaces.py
+# done: How to try it: on the compose stack, call getWorkspace,updateWorkspace from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "An admin renames the workspace". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/workspaces/.
 @task:P1-WS-02 @phase:1 @module:workspaces @feature:workspace-admin @area:backend @size:S
 @depends:P1-WS-01,P1-AUTH-05 @nfr:NFR-04
 @api:getWorkspace,updateWorkspace @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

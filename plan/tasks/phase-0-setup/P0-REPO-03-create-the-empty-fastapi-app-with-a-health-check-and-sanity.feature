@@ -1,5 +1,6 @@
 # docs: 05-Codebase-structure.md § Backend: apps/api; 07a-Best-practices-backend.md § Code style; 12-Package-dependency-check.md § Backend (Python 3.12)
 # paths: apps/api/app/main.py, apps/api/app/__init__.py, apps/api/tests/unit/test_health.py, apps/api/pyproject.toml, apps/api/requirements.lock, apps/api/Dockerfile
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_health.py and read the first scenario: "The API answers the health check". Its effect shows in the tasks that build on it.
 @task:P0-REPO-03 @phase:0 @module:repo @feature:platform @area:backend @size:S
 @depends:P0-REPO-01 @nfr:NFR-12
 @skills:task-bundle-workflow,fastapi-endpoint,pytest-cases

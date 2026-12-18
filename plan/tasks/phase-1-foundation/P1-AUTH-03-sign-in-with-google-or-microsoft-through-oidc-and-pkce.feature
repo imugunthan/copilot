@@ -1,5 +1,6 @@
 # docs: 15-Authentication.md § Sign-in with OIDC, § Tests; 09-Third-party-integrations.md § Contracts with each provider (OIDC); 01-OpenAPI-spec.md § Auth
 # paths: apps/api/app/security/oidc.py, apps/api/app/routers/auth.py, apps/api/tests/unit/auth/test_oidc.py, apps/api/tests/integration/test_oidc.py
+# done: How to try it: on the compose stack, call startOidc,oidcCallback from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "A valid code creates the session". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/auth/test_oidc.py.
 # note: Tests use a local fake IdP; real Google and Microsoft clients are set per environment.
 @task:P1-AUTH-03 @phase:1 @module:auth @feature:sign-in @area:backend @size:M
 @depends:P1-AUTH-01 @nfr:NFR-04

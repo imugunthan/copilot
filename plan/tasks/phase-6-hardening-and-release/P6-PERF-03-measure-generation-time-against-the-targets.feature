@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Non-functional targets; 05-AI-pipeline-product-AI.md § Cost and limits
 # paths: apps/api/tests/eval/timing.py, docs/runbooks/generation-timing.md
+# done: How to try it: run the suite yourself: apps/api/tests/eval/timing.py (journeys: npx playwright test apps/api/tests/eval/timing.py against the compose stack). It must pass for the phase gate.
 # note: Run with a real provider on staging; the fake provider gives only a floor (OP-33).
 @task:P6-PERF-03 @phase:6 @module:performance @feature:meet-performance-targets @area:test @size:S
 @depends:P4-ART-07,P3-SPEC-02 @nfr:NFR-08

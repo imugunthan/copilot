@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Status models, AC-12; 06-AI-pipeline-engineering-agents.md § Task bundle
 # paths: apps/api/app/services/task_graph.py, apps/api/tests/unit/tasks/test_graph.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/tasks/test_graph.py and read the first scenario: "AC-12: TASK-213 is Blocked until TASK-212 is Implemented". Its effect shows in the tasks that build on it.
 @task:P4-TASK-04 @phase:4 @module:tasks @feature:create-tasks @area:backend @size:M
 @depends:P4-TASK-03 @req:TK-05 @ac:AC-12
 @skills:celery-job,pytest-cases,rls-and-tenancy

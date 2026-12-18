@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition (item 4), AC-05; 01-OpenAPI-spec.md § Requirements; 10-Screen-summaries.md § 05 · Requirement detail
 # paths: apps/api/app/routers/requirements.py, apps/api/app/services/requirements.py, apps/api/app/schemas/requirements.py, apps/api/tests/unit/requirements/, apps/api/tests/integration/test_requirements.py
+# done: How to try it: on the compose stack, call listRequirements,getRequirement from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "AC-05: a requirement shows at least one source or answer". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/requirements/.
 @task:P2-REQ-02 @phase:2 @module:requirements @feature:review-and-approve-pd @area:backend @size:M
 @depends:P2-REQ-01,P2-PD-05 @req:PD-03 @ac:AC-05
 @api:listRequirements,getRequirement @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

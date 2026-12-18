@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Skills (createSkillVersion); 04-ADR-log.md § ADR-007; schema.sql (skill_versions_append_only)
 # paths: apps/api/app/routers/skills.py, apps/api/app/services/skill_versions.py, apps/api/tests/unit/skills/test_versions.py, apps/api/tests/integration/test_skill_versions.py
+# done: How to try it: on the compose stack, call createSkillVersion from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Saving creates v4 and makes it active". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/skills/test_versions.py.
 @task:P3-SKILL-02 @phase:3 @module:skills @feature:configure-skills @area:backend @size:M
 @depends:P3-SKILL-01,P1-AUDIT-02 @req:SK-01 @nfr:NFR-06
 @api:createSkillVersion @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

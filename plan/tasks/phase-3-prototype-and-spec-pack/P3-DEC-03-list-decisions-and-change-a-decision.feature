@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Spec Pack (item 2); 01-OpenAPI-spec.md § Decisions; 03-Tables-and-fields.md (decisions)
 # paths: apps/api/app/routers/decisions.py, apps/api/app/services/decisions.py, apps/api/tests/unit/decisions/, apps/api/tests/integration/test_decisions.py
+# done: How to try it: on the compose stack, call listDecisions,updateDecision from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The log lists decisions with options, choice, reason and owner". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/decisions/.
 @task:P3-DEC-03 @phase:3 @module:decisions @feature:spec-pack-sessions @area:backend @size:M
 @depends:P3-DEC-01,P1-AUDIT-02 @req:SP-02
 @api:listDecisions,updateDecision @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

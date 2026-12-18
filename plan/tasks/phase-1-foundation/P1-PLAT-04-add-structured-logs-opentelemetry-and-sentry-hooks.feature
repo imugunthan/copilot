@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Environments, CI/CD and observability; 07a-Best-practices-backend.md § Errors and logging; 09-Third-party-integrations.md (Grafana Cloud + Sentry row)
 # paths: apps/api/app/observability/, apps/api/tests/unit/observability/, apps/api/app/main.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/observability/ and read the first scenario: "Logs are JSON with the bound identifiers". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-04 @phase:1 @module:platform @feature:platform @area:backend @size:S
 @depends:P1-PLAT-03 @nfr:NFR-12
 @skills:fastapi-endpoint,pytest-cases

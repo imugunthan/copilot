@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Product Definition (items 1, 2), AC-04; 05-AI-pipeline-product-AI.md § AI features (#3 Clarification chat); ux-screens/states/04a-PD-clarification-chat.png
 # paths: apps/api/app/pipelines/clarify.py, apps/api/app/services/clarification.py, apps/api/tests/unit/pipelines/test_clarify.py, apps/api/tests/fixtures/llm/clarify/
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/test_clarify.py (fake provider, recorded fixtures) and read the output for "AC-04: the first reply lists gaps and asks Q-01 before any PD text". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P2-CHAT-05 @phase:2 @module:chat @feature:generate-pd @area:ai @size:M
 @depends:P2-CHAT-04,P2-SRC-10,P2-SKL-02 @req:PD-01 @ac:AC-04 @nfr:NFR-09
 @skills:llm-gateway-call,celery-job,pytest-cases

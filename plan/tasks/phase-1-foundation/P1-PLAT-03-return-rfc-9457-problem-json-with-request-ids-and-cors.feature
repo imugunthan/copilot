@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Conventions (Errors), § Error responses; 07a-Best-practices-backend.md § Errors and logging; 05-Codebase-structure.md § Backend (errors.py, main.py)
 # paths: apps/api/app/errors.py, apps/api/app/main.py, apps/api/tests/unit/test_errors.py
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_errors.py and read the first scenario: "An AppError renders as problem JSON". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-03 @phase:1 @module:platform @feature:platform @area:backend @size:S
 @depends:P1-PLAT-01 @nfr:NFR-07
 @skills:fastapi-endpoint,pytest-cases

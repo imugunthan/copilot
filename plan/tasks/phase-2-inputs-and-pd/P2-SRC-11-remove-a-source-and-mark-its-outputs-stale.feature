@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Sources (item 5); 01-OpenAPI-spec.md § Sources (removeSource); 03-Tables-and-fields.md (sources.removed_at, trace_links.stale)
 # paths: apps/api/app/routers/sources.py, apps/api/app/services/sources.py, apps/api/tests/unit/sources/test_remove.py, apps/api/tests/integration/test_remove_source.py
+# done: How to try it: on the compose stack, call removeSource from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "AC-03: removing a source marks the PD stale". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/sources/test_remove.py.
 # note: The prototype dialog says "We take its 41 extracted items out of the next generation" and does not list the outputs; the PRD says it lists them. The API returns them. OP-11.
 @task:P2-SRC-11 @phase:2 @module:sources @feature:add-sources @area:backend @size:M
 @depends:P2-SRC-04,P2-REQ-01,P1-AUDIT-02 @req:SRC-07 @ac:AC-03

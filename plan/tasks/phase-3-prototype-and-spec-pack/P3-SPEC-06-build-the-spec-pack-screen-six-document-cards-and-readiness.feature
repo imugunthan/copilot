@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 07 · Spec Pack; 02-PRD.md § Spec Pack; ux-screens/dark/07-Spec-Pack.png
 # paths: apps/web/src/routes/w.$workspaceSlug/p.$projectId/spec-pack.tsx, apps/web/src/features/spec-pack/
+# done: How to try it: open /p/<project>/spec-pack in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The six cards show status and counts". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/spec-pack/.
 # note: "Export" and "Hand off to engineering" have no API; render Hand off as a link to Engineering artifacts and Export disabled (OP-18).
 @task:P3-SPEC-06 @phase:3 @module:spec-pack @feature:generate-spec-pack @area:frontend @size:M
 @depends:P3-SPEC-03,P1-SHELL-03 @req:SP-04,SP-06 @ac:AC-08 @nfr:NFR-11

@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Change requests (change_requests, cr_impacts); 08-Data-hierarchy.md § ID conventions (CR-007); schema.sql (change_requests_tenant)
 # paths: apps/api/migrations/versions/0019_change_requests.py, apps/api/app/models/change_request.py, apps/api/tests/unit/models/test_change_requests.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check change_requests,cr_impacts with psql (\d) and run pytest apps/api/tests/unit/models/test_change_requests.py.
 @task:P5-CR-01 @phase:5 @module:change-requests @feature:change-requests @area:data @size:M
 @depends:P4-TASK-01,P4-ART-01 @nfr:NFR-06
 @table:change_requests,cr_impacts @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

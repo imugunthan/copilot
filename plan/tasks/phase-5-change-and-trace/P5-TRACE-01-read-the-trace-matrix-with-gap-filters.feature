@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Traceability, AC-14; 01-OpenAPI-spec.md § Trace (getTrace gaps, impacted, module); 08-Data-hierarchy.md § Trace chain
 # paths: apps/api/app/routers/trace.py, apps/api/app/services/trace.py, apps/api/tests/unit/trace/, apps/api/tests/integration/test_trace.py
+# done: How to try it: on the compose stack, call getTrace from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "Each row traces source to test". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/trace/.
 @task:P5-TRACE-01 @phase:5 @module:traceability @feature:traceability @area:backend @size:M
 @depends:P4-TASK-06,P2-REQ-02 @req:TR-01,TR-02 @ac:AC-14
 @api:getTrace @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

@@ -1,5 +1,6 @@
 # docs: 03-Tables-and-fields.md § Tenancy and people (workspaces, users, memberships); schema.sql (workspaces_self policy, memberships_tenant)
 # paths: apps/api/migrations/versions/0002_tenancy.py, apps/api/app/models/workspace.py, apps/api/app/models/user.py, apps/api/app/models/membership.py, apps/api/tests/unit/models/test_tenancy.py
+# done: How to try it: not visible in the app. Run alembic upgrade head, then alembic downgrade -1 and upgrade head again; check workspaces,users,memberships with psql (\d) and run pytest apps/api/tests/unit/models/test_tenancy.py.
 @task:P1-WS-01 @phase:1 @module:workspaces @feature:workspace-admin @area:data @size:M
 @depends:P0-DEV-03,P1-PLAT-02 @nfr:NFR-01
 @table:workspaces,users,memberships @skills:sqlalchemy-model-and-migration,rls-and-tenancy,pytest-cases

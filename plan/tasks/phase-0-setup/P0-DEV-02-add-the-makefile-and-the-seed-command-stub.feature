@@ -1,5 +1,6 @@
 # docs: 11-Docker-setup.md § Common commands; 16-Test-strategy.md § Test data; contract-first-api SKILL § Steps (make postman)
 # paths: Makefile, apps/api/app/tools/seed.py, apps/api/app/tools/__init__.py
+# done: How to try it: not visible in the app. Run it as described in its paths (Makefile) and check the first scenario: "The seed command runs and reports what it loaded"; the CI job or the compose stack shows the result.
 # note: The seed command is a stub here; P2 and later tasks add the Trackonomy staffing sample project to it.
 @task:P0-DEV-02 @phase:0 @module:dev-env @feature:platform @area:infra @size:S
 @depends:P0-DEV-01

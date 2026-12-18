@@ -1,6 +1,7 @@
 # docs: 06-AI-pipeline-engineering-agents.md § Engineering artifacts, § Quality gates; 05-AI-pipeline-product-AI.md § Skills and output checks; engineering-artifacts/04-Sample-env.md, 05-Codebase-structure.md, 06-Branching-strategy.md, 07a/07b
 # paths: apps/api/app/pipelines/artifacts/, apps/api/tests/unit/pipelines/artifacts/, apps/api/tests/fixtures/llm/artifacts/
 # done: New LLM fixtures recorded and reviewed
+# done: How to try it: run pytest apps/api/tests/unit/pipelines/artifacts/ (fake provider, recorded fixtures) and read the output for "the sample environment, codebase structure, branching strategy and best practices pass their checks". In the app the result shows through the feature's screen once its frontend task is merged; wording is placeholder text unless a real provider key is set locally.
 @task:P4-ART-05 @phase:4 @module:artifacts @feature:generate-artifacts @area:ai @size:M
 @depends:P4-ART-03 @req:EA-01 @nfr:NFR-08,NFR-09
 @skills:celery-job,llm-gateway-call,pytest-cases

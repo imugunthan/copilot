@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Jobs, § Conventions (Long work), § Example; 14-State-management.md § Live updates; 03-TDD.md § Background jobs
 # paths: apps/api/app/routers/jobs.py, apps/api/app/services/job_stream.py, apps/api/tests/unit/jobs/, apps/api/tests/integration/test_job_stream.py
+# done: How to try it: on the compose stack, call getJob,streamJob from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "The stream emits progress then done". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/jobs/.
 @task:P1-JOB-03 @phase:1 @module:jobs @feature:platform @area:backend @size:M
 @depends:P1-JOB-02,P1-AUTH-05 @nfr:NFR-07
 @api:getJob,streamJob @skills:fastapi-endpoint,celery-job,contract-first-api,pytest-cases,rls-and-tenancy

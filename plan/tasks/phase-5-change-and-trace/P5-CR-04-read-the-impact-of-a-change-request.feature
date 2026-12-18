@@ -1,5 +1,6 @@
 # docs: 01-OpenAPI-spec.md § Change requests (getImpact); 02-PRD.md AC-13
 # paths: apps/api/app/routers/change_requests.py, apps/api/app/services/impact_read.py, apps/api/tests/unit/change_requests/test_impact_read.py, apps/api/tests/integration/test_impact.py
+# done: How to try it: on the compose stack, call getImpact from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "AC-13: the impact groups tables, APIs, tasks and tests". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/change_requests/test_impact_read.py.
 @task:P5-CR-04 @phase:5 @module:change-requests @feature:change-requests @area:backend @size:S
 @depends:P5-CR-03 @req:CR-02 @ac:AC-13
 @api:getImpact @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy

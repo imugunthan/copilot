@@ -1,5 +1,6 @@
 # docs: 04-Sample-env.md § Backend variables, § Rules; 05-Codebase-structure.md § Backend: apps/api (settings.py)
 # paths: apps/api/app/settings.py, apps/api/tests/unit/test_settings.py, apps/api/.env.example
+# done: How to try it: no screen or endpoint of its own; run pytest apps/api/tests/unit/test_settings.py and read the first scenario: "All groups load from the example env file". Its effect shows in the tasks that build on it.
 @task:P1-PLAT-01 @phase:1 @module:platform @feature:platform @area:backend @size:S
 @depends:P0-REPO-03 @nfr:NFR-02
 @skills:fastapi-endpoint,pytest-cases

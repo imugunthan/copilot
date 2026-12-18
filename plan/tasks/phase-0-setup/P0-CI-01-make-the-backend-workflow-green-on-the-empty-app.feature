@@ -1,5 +1,6 @@
 # docs: 10-CI-pipeline.md § Backend workflow, § Required checks for merging, § Targets; 07a-Best-practices-backend.md § Testing
 # paths: .github/workflows/backend.yml, apps/api/app/tools/check_rls.py, apps/api/tests/unit/tools/test_check_rls.py
+# done: How to try it: not visible in the app. Run it as described in its paths (.github/workflows/backend.yml) and check the first scenario: "check_rls passes when every tenant table has a policy"; the CI job or the compose stack shows the result.
 @task:P0-CI-01 @phase:0 @module:ci @feature:platform @area:infra @size:M
 @depends:P0-REPO-03,P0-DEV-03 @nfr:NFR-01
 @skills:task-bundle-workflow,rls-and-tenancy

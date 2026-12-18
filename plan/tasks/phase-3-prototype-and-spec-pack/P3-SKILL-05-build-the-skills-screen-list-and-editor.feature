@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 12 · Skills; 02-PRD.md § Skills; ux-screens/dark/12-Skills.png
 # paths: apps/web/src/routes/w.$workspaceSlug/skills.tsx, apps/web/src/features/skills/
+# done: How to try it: open /admin/skills in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "The list shows 11 templates with the active version". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/skills/.
 @task:P3-SKILL-05 @phase:3 @module:skills @feature:configure-skills @area:frontend @size:M
 @depends:P3-SKILL-01,P3-SKILL-02,P1-SHELL-03 @req:SK-01 @nfr:NFR-11
 @screen:12-Skills @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

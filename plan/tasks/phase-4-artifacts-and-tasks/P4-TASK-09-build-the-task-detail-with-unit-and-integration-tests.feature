@@ -1,5 +1,6 @@
 # docs: 10-Screen-summaries.md § 08b · Tasks; 02-PRD.md AC-11; ux-screens/dark/08b-Tasks.png
 # paths: apps/web/src/features/tasks/TaskPanel.tsx, apps/web/src/features/tasks/TestsList.tsx
+# done: How to try it: open /p/<project>/tasks in the web app on the compose stack (dev server, seeded Trackonomy staffing project), then do the first scenario by hand: "AC-11: the panel lists positive, negative and affected tests". Real data needs its backend task merged; until then it shows mock data. Tests: npm run test -- apps/web/src/features/tasks/TaskPanel.tsx.
 @task:P4-TASK-09 @phase:4 @module:tasks @feature:create-tasks @area:frontend @size:M
 @depends:P4-TASK-08 @req:TK-02,TK-03,TK-04 @ac:AC-11 @nfr:NFR-11
 @screen:08b-Tasks @skills:react-feature-module,tanstack-query-hooks,midnight-ui,vitest-rtl-cases

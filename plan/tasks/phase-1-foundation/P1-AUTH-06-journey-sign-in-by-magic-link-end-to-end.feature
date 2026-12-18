@@ -1,5 +1,6 @@
 # docs: 16-Test-strategy.md § End-to-end journeys; playwright-e2e SKILL; 15-Authentication.md § Magic link
 # paths: apps/web/e2e/sign-in.spec.ts, apps/web/e2e/helpers/mailpit.ts
+# done: How to try it: run the suite yourself: apps/web/e2e/sign-in.spec.ts (journeys: npx playwright test apps/web/e2e/sign-in.spec.ts against the compose stack). It must pass for the phase gate.
 @task:P1-AUTH-06 @phase:1 @module:auth @feature:sign-in @area:test @size:M
 @depends:P1-SHELL-04,P1-AUTH-02,P1-AUTH-04 @nfr:NFR-04
 @skills:playwright-e2e,task-bundle-workflow

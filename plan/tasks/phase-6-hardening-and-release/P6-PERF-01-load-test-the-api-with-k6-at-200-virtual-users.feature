@@ -1,5 +1,6 @@
 # docs: 03-TDD.md § Non-functional targets; 07a-Best-practices-backend.md § Performance targets; 16-Test-strategy.md § Performance
 # paths: tests/load/k6/, tests/load/README.md, .github/workflows/load.yml
+# done: How to try it: run the suite yourself: tests/load/k6/ (journeys: npx playwright test tests/load/k6/ against the compose stack). It must pass for the phase gate.
 @task:P6-PERF-01 @phase:6 @module:performance @feature:meet-performance-targets @area:test @size:M
 @depends:P5-TRACE-01,P5-CR-04,P4-TASK-06 @nfr:NFR-07
 @skills:task-bundle-workflow,fastapi-endpoint

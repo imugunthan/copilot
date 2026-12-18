@@ -1,5 +1,6 @@
 # docs: 02-PRD.md § Tasks; 01-OpenAPI-spec.md § Tasks (generateTasks); 06-AI-pipeline-engineering-agents.md § Task bundle
 # paths: apps/api/app/routers/tasks.py, apps/api/app/services/task_generate.py, apps/api/tests/unit/tasks/test_generate.py, apps/api/tests/integration/test_tasks_generate.py
+# done: How to try it: on the compose stack, call generateTasks from the OpenAPI docs page or the Postman collection with a seeded user's token and repeat the first scenario: "All 17 ready returns 202 and a job". Not visible in the UI until its frontend task is done. Tests: pytest apps/api/tests/unit/tasks/test_generate.py.
 @task:P4-TASK-02 @phase:4 @module:tasks @feature:create-tasks @area:backend @size:M
 @depends:P4-TASK-01,P4-ART-08 @req:EA-04,TK-01 @ac:AC-10 @nfr:NFR-08
 @api:generateTasks @skills:fastapi-endpoint,contract-first-api,pytest-cases,rls-and-tenancy,celery-job
