@@ -254,15 +254,23 @@
       "blocked_from": "in_progress"
     },
     "P0-REPO-04": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:11:40+00:00",
+      "completed_at": "2026-12-18T10:15:49+00:00",
+      "commit": "6b4429f184ab206feca3e2c71ab9784cf7e05d6d",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:15:49+00:00",
+          "text": "Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred."
+        }
+      ],
       "title": "Create the empty Vite web app toolchain",
       "phase": 0,
       "module": "repo",
@@ -4159,7 +4167,23 @@
       "to": "blocked",
       "agent": "codex",
       "note": "Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending."
+    },
+    {
+      "at": "2026-12-18T10:11:40+00:00",
+      "task": "P0-REPO-04",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-18T10:15:49+00:00",
+      "task": "P0-REPO-04",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred."
     }
   ],
-  "updated_at": "2026-12-18T10:07:46+00:00"
+  "updated_at": "2026-12-18T10:15:49+00:00"
 }
