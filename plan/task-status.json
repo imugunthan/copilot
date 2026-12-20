@@ -3,14 +3,14 @@
   "created_at": "2026-12-18T09:09:22+00:00",
   "tasks": {
     "P0-CI-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
+      "status": "blocked",
+      "agent": "codex",
+      "started_at": "2026-12-20T09:53:39+00:00",
       "completed_at": null,
       "commit": null,
       "pr": null,
       "tests": null,
-      "blocked_reason": null,
+      "blocked_reason": "Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1.",
       "notes": [],
       "title": "Make the backend workflow green on the empty app",
       "phase": 0,
@@ -22,7 +22,8 @@
         "P0-REPO-03",
         "P0-DEV-03"
       ],
-      "file": "plan/tasks/phase-0-setup/P0-CI-01-make-the-backend-workflow-green-on-the-empty-app.feature"
+      "file": "plan/tasks/phase-0-setup/P0-CI-01-make-the-backend-workflow-green-on-the-empty-app.feature",
+      "blocked_from": "in_progress"
     },
     "P0-CI-02": {
       "status": "todo",
@@ -4283,7 +4284,23 @@
       "to": "done",
       "agent": "codex",
       "note": "Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T09:53:39+00:00",
+      "task": "P0-CI-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T09:59:05+00:00",
+      "task": "P0-CI-01",
+      "from": "in_progress",
+      "to": "blocked",
+      "agent": "codex",
+      "note": "Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1."
     }
   ],
-  "updated_at": "2026-12-20T09:43:22+00:00"
+  "updated_at": "2026-12-20T09:59:05+00:00"
 }

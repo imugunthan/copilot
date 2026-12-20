@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-20T09:43:22+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-20T09:59:05+00:00. Do not edit by hand; run `task_status.py report`.
 
-**7 of 183 tasks done (3%).** 176 todo, 0 in progress, 0 blocked, 7 done.
+**7 of 183 tasks done (3%).** 175 todo, 0 in progress, 1 blocked, 7 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 7 / 12 | 0 | 0 | 5 | open |
+| 0 | Setup | 7 / 12 | 0 | 1 | 4 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -16,13 +16,19 @@ Generated from `plan/task-status.json` at 2026-12-20T09:43:22+00:00. Do not edit
 | 5 | Change and traceability | 0 / 20 | 0 | 0 | 20 | open |
 | 6 | Hardening and release | 0 / 14 | 0 | 0 | 14 | open |
 
+## Blocked
+
+| Task | Title | Reason |
+| --- | --- | --- |
+| P0-CI-01 | Make the backend workflow green on the empty app | Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1. |
+
 ## Phase 0 · Setup
 
 ### ci (0 / 5)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
-| P0-CI-01 | Make the backend workflow green on the empty app | infra | todo | P0-REPO-03, P0-DEV-03 |  |
+| P0-CI-01 | Make the backend workflow green on the empty app | infra | blocked | P0-REPO-03, P0-DEV-03 | 2026-12-20 09:53 |
 | P0-CI-02 | Add the contract tooling: export, diff, Spectral and oasdiff | infra | todo | P0-CI-01 |  |
 | P0-CI-03 | Make the frontend workflow green with the bundle budget | infra | todo | P0-REPO-04, P0-CI-02 |  |
 | P0-CI-04 | Add the Postman generator and the integration job wiring | infra | todo | P0-CI-02, P0-DEV-01 |  |
@@ -402,6 +408,8 @@ Generated from `plan/task-status.json` at 2026-12-20T09:43:22+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 09:59 | P0-CI-01 | in_progress → blocked | codex | Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1. |
+| 2026-12-20 09:53 | P0-CI-01 | todo → in_progress | codex |  |
 | 2026-12-20 09:43 | P0-DEV-03 | in_progress → done | codex | Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred. |
 | 2026-12-20 09:42 | P0-DEV-03 | todo → in_progress | codex |  |
 | 2026-12-20 09:37 | P0-DEV-02 | in_progress → done | codex | All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred. |
@@ -415,5 +423,3 @@ Generated from `plan/task-status.json` at 2026-12-20T09:43:22+00:00. Do not edit
 | 2026-12-18 10:07 | P0-REPO-03 | in_progress → blocked | codex | Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending. |
 | 2026-12-18 10:05 | P0-REPO-03 | todo → in_progress | codex |  |
 | 2026-12-18 10:03 | P0-REPO-02 | in_progress → done | codex | Locally complete on the scaffold branch stack. PR review and merge deferred by request. |
-| 2026-12-18 10:03 | P0-REPO-02 | todo → in_progress | codex |  |
-| 2026-12-18 10:03 | P0-REPO-01 | in_progress → done | codex | Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request. |
