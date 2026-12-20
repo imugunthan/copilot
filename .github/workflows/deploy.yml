@@ -1,0 +1,62 @@
+name: deploy
+
+on:
+  push:
+    branches: [develop]
+    tags: ["rc-*", "v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  target:
+    runs-on: ubuntu-24.04
+    outputs:
+      env: ${{ steps.pick.outputs.env }}
+    steps:
+      - id: pick
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/v*)  echo "env=production" >> "$GITHUB_OUTPUT" ;;
+            refs/tags/rc-*) echo "env=staging" >> "$GITHUB_OUTPUT" ;;
+            refs/heads/develop) echo "env=dev" >> "$GITHUB_OUTPUT" ;;
+            *) printf 'Unsupported deployment ref: %s\n' "$GITHUB_REF" >&2; exit 1 ;;
+          esac
+
+  backend:
+    name: Plan backend rollout
+    needs: target
+    runs-on: ubuntu-24.04
+    # Set required reviewers on the production GitHub environment before enabling deployment.
+    environment: ${{ needs.target.outputs.env }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preview migrations and service rollout
+        env:
+          TARGET_ENV: ${{ needs.target.outputs.env }}
+        run: |
+          image="copilot-api:$GITHUB_SHA"
+          ./infra/scripts/run-migrations.sh "$TARGET_ENV" "$image" --dry-run
+          ./infra/scripts/deploy-services.sh "$TARGET_ENV" "$image" api worker-ingest worker-generate worker-artifacts beat --dry-run
+
+  frontend:
+    name: Build web assets for rollout preview
+    needs: [target, backend]
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.target.outputs.env }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - name: Build web assets
+        working-directory: apps/web
+        env:
+          VITE_APP_ENV: ${{ needs.target.outputs.env }}
+          VITE_API_BASE_URL: ${{ vars.API_BASE_URL }}
+          VITE_PROTOTYPE_ORIGIN: ${{ vars.PROTOTYPE_ORIGIN }}
+          VITE_BUILD_SHA: ${{ github.sha }}
+        run: npm ci && npm run build
+      - name: Preview web publication
+        env:
+          TARGET_ENV: ${{ needs.target.outputs.env }}
+        run: printf 'Dry run for %s. Web assets are ready for S3 upload and CloudFront invalidation.\n' "$TARGET_ENV"

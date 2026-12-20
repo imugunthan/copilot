@@ -1,0 +1,172 @@
+name: frontend
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/web
+
+jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-24.04
+    outputs:
+      relevant: ${{ steps.paths.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: paths
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == push ]]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          status=0
+          git diff --quiet "$BASE_SHA" HEAD -- \
+            apps/web api/openapi.yaml \
+            docker-compose.yml infra/local .github/workflows/frontend.yml || status=$?
+          case "$status" in
+            0) echo "relevant=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "relevant=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
+  checks:
+    needs: changes
+    if: ${{ needs.changes.outputs.relevant == 'true' }}
+    name: Lint, types and API drift
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format
+      - name: Reject secret-looking public environment variables
+        run: |
+          awk -F= '
+            /^[[:space:]]*(export[[:space:]]+)?VITE_[[:alnum:]_]+[[:space:]]*=/ {
+              name = $1
+              sub(/^[[:space:]]*(export[[:space:]]+)?/, "", name)
+              sub(/[[:space:]]+$/, "", name)
+              if (toupper(name) ~ /SECRET|PASSWORD|PRIVATE_KEY|API_KEY|ACCESS_TOKEN/) {
+                print "Secret-looking VITE variable: " name > "/dev/stderr"
+                failed = 1
+              }
+            }
+            END { exit failed }
+          ' .env.example
+      - run: npm run typecheck
+      - name: Generated API types match api/openapi.yaml
+        run: |
+          npm run check:api-drift
+          test -z "$(git status --porcelain -- src/api/schema.d.ts)"
+
+
+  unit:
+    name: Unit and component tests
+    needs: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm test -- --reporter=junit --outputFile=unit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: frontend-unit, path: "apps/web/unit.xml\napps/web/coverage" }
+
+  build:
+    name: Production build
+    needs: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_APP_ENV: production
+          VITE_API_BASE_URL: https://api.copilot.reckonsys.com/v1
+          VITE_PROTOTYPE_ORIGIN: https://proto.copilot.reckonsys.com
+          VITE_BUILD_SHA: ${{ github.sha }}
+      - name: Bundle budget (initial JS under 350 KB gzip)
+        run: node scripts/check-bundle-size.mjs dist 358400
+      - uses: actions/upload-artifact@v4
+        with: { name: web-dist, path: apps/web/dist }
+
+  e2e:
+    name: Browser smoke and accessibility
+    needs: [unit, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Start the Compose web service and its dependencies
+        working-directory: .
+        run: |
+          cp apps/api/.env.example apps/api/.env
+          cp apps/web/.env.example apps/web/.env
+          docker compose up -d --wait web
+      - name: Run the Playwright smoke and axe checks
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+
+  security:
+    name: Dependency audit
+    needs: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm audit --audit-level=high --omit=dev
+      - name: Licence allow-list
+        run: npx --yes license-checker-rseidelsohn --production --failOn "GPL-3.0;AGPL-3.0" --summary
+
+  required:
+    name: Frontend required checks
+    if: ${{ always() }}
+    needs: [changes, checks, unit, build, e2e, security]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require successful relevant checks
+        working-directory: .
+        env:
+          CLASSIFICATION: ${{ needs.changes.result }}
+          RELEVANT: ${{ needs.changes.outputs.relevant }}
+          CHECKS_PASSED: ${{ needs.checks.result == 'success' && needs.unit.result == 'success' && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.security.result == 'success' }}
+        run: |
+          test "$CLASSIFICATION" = success
+          case "$RELEVANT" in
+            false) echo "No relevant frontend changes." ;;
+            true) test "$CHECKS_PASSED" = true ;;
+            *) exit 1 ;;
+          esac

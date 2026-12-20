@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-18T09:58:16+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-20T12:32:18+00:00. Do not edit by hand; run `task_status.py report`.
 
-**0 of 183 tasks done (0%).** 183 todo, 0 in progress, 0 blocked, 0 done.
+**12 of 183 tasks done (6%).** 171 todo, 0 in progress, 0 blocked, 12 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 0 / 12 | 0 | 0 | 12 | open |
+| 0 | Setup | 12 / 12 | 0 | 0 | 0 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -18,32 +18,32 @@ Generated from `plan/task-status.json` at 2026-12-18T09:58:16+00:00. Do not edit
 
 ## Phase 0 · Setup
 
-### ci (0 / 5)
+### ci (5 / 5)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
-| P0-CI-01 | Make the backend workflow green on the empty app | infra | todo | P0-REPO-03, P0-DEV-03 |  |
-| P0-CI-02 | Add the contract tooling: export, diff, Spectral and oasdiff | infra | todo | P0-CI-01 |  |
-| P0-CI-03 | Make the frontend workflow green with the bundle budget | infra | todo | P0-REPO-04, P0-CI-02 |  |
-| P0-CI-04 | Add the Postman generator and the integration job wiring | infra | todo | P0-CI-02, P0-DEV-01 |  |
-| P0-CI-05 | Add the deploy scripts and lint the deploy workflow | infra | todo | P0-CI-01, P0-CI-03 |  |
+| P0-CI-01 | Make the backend workflow green on the empty app | infra | done | P0-REPO-03, P0-DEV-03 | 2026-12-20 10:20 |
+| P0-CI-02 | Add the contract tooling: export, diff, Spectral and oasdiff | infra | done | P0-CI-01 | 2026-12-20 12:17 |
+| P0-CI-03 | Make the frontend workflow green with the bundle budget | infra | done | P0-REPO-04, P0-CI-02 | 2026-12-20 12:24 |
+| P0-CI-04 | Add the Postman generator and the integration job wiring | infra | done | P0-CI-02, P0-DEV-01 | 2026-12-20 12:30 |
+| P0-CI-05 | Add the deploy scripts and lint the deploy workflow | infra | done | P0-CI-01, P0-CI-03 | 2026-12-20 12:32 |
 
-### dev-env (0 / 3)
-
-| Task | Title | Area | Status | Depends on | Updated |
-| --- | --- | --- | --- | --- | --- |
-| P0-DEV-01 | Bring the docker compose stack up healthy | infra | todo | P0-REPO-03, P0-REPO-04 |  |
-| P0-DEV-02 | Add the Makefile and the seed command stub | infra | todo | P0-DEV-01 |  |
-| P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | todo | P0-REPO-03 |  |
-
-### repo (0 / 4)
+### dev-env (3 / 3)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
-| P0-REPO-01 | Scaffold the monorepo from the handover pack | infra | todo |  |  |
-| P0-REPO-02 | Add AGENTS.md, CLAUDE.md pointer and the PR template | infra | todo | P0-REPO-01 |  |
-| P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | backend | todo | P0-REPO-01 |  |
-| P0-REPO-04 | Create the empty Vite web app toolchain | infra | todo | P0-REPO-01 |  |
+| P0-DEV-01 | Bring the docker compose stack up healthy | infra | done | P0-REPO-03, P0-REPO-04 | 2026-12-20 08:59 |
+| P0-DEV-02 | Add the Makefile and the seed command stub | infra | done | P0-DEV-01 | 2026-12-20 09:37 |
+| P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | done | P0-REPO-03 | 2026-12-20 09:43 |
+
+### repo (4 / 4)
+
+| Task | Title | Area | Status | Depends on | Updated |
+| --- | --- | --- | --- | --- | --- |
+| P0-REPO-01 | Scaffold the monorepo from the handover pack | infra | done |  | 2026-12-18 10:03 |
+| P0-REPO-02 | Add AGENTS.md, CLAUDE.md pointer and the PR template | infra | done | P0-REPO-01 | 2026-12-18 10:03 |
+| P0-REPO-03 | Create the empty FastAPI app with a health check and sanity test | backend | done | P0-REPO-01 | 2026-12-18 10:24 |
+| P0-REPO-04 | Create the empty Vite web app toolchain | infra | done | P0-REPO-01 | 2026-12-18 10:15 |
 
 ## Phase 1 · Foundation
 
@@ -402,5 +402,18 @@ Generated from `plan/task-status.json` at 2026-12-18T09:58:16+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 09:58 |  |  → plan synced to version 2 |  | 0 tasks added |
-| 2026-12-18 09:09 |  |  → plan initialised |  | 183 tasks |
+| 2026-12-20 12:32 | P0-CI-05 | in_progress → done | codex | All four scenarios verified locally: dry-run plans for three environments, rejected invalid or non-dry-run requests, correct production GitHub environment binding, and clean actionlint on backend, frontend, and deploy workflows. Production required reviewers need hosted configuration. No cloud calls, remote, PR, or deployment. |
+| 2026-12-20 12:31 | P0-CI-05 | todo → in_progress | codex |  |
+| 2026-12-20 12:30 | P0-CI-04 | in_progress → done | codex | Collection regeneration is byte-identical (87 requests, 19 folders). A new-operation fixture fails drift check, all test scripts compile, and all three environments retain secret markers. Newman passed both health assertions on Compose and live RLS check passed. Authenticated routes await later phases. Remote and PR deferred. |
+| 2026-12-20 12:26 | P0-CI-04 | todo → in_progress | codex |  |
+| 2026-12-20 12:24 | P0-CI-03 | in_progress → done | codex | Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred. |
+| 2026-12-20 12:20 | P0-CI-03 | todo → in_progress | codex |  |
+| 2026-12-20 12:17 | P0-CI-02 | in_progress → done | codex | Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred. |
+| 2026-12-20 10:26 | P0-CI-02 | todo → in_progress | codex |  |
+| 2026-12-20 10:20 | P0-CI-01 | in_progress → done | codex | Verified locally: workflow lint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migrations and RLS, PDF round trip, pip-audit, licence gate, and Trivy with no high/critical fixable findings. Default Compose stack healthy. Remote and PR deferred. |
+| 2026-12-20 10:20 | P0-CI-01 | blocked → in_progress | codex | User chose pypdf for the PDF dependency. Rebuilt runtime with pip and its vendored setuptools removed. |
+| 2026-12-20 09:59 | P0-CI-01 | in_progress → blocked | codex | Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1. |
+| 2026-12-20 09:53 | P0-CI-01 | todo → in_progress | codex |  |
+| 2026-12-20 09:43 | P0-DEV-03 | in_progress → done | codex | Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred. |
+| 2026-12-20 09:42 | P0-DEV-03 | todo → in_progress | codex |  |
+| 2026-12-20 09:37 | P0-DEV-02 | in_progress → done | codex | All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred. |

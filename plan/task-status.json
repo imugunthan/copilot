@@ -3,15 +3,27 @@
   "created_at": "2026-12-18T09:09:22+00:00",
   "tasks": {
     "P0-CI-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T09:53:39+00:00",
+      "completed_at": "2026-12-20T10:20:57+00:00",
+      "commit": "18f1769",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 12,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T10:20:57+00:00",
+          "text": "User chose pypdf for the PDF dependency. Rebuilt runtime with pip and its vendored setuptools removed."
+        },
+        {
+          "at": "2026-12-20T10:20:57+00:00",
+          "text": "Verified locally: workflow lint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migrations and RLS, PDF round trip, pip-audit, licence gate, and Trivy with no high/critical fixable findings. Default Compose stack healthy. Remote and PR deferred."
+        }
+      ],
       "title": "Make the backend workflow green on the empty app",
       "phase": 0,
       "module": "ci",
@@ -22,18 +34,27 @@
         "P0-REPO-03",
         "P0-DEV-03"
       ],
-      "file": "plan/tasks/phase-0-setup/P0-CI-01-make-the-backend-workflow-green-on-the-empty-app.feature"
+      "file": "plan/tasks/phase-0-setup/P0-CI-01-make-the-backend-workflow-green-on-the-empty-app.feature",
+      "blocked_from": "in_progress"
     },
     "P0-CI-02": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T10:26:13+00:00",
+      "completed_at": "2026-12-20T12:17:04+00:00",
+      "commit": "429d2fd",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 21,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:17:04+00:00",
+          "text": "Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred."
+        }
+      ],
       "title": "Add the contract tooling: export, diff, Spectral and oasdiff",
       "phase": 0,
       "module": "ci",
@@ -46,15 +67,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-02-add-the-contract-tooling-export-diff-spectral-and-oasdiff.feature"
     },
     "P0-CI-03": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T12:20:34+00:00",
+      "completed_at": "2026-12-20T12:24:08+00:00",
+      "commit": "101f37d",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 6,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:24:08+00:00",
+          "text": "Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred."
+        }
+      ],
       "title": "Make the frontend workflow green with the bundle budget",
       "phase": 0,
       "module": "ci",
@@ -68,15 +97,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-03-make-the-frontend-workflow-green-with-the-bundle-budget.feature"
     },
     "P0-CI-04": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T12:26:47+00:00",
+      "completed_at": "2026-12-20T12:30:14+00:00",
+      "commit": "ed2e84a5b48c68cbf2f775eb0d89ffd06fcb7660",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 5,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:30:14+00:00",
+          "text": "Collection regeneration is byte-identical (87 requests, 19 folders). A new-operation fixture fails drift check, all test scripts compile, and all three environments retain secret markers. Newman passed both health assertions on Compose and live RLS check passed. Authenticated routes await later phases. Remote and PR deferred."
+        }
+      ],
       "title": "Add the Postman generator and the integration job wiring",
       "phase": 0,
       "module": "ci",
@@ -90,15 +127,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-04-add-the-postman-generator-and-the-integration-job-wiring.feature"
     },
     "P0-CI-05": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T12:31:35+00:00",
+      "completed_at": "2026-12-20T12:32:18+00:00",
+      "commit": "9108ac8b2d2e66c73d3873b7957fd76299731acf",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:32:18+00:00",
+          "text": "All four scenarios verified locally: dry-run plans for three environments, rejected invalid or non-dry-run requests, correct production GitHub environment binding, and clean actionlint on backend, frontend, and deploy workflows. Production required reviewers need hosted configuration. No cloud calls, remote, PR, or deployment."
+        }
+      ],
       "title": "Add the deploy scripts and lint the deploy workflow",
       "phase": 0,
       "module": "ci",
@@ -112,15 +157,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-05-add-the-deploy-scripts-and-lint-the-deploy-workflow.feature"
     },
     "P0-DEV-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:25:44+00:00",
+      "completed_at": "2026-12-20T08:59:28+00:00",
+      "commit": "d402cc68fd8427d2825713e15d78ead5bfb64d91",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T08:59:28+00:00",
+          "text": "Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred."
+        }
+      ],
       "title": "Bring the docker compose stack up healthy",
       "phase": 0,
       "module": "dev-env",
@@ -134,15 +187,23 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-01-bring-the-docker-compose-stack-up-healthy.feature"
     },
     "P0-DEV-02": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T09:36:52+00:00",
+      "completed_at": "2026-12-20T09:37:43+00:00",
+      "commit": "43b127d377408811f8473444cc69e98d3458ef14",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T09:37:43+00:00",
+          "text": "All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred."
+        }
+      ],
       "title": "Add the Makefile and the seed command stub",
       "phase": 0,
       "module": "dev-env",
@@ -155,15 +216,23 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-02-add-the-makefile-and-the-seed-command-stub.feature"
     },
     "P0-DEV-03": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T09:42:02+00:00",
+      "completed_at": "2026-12-20T09:43:22+00:00",
+      "commit": "9d7f25afa0092b094ec17d634cbdab83d9c00b02",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T09:43:22+00:00",
+          "text": "Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred."
+        }
+      ],
       "title": "Create the empty Alembic baseline with the three extensions",
       "phase": 0,
       "module": "dev-env",
@@ -176,15 +245,23 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-03-create-the-empty-alembic-baseline-with-the-three-extensions.feature"
     },
     "P0-REPO-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T09:59:40+00:00",
+      "completed_at": "2026-12-18T10:03:13+00:00",
+      "commit": "0566df978745c196a716d89da1c3c55e7d614293",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:03:13+00:00",
+          "text": "Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request."
+        }
+      ],
       "title": "Scaffold the monorepo from the handover pack",
       "phase": 0,
       "module": "repo",
@@ -195,15 +272,23 @@
       "file": "plan/tasks/phase-0-setup/P0-REPO-01-scaffold-the-monorepo-from-the-handover-pack.feature"
     },
     "P0-REPO-02": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:03:13+00:00",
+      "completed_at": "2026-12-18T10:03:51+00:00",
+      "commit": "b69a3aa",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:03:51+00:00",
+          "text": "Locally complete on the scaffold branch stack. PR review and merge deferred by request."
+        }
+      ],
       "title": "Add AGENTS.md, CLAUDE.md pointer and the PR template",
       "phase": 0,
       "module": "repo",
@@ -216,15 +301,27 @@
       "file": "plan/tasks/phase-0-setup/P0-REPO-02-add-agents-md-claude-md-pointer-and-the-pr-template.feature"
     },
     "P0-REPO-03": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:05:23+00:00",
+      "completed_at": "2026-12-18T10:24:51+00:00",
+      "commit": "f5f8a7d29396cb54a2d9cf0ff392157224a14810",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 6,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:24:51+00:00",
+          "text": "Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage."
+        },
+        {
+          "at": "2026-12-18T10:24:51+00:00",
+          "text": "Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred."
+        }
+      ],
       "title": "Create the empty FastAPI app with a health check and sanity test",
       "phase": 0,
       "module": "repo",
@@ -234,18 +331,27 @@
       "depends": [
         "P0-REPO-01"
       ],
-      "file": "plan/tasks/phase-0-setup/P0-REPO-03-create-the-empty-fastapi-app-with-a-health-check-and-sanity.feature"
+      "file": "plan/tasks/phase-0-setup/P0-REPO-03-create-the-empty-fastapi-app-with-a-health-check-and-sanity.feature",
+      "blocked_from": "in_progress"
     },
     "P0-REPO-04": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:11:40+00:00",
+      "completed_at": "2026-12-18T10:15:49+00:00",
+      "commit": "6b4429f184ab206feca3e2c71ab9784cf7e05d6d",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-18T10:15:49+00:00",
+          "text": "Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred."
+        }
+      ],
       "title": "Create the empty Vite web app toolchain",
       "phase": 0,
       "module": "repo",
@@ -4094,7 +4200,231 @@
       "to": "plan synced to version 2",
       "agent": null,
       "note": "0 tasks added"
+    },
+    {
+      "at": "2026-12-18T09:59:40+00:00",
+      "task": "P0-REPO-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-18T10:03:13+00:00",
+      "task": "P0-REPO-01",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request."
+    },
+    {
+      "at": "2026-12-18T10:03:13+00:00",
+      "task": "P0-REPO-02",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-18T10:03:51+00:00",
+      "task": "P0-REPO-02",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete on the scaffold branch stack. PR review and merge deferred by request."
+    },
+    {
+      "at": "2026-12-18T10:05:23+00:00",
+      "task": "P0-REPO-03",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-18T10:07:46+00:00",
+      "task": "P0-REPO-03",
+      "from": "in_progress",
+      "to": "blocked",
+      "agent": "codex",
+      "note": "Local Python gate passed: five tests, 100% coverage, Ruff, strict mypy, and a live loopback Uvicorn health check. Docker Desktop engine returned HTTP 500 before the runtime image build, so the container health check remains pending."
+    },
+    {
+      "at": "2026-12-18T10:11:40+00:00",
+      "task": "P0-REPO-04",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-18T10:15:49+00:00",
+      "task": "P0-REPO-04",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-18T10:24:51+00:00",
+      "task": "P0-REPO-03",
+      "from": "blocked",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": "Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage."
+    },
+    {
+      "at": "2026-12-18T10:24:51+00:00",
+      "task": "P0-REPO-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred."
+    },
+    {
+      "at": "2026-12-18T10:25:44+00:00",
+      "task": "P0-DEV-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T08:59:28+00:00",
+      "task": "P0-DEV-01",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred."
+    },
+    {
+      "at": "2026-12-20T09:36:52+00:00",
+      "task": "P0-DEV-02",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T09:37:43+00:00",
+      "task": "P0-DEV-02",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred."
+    },
+    {
+      "at": "2026-12-20T09:42:02+00:00",
+      "task": "P0-DEV-03",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T09:43:22+00:00",
+      "task": "P0-DEV-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T09:53:39+00:00",
+      "task": "P0-CI-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T09:59:05+00:00",
+      "task": "P0-CI-01",
+      "from": "in_progress",
+      "to": "blocked",
+      "agent": "codex",
+      "note": "Workflow and checker implemented in ca635ec. Actionlint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migration and RLS probes, and pip-audit passed. Security gate blocked by PyMuPDF 2.2 licence policy (OP-06) and Trivy HIGH CVE-2025-47273 in setuptools 70.3.0 vendored by locked pip 26.3.1."
+    },
+    {
+      "at": "2026-12-20T10:20:57+00:00",
+      "task": "P0-CI-01",
+      "from": "blocked",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": "User chose pypdf for the PDF dependency. Rebuilt runtime with pip and its vendored setuptools removed."
+    },
+    {
+      "at": "2026-12-20T10:20:57+00:00",
+      "task": "P0-CI-01",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Verified locally: workflow lint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migrations and RLS, PDF round trip, pip-audit, licence gate, and Trivy with no high/critical fixable findings. Default Compose stack healthy. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T10:26:13+00:00",
+      "task": "P0-CI-02",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:17:04+00:00",
+      "task": "P0-CI-02",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T12:20:34+00:00",
+      "task": "P0-CI-03",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:24:08+00:00",
+      "task": "P0-CI-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T12:26:47+00:00",
+      "task": "P0-CI-04",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:30:14+00:00",
+      "task": "P0-CI-04",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Collection regeneration is byte-identical (87 requests, 19 folders). A new-operation fixture fails drift check, all test scripts compile, and all three environments retain secret markers. Newman passed both health assertions on Compose and live RLS check passed. Authenticated routes await later phases. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T12:31:35+00:00",
+      "task": "P0-CI-05",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:32:18+00:00",
+      "task": "P0-CI-05",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "All four scenarios verified locally: dry-run plans for three environments, rejected invalid or non-dry-run requests, correct production GitHub environment binding, and clean actionlint on backend, frontend, and deploy workflows. Production required reviewers need hosted configuration. No cloud calls, remote, PR, or deployment."
     }
   ],
-  "updated_at": "2026-12-18T09:58:16+00:00"
+  "updated_at": "2026-12-20T12:32:18+00:00"
 }

@@ -1,0 +1,4419 @@
+openapi: 3.1.0
+info:
+  title: Engineering Co-Pilot API
+  version: 1.0.0
+  contact:
+    name: Reckonsys Engineering Co-Pilot team
+    email: copilot@reckonsys.com
+  description: REST API for the Engineering Co-Pilot web app and coding-agent CLI. JSON over HTTPS. Long work returns 202 with a Job; progress
+    and chat tokens stream as server-sent events. Errors use RFC 9457 problem details. Every write from the browser carries the `X-CSRF-Token`
+    header from the session. All data is scoped to the workspace in the access token.
+servers:
+- url: https://api.copilot.reckonsys.com/v1
+  description: Production
+- url: https://api.staging.copilot.reckonsys.com/v1
+  description: Staging
+- url: http://localhost:8000/v1
+  description: Local
+security:
+- cookieAuth: []
+tags:
+- name: Auth
+- name: Workspaces
+- name: Projects
+- name: Sources
+- name: Questions
+- name: Chat sessions
+- name: Requirements
+- name: Documents
+- name: Spec Pack
+- name: UX Prototype
+- name: Engineering artifacts
+- name: Tasks
+- name: Change requests
+- name: Traceability
+- name: Skills
+- name: LLM providers
+- name: Jobs
+- name: Agent
+- name: Audit
+paths:
+  /auth/oidc/{idp}/start:
+    get:
+      tags:
+      - Auth
+      operationId: startOidc
+      summary: Start OIDC sign-in
+      description: Redirects to Google or Microsoft with state and PKCE.
+      parameters:
+      - name: idp
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - google
+          - microsoft
+      responses:
+        '302':
+          description: Redirect
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+      security: []
+  /auth/oidc/callback:
+    post:
+      tags:
+      - Auth
+      operationId: oidcCallback
+      summary: Finish OIDC sign-in
+      description: Sets the access and refresh cookies.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                idp:
+                  type: string
+                  enum:
+                  - google
+                  - microsoft
+                code:
+                  type: string
+                state:
+                  type: string
+              required:
+              - idp
+              - code
+              - state
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+      security: []
+  /auth/magic-link:
+    post:
+      tags:
+      - Auth
+      operationId: requestMagicLink
+      summary: Email a sign-in link
+      description: Email a sign-in link.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+              required:
+              - email
+            example:
+              email: mugunthan@reckonsys.com
+      responses:
+        '202':
+          description: Done
+        '429':
+          $ref: '#/components/responses/E429'
+      security: []
+  /auth/magic-link/verify:
+    post:
+      tags:
+      - Auth
+      operationId: verifyMagicLink
+      summary: Sign in with an emailed link
+      description: Sign in with an emailed link.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+              required:
+              - token
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+      security: []
+  /auth/refresh:
+    post:
+      tags:
+      - Auth
+      operationId: refreshSession
+      summary: Rotate the refresh token and issue a new access token
+      description: Rotate the refresh token and issue a new access token.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/E401'
+      security: []
+  /auth/switch-workspace:
+    post:
+      tags:
+      - Auth
+      operationId: switchWorkspace
+      summary: Issue an access token for another workspace the user belongs to
+      description: Issue an access token for another workspace the user belongs to.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workspaceId: &id001
+                  type: string
+                  format: uuid
+              required:
+              - workspaceId
+            example:
+              workspaceId: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /auth/logout:
+    post:
+      tags:
+      - Auth
+      operationId: logout
+      summary: Sign out and revoke the refresh token
+      description: Sign out and revoke the refresh token.
+      responses:
+        '204':
+          description: Done
+        '401':
+          $ref: '#/components/responses/E401'
+  /me:
+    get:
+      tags:
+      - Auth
+      operationId: getMe
+      summary: Current user and memberships
+      description: Current user and memberships.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/E401'
+  /workspaces/{workspaceId}:
+    get:
+      tags:
+      - Workspaces
+      operationId: getWorkspace
+      summary: Get a workspace
+      description: Get a workspace.
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+    patch:
+      tags:
+      - Workspaces
+      operationId: updateWorkspace
+      summary: Rename a workspace
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkspaceUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+  /workspaces/{workspaceId}/members:
+    get:
+      tags:
+      - Workspaces
+      operationId: listMembers
+      summary: List workspace members
+      description: List workspace members.
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      - &id002
+        name: cursor
+        in: query
+        schema:
+          type: string
+      - &id003
+        name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberPage'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Workspaces
+      operationId: inviteMember
+      summary: Invite a member
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberInvite'
+            example:
+              email: karthik@reckonsys.com
+              role: member
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Member'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /workspaces/{workspaceId}/members/{userId}:
+    patch:
+      tags:
+      - Workspaces
+      operationId: updateMember
+      summary: Change a member role
+      description: 'The last admin cannot be demoted (409). Allowed: workspace admin.'
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      - name: userId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  enum:
+                  - admin
+                  - member
+              required:
+              - role
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Member'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+    delete:
+      tags:
+      - Workspaces
+      operationId: removeMember
+      summary: Remove a member
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+      - name: userId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '204':
+          description: Done
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /projects:
+    get:
+      tags:
+      - Projects
+      operationId: listProjects
+      summary: List projects in the workspace
+      description: List projects in the workspace.
+      parameters:
+      - name: stage
+        in: query
+        schema:
+          $ref: '#/components/schemas/Stage'
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectPage'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Projects
+      operationId: createProject
+      summary: Create a project
+      description: Create a project.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreate'
+            example:
+              name: Trackonomy staffing
+              client: Trackonomy
+              productOwnerId: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+              techLeadId: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '401':
+          $ref: '#/components/responses/E401'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}:
+    get:
+      tags:
+      - Projects
+      operationId: getProject
+      summary: Get a project
+      description: Get a project.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+    patch:
+      tags:
+      - Projects
+      operationId: updateProject
+      summary: Update a project
+      description: 'Allowed: product owner, workspace admin.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/overview:
+    get:
+      tags:
+      - Projects
+      operationId: getOverview
+      summary: Stage progress, open items and activity
+      description: Stage progress, open items and activity.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /projects/{projectId}/members:
+    get:
+      tags:
+      - Projects
+      operationId: listProjectMembers
+      summary: List project members and roles
+      description: List project members and roles.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProjectMember'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/members/{userId}:
+    put:
+      tags:
+      - Projects
+      operationId: setProjectMember
+      summary: Add a member or change their project role
+      description: 'Allowed: product owner, workspace admin.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: userId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  $ref: '#/components/schemas/ProjectRole'
+              required:
+              - role
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectMember'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /projects/{projectId}/sources:
+    get:
+      tags:
+      - Sources
+      operationId: listSources
+      summary: List sources
+      description: List sources.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourcePage'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Sources
+      operationId: addSource
+      summary: Register an uploaded file or link a repository; starts indexing
+      description: 'Allowed: product owner, tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceCreate'
+            example:
+              kind: document
+              uploadId: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceAccepted'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/uploads:
+    post:
+      tags:
+      - Sources
+      operationId: createUpload
+      summary: Get a presigned upload URL (sources and prototypes)
+      description: Get a presigned upload URL (sources and prototypes).
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadRequest'
+            example:
+              fileName: Trackonomy_RFP_v2.pdf
+              contentType: application/pdf
+              sizeBytes: 2480113
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadTicket'
+        '401':
+          $ref: '#/components/responses/E401'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+  /sources/{sourceId}:
+    get:
+      tags:
+      - Sources
+      operationId: getSource
+      summary: Get a source
+      description: Get a source.
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Source'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+    delete:
+      tags:
+      - Sources
+      operationId: removeSource
+      summary: Remove a source; returns outputs that become stale
+      description: 'Allowed: product owner, tech lead.'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceRemoved'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /projects/{projectId}/questions:
+    get:
+      tags:
+      - Questions
+      operationId: listQuestions
+      summary: List open questions
+      description: List open questions.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - open
+          - answered
+          - deferred
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionPage'
+        '401':
+          $ref: '#/components/responses/E401'
+  /questions/{questionId}/answer:
+    post:
+      tags:
+      - Questions
+      operationId: answerQuestion
+      summary: Answer a question
+      description: Answer a question.
+      parameters:
+      - name: questionId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Answer'
+            example:
+              answer: A delivery manager approves the escalation before it is sent.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /questions/{questionId}/defer:
+    post:
+      tags:
+      - Questions
+      operationId: deferQuestion
+      summary: Defer a question with a reason
+      description: Defer a question with a reason.
+      parameters:
+      - name: questionId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Defer'
+            example:
+              reason: Client to confirm in the next workshop.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/sessions:
+    post:
+      tags:
+      - Chat sessions
+      operationId: createSession
+      summary: Open a clarification or decision session
+      description: Returns 409 if an open session already exists for the same document; the body then carries the existing session ID.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatSessionCreate'
+            example:
+              kind: spec_pack
+              documentType: tdd
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /sessions/{sessionId}:
+    get:
+      tags:
+      - Chat sessions
+      operationId: getSession
+      summary: Get a session with its turns
+      description: Get a session with its turns.
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /sessions/{sessionId}/turns:
+    post:
+      tags:
+      - Chat sessions
+      operationId: postTurn
+      summary: Send a user turn; the assistant reply streams
+      description: Send a user turn; the assistant reply streams.
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TurnCreate'
+            example:
+              content: Use the escalation service state machine.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnAccepted'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /sessions/{sessionId}/stream:
+    get:
+      tags:
+      - Chat sessions
+      operationId: streamSession
+      summary: Server-sent events for assistant tokens, options and decisions
+      description: 'Events: `token` (text delta), `options` (choices to show as buttons), `decision` (a Decision proposed or recorded), `done`,
+        `error`. Reconnect with `Last-Event-ID`.'
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /sessions/{sessionId}/close:
+    post:
+      tags:
+      - Chat sessions
+      operationId: closeSession
+      summary: Close a session
+      description: 409 while blocking decisions are open.
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /sessions/{sessionId}/decisions:
+    get:
+      tags:
+      - Chat sessions
+      operationId: listDecisions
+      summary: Decisions recorded in a session
+      description: Decisions recorded in a session.
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Decision'
+        '401':
+          $ref: '#/components/responses/E401'
+  /decisions/{decisionId}:
+    patch:
+      tags:
+      - Chat sessions
+      operationId: updateDecision
+      summary: Decide or defer a decision
+      description: 'Allowed: tech lead for Spec Pack sessions.'
+      parameters:
+      - name: decisionId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionUpdate'
+            example:
+              choice: Escalation service state machine
+              reason: Owned by our team; no shared release.
+              status: decided
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/requirements:
+    get:
+      tags:
+      - Requirements
+      operationId: listRequirements
+      summary: Requirement register
+      description: Requirement register.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: module
+        in: query
+        schema:
+          type: string
+      - name: priority
+        in: query
+        schema:
+          type: string
+          enum:
+          - must
+          - should
+          - could
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - draft
+          - in_review
+          - approved
+          - deferred
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequirementPage'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/requirements/{code}:
+    get:
+      tags:
+      - Requirements
+      operationId: getRequirement
+      summary: One requirement with its trace and history
+      description: One requirement with its trace and history.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+          example: PD-REQ-014
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /projects/{projectId}/documents:
+    get:
+      tags:
+      - Documents
+      operationId: listDocuments
+      summary: PD and Spec Pack documents with status
+      description: PD and Spec Pack documents with status.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+        '401':
+          $ref: '#/components/responses/E401'
+  /documents/{documentId}/generate:
+    post:
+      tags:
+      - Documents
+      operationId: generateDocument
+      summary: Generate a new version
+      description: 409 when the document’s session has open blocking decisions; the problem lists them.
+      parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /documents/{documentId}/versions:
+    get:
+      tags:
+      - Documents
+      operationId: listVersions
+      summary: All versions, newest first
+      description: All versions, newest first.
+      parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentVersionSummary'
+        '401':
+          $ref: '#/components/responses/E401'
+  /versions/{versionId}:
+    get:
+      tags:
+      - Documents
+      operationId: getVersion
+      summary: One version with Markdown content
+      description: One version with Markdown content.
+      parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersion'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /versions/{versionId}/compare/{baseVersionId}:
+    get:
+      tags:
+      - Documents
+      operationId: compareVersions
+      summary: Line diff of two versions of the same document
+      description: Line diff of two versions of the same document.
+      parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema: *id001
+      - name: baseVersionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionCompare'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+  /versions/{versionId}/approve:
+    post:
+      tags:
+      - Documents
+      operationId: approveVersion
+      summary: Approve and lock a version
+      description: 'Allowed: document owner (product owner for PD, tech lead for Spec Pack).'
+      parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersion'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /documents/{documentId}/export:
+    post:
+      tags:
+      - Documents
+      operationId: exportDocument
+      summary: Export as Markdown, DOCX or PDF
+      description: Export as Markdown, DOCX or PDF.
+      parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+            example:
+              scope: by_capability
+              format: docx
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/spec-pack:
+    get:
+      tags:
+      - Spec Pack
+      operationId: getSpecPack
+      summary: Current revision, documents, manifest and slice readiness
+      description: Current revision, documents, manifest and slice readiness.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpecPack'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/spec-pack/revisions:
+    post:
+      tags:
+      - Spec Pack
+      operationId: generateSpecPack
+      summary: Generate the next Spec Pack revision
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /spec-pack-revisions/{revisionId}/approve:
+    post:
+      tags:
+      - Spec Pack
+      operationId: approveSpecPack
+      summary: Publish a Spec Pack revision
+      description: 'Allowed: tech lead and product owner.'
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpecPack'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /projects/{projectId}/prototype:
+    get:
+      tags:
+      - UX Prototype
+      operationId: getPrototype
+      summary: Current prototype version
+      description: Current prototype version.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prototype'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+    post:
+      tags:
+      - UX Prototype
+      operationId: addPrototype
+      summary: Add a prototype link or a new HTML version
+      description: 'Allowed: product owner.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrototypeCreate'
+            example:
+              kind: link
+              url: https://prototype.example.com/trackonomy
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prototype'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/prototype/share:
+    post:
+      tags:
+      - UX Prototype
+      operationId: sharePrototype
+      summary: Create a signed share link
+      description: Create a signed share link.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareRequest'
+            example:
+              audience: workspace
+              expiresInDays: 30
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareLink'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/artifacts:
+    get:
+      tags:
+      - Engineering artifacts
+      operationId: listArtifacts
+      summary: The 17 artifacts with status
+      description: The 17 artifacts with status.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Artifact'
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/artifacts/generate:
+    post:
+      tags:
+      - Engineering artifacts
+      operationId: generateArtifacts
+      summary: Generate chosen or missing artifacts
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtifactGenerate'
+            example:
+              missingOnly: true
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /artifacts/{artifactId}/versions:
+    get:
+      tags:
+      - Engineering artifacts
+      operationId: listArtifactVersions
+      summary: Versions of one artifact
+      description: Versions of one artifact.
+      parameters:
+      - name: artifactId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArtifactVersion'
+        '401':
+          $ref: '#/components/responses/E401'
+  /artifacts/{artifactId}/regenerate:
+    post:
+      tags:
+      - Engineering artifacts
+      operationId: regenerateArtifact
+      summary: Regenerate one artifact
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: artifactId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /projects/{projectId}/artifacts.zip:
+    get:
+      tags:
+      - Engineering artifacts
+      operationId: downloadArtifacts
+      summary: Download every ready artifact as a zip
+      description: 302 to a signed S3 URL valid for 15 minutes.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '302':
+          description: Redirect
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/tasks/generate:
+    post:
+      tags:
+      - Tasks
+      operationId: generateTasks
+      summary: Create tasks from the complete artifact set
+      description: '409 until all 17 artifacts are ready for the approved Spec Pack revision. Allowed: tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /projects/{projectId}/tasks:
+    get:
+      tags:
+      - Tasks
+      operationId: listTasks
+      summary: Tasks grouped by module or feature
+      description: Tasks grouped by module or feature.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: group
+        in: query
+        schema:
+          type: string
+          enum:
+          - module
+          - feature
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/TaskStatus'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaskGroup'
+        '401':
+          $ref: '#/components/responses/E401'
+  /tasks/{taskId}:
+    get:
+      tags:
+      - Tasks
+      operationId: getTask
+      summary: One task with tests and dependencies
+      description: One task with tests and dependencies.
+      parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+    patch:
+      tags:
+      - Tasks
+      operationId: updateTask
+      summary: Mark Done after review, or return to Ready
+      description: 'Allowed: module owner, tech lead.'
+      parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskUpdate'
+            example:
+              status: done
+              note: Reviewed and merged.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /projects/{projectId}/tasks/send:
+    post:
+      tags:
+      - Tasks
+      operationId: sendTasks
+      summary: Send tasks to the coding agent queue
+      description: Blocked tasks are skipped with a reason.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskSend'
+            example:
+              allReady: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskSendResult'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/change-requests:
+    get:
+      tags:
+      - Change requests
+      operationId: listChangeRequests
+      summary: Change requests, newest first
+      description: Change requests, newest first.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: status
+        in: query
+        schema:
+          type: string
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequestPage'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Change requests
+      operationId: createChangeRequest
+      summary: Raise a change request; impact analysis starts
+      description: Raise a change request; impact analysis starts.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeRequestCreate'
+            example:
+              title: Require approval before escalation
+              targetVersionId: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+              section: PD-REQ-014
+              change: A delivery manager approves before sending.
+              reason: Stakeholder review
+              origin: stakeholder
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '401':
+          $ref: '#/components/responses/E401'
+        '422':
+          $ref: '#/components/responses/E422'
+  /change-requests/{crId}:
+    get:
+      tags:
+      - Change requests
+      operationId: getChangeRequest
+      summary: One change request
+      description: One change request.
+      parameters:
+      - name: crId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /change-requests/{crId}/impact:
+    get:
+      tags:
+      - Change requests
+      operationId: getImpact
+      summary: Impact on requirements, documents, artifacts, tasks and tests
+      description: 409 while impact analysis is still running.
+      parameters:
+      - name: crId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Impact'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /change-requests/{crId}/decision:
+    post:
+      tags:
+      - Change requests
+      operationId: decideChangeRequest
+      summary: Approve, reject or defer
+      description: 'Allowed: owners of affected documents.'
+      parameters:
+      - name: crId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrDecision'
+            example:
+              decision: approve
+              reason: Escalations need sign-off.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /projects/{projectId}/trace:
+    get:
+      tags:
+      - Traceability
+      operationId: getTrace
+      summary: Trace matrix
+      description: Trace matrix.
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      - name: gaps
+        in: query
+        schema: &id004
+          type: boolean
+      - name: impacted
+        in: query
+        schema: *id004
+      - name: module
+        in: query
+        schema:
+          type: string
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraceRowPage'
+        '401':
+          $ref: '#/components/responses/E401'
+  /skills:
+    get:
+      tags:
+      - Skills
+      operationId: listSkills
+      summary: Skills bound to document templates
+      description: Skills bound to document templates.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Skill'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Skills
+      operationId: createSkill
+      summary: Create a skill
+      description: 'Allowed: workspace admin.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillCreate'
+            example:
+              name: pd-discovery
+              templateType: clarification_chat
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Skill'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+  /skills/{skillId}:
+    get:
+      tags:
+      - Skills
+      operationId: getSkill
+      summary: A skill with its version history
+      description: A skill with its version history.
+      parameters:
+      - name: skillId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Skill'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /skills/{skillId}/versions:
+    post:
+      tags:
+      - Skills
+      operationId: createSkillVersion
+      summary: Save a new version and make it active
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: skillId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillVersionCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Skill'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+  /skills/{skillId}/test-run:
+    post:
+      tags:
+      - Skills
+      operationId: testSkill
+      summary: Generate a sample from a project without saving
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: skillId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillTestRun'
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+  /llm-providers:
+    get:
+      tags:
+      - LLM providers
+      operationId: listProviders
+      summary: Providers and connection status
+      description: 'Allowed: workspace admin.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LlmProvider'
+        '401':
+          $ref: '#/components/responses/E401'
+  /llm-providers/{provider}:
+    put:
+      tags:
+      - LLM providers
+      operationId: putProviderKey
+      summary: Test and save a provider key
+      description: 'The key is tested before it is stored and is never returned. Allowed: workspace admin.'
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema: &id005
+          $ref: '#/components/schemas/Provider'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LlmProviderPut'
+            example:
+              apiKey: 0193d6a2-7c41-7b8e-9f0a-3c5d2e1b4a77
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlmProvider'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+    delete:
+      tags:
+      - LLM providers
+      operationId: removeProviderKey
+      summary: Remove a provider key
+      description: '409 if the provider is the default or fallback for any task type. Allowed: workspace admin.'
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema: *id005
+      responses:
+        '204':
+          description: Done
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /llm-providers/{provider}/test:
+    post:
+      tags:
+      - LLM providers
+      operationId: testProvider
+      summary: Test the saved key
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema: *id005
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlmProvider'
+        '401':
+          $ref: '#/components/responses/E401'
+  /llm-settings:
+    get:
+      tags:
+      - LLM providers
+      operationId: getLlmSettings
+      summary: Default models, fallback, budget and data handling
+      description: 'Allowed: workspace admin.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlmSettings'
+        '401':
+          $ref: '#/components/responses/E401'
+    put:
+      tags:
+      - LLM providers
+      operationId: putLlmSettings
+      summary: Update model settings
+      description: 'Allowed: workspace admin.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LlmSettings'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlmSettings'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+  /usage:
+    get:
+      tags:
+      - LLM providers
+      operationId: getUsage
+      summary: Token use and cost for a month
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: month
+        in: query
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}$
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usage'
+        '401':
+          $ref: '#/components/responses/E401'
+  /jobs/{jobId}:
+    get:
+      tags:
+      - Jobs
+      operationId: getJob
+      summary: Job status
+      description: Job status.
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+  /jobs/{jobId}/stream:
+    get:
+      tags:
+      - Jobs
+      operationId: streamJob
+      summary: Server-sent events with job progress
+      description: 'Events: `progress`, `done`, `error`.'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+  /projects/{projectId}/agent-tokens:
+    get:
+      tags:
+      - Agent
+      operationId: listAgentTokens
+      summary: Agent tokens for a project
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgentToken'
+        '401':
+          $ref: '#/components/responses/E401'
+    post:
+      tags:
+      - Agent
+      operationId: createAgentToken
+      summary: Create an agent token (shown once)
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentTokenCreate'
+            example:
+              name: claude-code-ci
+              expiresInDays: 30
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentTokenCreated'
+        '401':
+          $ref: '#/components/responses/E401'
+  /agent-tokens/{tokenId}:
+    delete:
+      tags:
+      - Agent
+      operationId: revokeAgentToken
+      summary: Revoke an agent token
+      description: 'Allowed: tech lead.'
+      parameters:
+      - name: tokenId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '204':
+          description: Done
+        '401':
+          $ref: '#/components/responses/E401'
+  /agent/tasks/{taskCode}:
+    get:
+      tags:
+      - Agent
+      operationId: pullTaskBundle
+      summary: Task bundle for a coding agent
+      description: 409 if the task is Blocked.
+      parameters:
+      - name: taskCode
+        in: path
+        required: true
+        schema: &id006
+          type: string
+          example: TASK-211
+      - name: pack
+        in: query
+        schema:
+          type: string
+          example: r4
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskBundle'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      security:
+      - agentToken: []
+  /agent/tasks/{taskCode}/status:
+    post:
+      tags:
+      - Agent
+      operationId: reportTaskStatus
+      summary: Report implementation status and test results
+      description: Report implementation status and test results.
+      parameters:
+      - name: taskCode
+        in: path
+        required: true
+        schema: *id006
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentStatus'
+            example:
+              status: implemented
+              commitSha: 9f2c1ab
+              pullRequestUrl: https://github.com/reckonsys/copilot/pull/142
+              tests:
+                passed: 9
+                failed: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+      security:
+      - agentToken: []
+  /audit-events:
+    get:
+      tags:
+      - Audit
+      operationId: listAuditEvents
+      summary: Audit log for the workspace
+      description: 'Allowed: workspace admin.'
+      parameters:
+      - name: action
+        in: query
+        schema:
+          type: string
+      - name: since
+        in: query
+        schema: &id007
+          type: string
+          format: date-time
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEventPage'
+        '401':
+          $ref: '#/components/responses/E401'
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: copilot_at
+      description: Access JWT, 15 minutes, httpOnly
+    agentToken:
+      type: http
+      scheme: bearer
+      description: Project-scoped agent token (agent:read, agent:status)
+  responses:
+    E400:
+      description: Bad request
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E401:
+      description: Not signed in or token expired
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E403:
+      description: Role does not allow this action
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E404:
+      description: Not found in this workspace
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E409:
+      description: Conflicts with the current state
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E413:
+      description: File too large
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E415:
+      description: Unsupported file type
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E422:
+      description: Validation failed
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E429:
+      description: Too many requests
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+          example: https://docs.copilot.reckonsys.com/errors/validation
+        title:
+          type: string
+          example: Validation failed
+        status:
+          type: integer
+          example: 422
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+      required:
+      - type
+      - title
+      - status
+    PageInfo:
+      type: object
+      properties:
+        nextCursor:
+          type:
+          - string
+          - 'null'
+        total:
+          type: integer
+    Job:
+      type: object
+      properties:
+        id: *id001
+        kind:
+          type: string
+          enum:
+          - index_source
+          - extract_questions
+          - generate_document
+          - generate_spec_pack
+          - generate_artifacts
+          - generate_tasks
+          - impact_analysis
+          - apply_change
+          - export
+        status:
+          type: string
+          enum:
+          - queued
+          - running
+          - succeeded
+          - failed
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        step:
+          type: string
+          example: Generating TDD · section 3 of 7
+        resultRef:
+          type:
+          - string
+          - 'null'
+          example: document_version:0193d1…
+        error:
+          type:
+          - string
+          - 'null'
+        createdAt: *id007
+      required:
+      - id
+      - kind
+      - status
+      - progress
+    User:
+      type: object
+      properties:
+        id: *id001
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        avatarUrl:
+          type:
+          - string
+          - 'null'
+          format: uri
+      required:
+      - id
+      - email
+      - name
+    Membership:
+      type: object
+      properties:
+        workspaceId: *id001
+        workspaceSlug:
+          type: string
+          pattern: ^[a-z0-9-]+$
+          example: reckonsys
+        workspaceName:
+          type: string
+        role:
+          type: string
+          enum:
+          - admin
+          - member
+      required:
+      - workspaceId
+      - workspaceSlug
+      - role
+    Session:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        csrfToken:
+          type: string
+        accessExpiresAt: *id007
+      required:
+      - user
+      - csrfToken
+    Workspace:
+      type: object
+      properties:
+        id: *id001
+        slug:
+          type: string
+          pattern: ^[a-z0-9-]+$
+          example: reckonsys
+        name:
+          type: string
+        plan:
+          type: string
+          enum:
+          - team
+          - business
+          - enterprise
+        dataRegion:
+          type: string
+          enum:
+          - us
+          - eu
+          - in
+        createdAt: *id007
+      required:
+      - id
+      - name
+    WorkspaceUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+    Member:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        role:
+          type: string
+          enum:
+          - admin
+          - member
+        joinedAt: *id007
+      required:
+      - user
+      - role
+    MemberInvite:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - admin
+          - member
+      required:
+      - email
+      - role
+    ProjectRole:
+      type: string
+      enum:
+      - product_owner
+      - tech_lead
+      - engineer
+      - reviewer
+    Stage:
+      type: string
+      enum:
+      - sources
+      - product_definition
+      - ux_prototype
+      - spec_pack
+      - engineering
+      - validation
+    Project:
+      type: object
+      properties:
+        id: *id001
+        name:
+          type: string
+          example: Trackonomy staffing
+        client:
+          type: string
+          example: Trackonomy
+        stage:
+          $ref: '#/components/schemas/Stage'
+        productOwnerId: *id001
+        techLeadId: *id001
+        pdRevision:
+          type:
+          - string
+          - 'null'
+          example: r4
+        specPackRevision:
+          type:
+          - string
+          - 'null'
+          example: r3
+        openChangeRequests:
+          type: integer
+        openQuestions:
+          type: integer
+        updatedAt: *id007
+      required:
+      - id
+      - name
+      - stage
+    ProjectCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        client:
+          type: string
+          maxLength: 120
+        productOwnerId: *id001
+        techLeadId: *id001
+      required:
+      - name
+      - client
+      - productOwnerId
+    ProjectUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        client:
+          type: string
+          maxLength: 120
+        productOwnerId: *id001
+        techLeadId: *id001
+    ProjectMember:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        role:
+          $ref: '#/components/schemas/ProjectRole'
+      required:
+      - user
+      - role
+    Overview:
+      type: object
+      properties:
+        project:
+          $ref: '#/components/schemas/Project'
+        stages:
+          type: array
+          items:
+            type: object
+            properties:
+              stage:
+                $ref: '#/components/schemas/Stage'
+              status:
+                type: string
+                enum:
+                - done
+                - in_review
+                - impacted
+                - in_progress
+                - not_started
+              summary:
+                type: string
+        requirements:
+          type: object
+          properties:
+            total:
+              type: integer
+            approved:
+              type: integer
+            inReview:
+              type: integer
+            draft:
+              type: integer
+            deferred:
+              type: integer
+        openItems:
+          type: array
+          items:
+            type: object
+            properties:
+              kind:
+                type: string
+                enum:
+                - question
+                - session
+                - change_request
+                - review
+              ref:
+                type: string
+              title:
+                type: string
+        activity:
+          type: array
+          items:
+            type: object
+            properties:
+              actor:
+                type: string
+              actorKind:
+                type: string
+                enum:
+                - user
+                - agent
+              text:
+                type: string
+              at: *id007
+      required:
+      - project
+      - stages
+    SourceKind:
+      type: string
+      enum:
+      - document
+      - transcript
+      - image
+      - repository
+    Source:
+      type: object
+      properties:
+        id: *id001
+        kind:
+          $ref: '#/components/schemas/SourceKind'
+        name:
+          type: string
+          example: Trackonomy_RFP_v2.pdf
+        sizeBytes:
+          type:
+          - integer
+          - 'null'
+        repoUrl:
+          type:
+          - string
+          - 'null'
+          format: uri
+        status:
+          type: string
+          enum:
+          - queued
+          - indexing
+          - ready
+          - failed
+        itemsExtracted:
+          type: integer
+        addedBy:
+          $ref: '#/components/schemas/User'
+        createdAt: *id007
+      required:
+      - id
+      - kind
+      - name
+      - status
+    UploadRequest:
+      type: object
+      properties:
+        fileName:
+          type: string
+        contentType:
+          type: string
+          example: application/pdf
+        sizeBytes:
+          type: integer
+          maximum: 104857600
+      required:
+      - fileName
+      - contentType
+      - sizeBytes
+    UploadTicket:
+      type: object
+      properties:
+        uploadId: *id001
+        uploadUrl:
+          type: string
+          format: uri
+        expiresAt: *id007
+      required:
+      - uploadId
+      - uploadUrl
+    SourceCreate:
+      oneOf:
+      - type: object
+        properties:
+          kind:
+            type: string
+            enum:
+            - document
+            - transcript
+            - image
+          uploadId: *id001
+        required:
+        - kind
+        - uploadId
+      - type: object
+        properties:
+          kind:
+            type: string
+            enum:
+            - repository
+          repoUrl:
+            type: string
+            format: uri
+          branch:
+            type: string
+            example: main
+          gitConnectionId: *id001
+        required:
+        - kind
+        - repoUrl
+    SourceAccepted:
+      type: object
+      properties:
+        source:
+          $ref: '#/components/schemas/Source'
+        job:
+          $ref: '#/components/schemas/Job'
+      required:
+      - source
+      - job
+    SourceRemoved:
+      type: object
+      properties:
+        sourceId: *id001
+        staleOutputs:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                example: document_version
+              ref:
+                type: string
+                example: Human PD r4
+      required:
+      - sourceId
+      - staleOutputs
+    Citation:
+      type: object
+      properties:
+        sourceId: *id001
+        sourceName:
+          type: string
+        locator:
+          type: string
+          example: p.12
+      required:
+      - sourceId
+      - locator
+    Question:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: Q-04
+        text:
+          type: string
+        area:
+          type: string
+        status:
+          type: string
+          enum:
+          - open
+          - answered
+          - deferred
+        citation:
+          $ref: '#/components/schemas/Citation'
+        answer:
+          type:
+          - string
+          - 'null'
+        deferReason:
+          type:
+          - string
+          - 'null'
+        blocksSlice:
+          type:
+          - string
+          - 'null'
+      required:
+      - id
+      - code
+      - text
+      - status
+    Answer:
+      type: object
+      properties:
+        answer:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        turnId: *id001
+      required:
+      - answer
+    Defer:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 500
+      required:
+      - reason
+    SessionKind:
+      type: string
+      enum:
+      - pd_clarification
+      - question_answering
+      - spec_pack
+    DocumentType:
+      type: string
+      enum:
+      - human_pd
+      - ai_pd
+      - prd
+      - tdd
+      - adr
+      - product_ai_pipeline
+      - agent_pipeline
+      - ux_refs
+    ChatSessionCreate:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/SessionKind'
+        documentType:
+          $ref: '#/components/schemas/DocumentType'
+        questionIds:
+          type: array
+          items: *id001
+      required:
+      - kind
+    ChatSession:
+      type: object
+      properties:
+        id: *id001
+        kind:
+          $ref: '#/components/schemas/SessionKind'
+        documentType:
+          $ref: '#/components/schemas/DocumentType'
+        status:
+          type: string
+          enum:
+          - open
+          - closed
+        skill:
+          type: string
+          example: tdd-architect v3
+        model:
+          type: string
+          example: claude-opus-5-5
+        turns:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatTurn'
+        openBlockingDecisions:
+          type: integer
+      required:
+      - id
+      - kind
+      - status
+    ChatTurn:
+      type: object
+      properties:
+        id: *id001
+        role:
+          type: string
+          enum:
+          - user
+          - assistant
+          - tool
+        content:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        createdAt: *id007
+      required:
+      - id
+      - role
+      - content
+    TurnCreate:
+      type: object
+      properties:
+        content:
+          type: string
+          maxLength: 8000
+        choice:
+          type: string
+          description: One of the options the assistant offered
+    TurnAccepted:
+      type: object
+      properties:
+        turnId: *id001
+        streamUrl:
+          type: string
+      required:
+      - turnId
+      - streamUrl
+    Decision:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: D-004
+        question:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        choice:
+          type:
+          - string
+          - 'null'
+        reason:
+          type:
+          - string
+          - 'null'
+        owner:
+          $ref: '#/components/schemas/User'
+        status:
+          type: string
+          enum:
+          - open
+          - decided
+          - deferred
+        blocking: *id004
+      required:
+      - id
+      - code
+      - question
+      - status
+    DecisionUpdate:
+      type: object
+      properties:
+        choice:
+          type: string
+        reason:
+          type: string
+          maxLength: 1000
+        status:
+          type: string
+          enum:
+          - decided
+          - deferred
+    Requirement:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: PD-REQ-014
+        module:
+          type: string
+        statement:
+          type: string
+        priority:
+          type: string
+          enum:
+          - must
+          - should
+          - could
+        status:
+          type: string
+          enum:
+          - draft
+          - in_review
+          - approved
+          - deferred
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        traceStatus:
+          type: string
+          enum:
+          - complete
+          - gap
+          - impacted
+      required:
+      - id
+      - code
+      - statement
+      - priority
+      - status
+    Document:
+      type: object
+      properties:
+        id: *id001
+        type:
+          $ref: '#/components/schemas/DocumentType'
+        status:
+          type: string
+          enum:
+          - draft
+          - in_session
+          - generated
+          - in_review
+          - approved
+          - superseded
+        currentVersion:
+          type:
+          - string
+          - 'null'
+          example: r3
+        openDecisions:
+          type: integer
+        skill:
+          type: string
+      required:
+      - id
+      - type
+      - status
+    DocumentVersionSummary:
+      type: object
+      properties:
+        id: *id001
+        number:
+          type: string
+          example: r3
+        status:
+          type: string
+        createdAt: *id007
+        skill:
+          type: string
+        model:
+          type: string
+        note:
+          type:
+          - string
+          - 'null'
+      required:
+      - id
+      - number
+    DocumentVersion:
+      allOf:
+      - $ref: '#/components/schemas/DocumentVersionSummary'
+      - type: object
+        properties:
+          contentMd:
+            type: string
+          inputs:
+            type: object
+            properties:
+              pd:
+                type: string
+                example: r4
+              prototype:
+                type: string
+                example: v3
+              decisions:
+                type: array
+                items:
+                  type: string
+          approvedBy:
+            anyOf:
+            - allOf:
+              - $ref: '#/components/schemas/User'
+            - type: 'null'
+          approvedAt:
+            type:
+            - string
+            - 'null'
+            format: date-time
+    VersionCompare:
+      type: object
+      properties:
+        version:
+          type: string
+          example: r3
+        base:
+          type: string
+          example: r2
+        summary:
+          type: object
+          properties:
+            sectionsChanged:
+              type: integer
+            linesAdded:
+              type: integer
+            linesRemoved:
+              type: integer
+        hunks:
+          type: array
+          items:
+            type: object
+            properties:
+              op:
+                type: string
+                enum:
+                - equal
+                - add
+                - remove
+              baseLine:
+                type:
+                - integer
+                - 'null'
+              line:
+                type:
+                - integer
+                - 'null'
+              text:
+                type: string
+      required:
+      - version
+      - base
+      - hunks
+    ExportRequest:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+          - whole
+          - by_capability
+        format:
+          type: string
+          enum:
+          - markdown
+          - docx
+          - pdf
+      required:
+      - scope
+      - format
+    SpecPack:
+      type: object
+      properties:
+        revision:
+          type: string
+          example: r4
+        status:
+          type: string
+          enum:
+          - candidate
+          - published
+          - superseded
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        manifest:
+          type: object
+          properties:
+            pd:
+              type: string
+            prototype:
+              type: string
+            decisions:
+              type: integer
+        slices:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              status:
+                type: string
+                enum:
+                - ready
+                - blocked
+              blockedBy:
+                type:
+                - string
+                - 'null'
+      required:
+      - revision
+      - status
+      - documents
+    Prototype:
+      type: object
+      properties:
+        id: *id001
+        kind:
+          type: string
+          enum:
+          - link
+          - html
+        url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        fileName:
+          type:
+          - string
+          - 'null'
+        version:
+          type: string
+          example: v3
+        renderUrl:
+          type: string
+          format: uri
+        screens:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                example: UX-006
+              name:
+                type: string
+        uploadedBy:
+          $ref: '#/components/schemas/User'
+        createdAt: *id007
+      required:
+      - id
+      - kind
+      - version
+      - renderUrl
+    PrototypeCreate:
+      oneOf:
+      - type: object
+        properties:
+          kind:
+            type: string
+            enum:
+            - link
+          url:
+            type: string
+            format: uri
+        required:
+        - kind
+        - url
+      - type: object
+        properties:
+          kind:
+            type: string
+            enum:
+            - html
+          uploadId: *id001
+        required:
+        - kind
+        - uploadId
+    ShareLink:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        audience:
+          type: string
+          enum:
+          - anyone_with_link
+          - workspace
+        expiresAt: *id007
+      required:
+      - url
+      - audience
+    ShareRequest:
+      type: object
+      properties:
+        audience:
+          type: string
+          enum:
+          - anyone_with_link
+          - workspace
+        expiresInDays:
+          type: integer
+          minimum: 1
+          maximum: 90
+      required:
+      - audience
+    ArtifactKind:
+      type: string
+      enum:
+      - openapi
+      - erd
+      - tables
+      - sample_env
+      - codebase_structure
+      - branching
+      - best_practices
+      - agent_skills
+      - integrations
+      - ci_pipeline
+      - docker
+      - dependency_check
+      - router
+      - state_management
+      - authentication
+      - test_strategy
+      - postman
+    Artifact:
+      type: object
+      properties:
+        id: *id001
+        kind:
+          $ref: '#/components/schemas/ArtifactKind'
+        status:
+          type: string
+          enum:
+          - not_generated
+          - generating
+          - ready
+          - failed
+        fileName:
+          type: string
+          example: api/openapi.yaml
+        currentVersion:
+          type:
+          - string
+          - 'null'
+          example: v1
+        specPackRevision:
+          type:
+          - string
+          - 'null'
+      required:
+      - id
+      - kind
+      - status
+    ArtifactVersion:
+      type: object
+      properties:
+        id: *id001
+        number:
+          type: string
+        format:
+          type: string
+          enum:
+          - yaml
+          - json
+          - sql
+          - mermaid
+          - markdown
+          - env
+          - dockerfile
+        content:
+          type: string
+        skill:
+          type: string
+        checks:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              passed: *id004
+              detail:
+                type:
+                - string
+                - 'null'
+        createdAt: *id007
+      required:
+      - id
+      - number
+      - format
+      - content
+    ArtifactGenerate:
+      type: object
+      properties:
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArtifactKind'
+        missingOnly: *id004
+    TaskStatus:
+      type: string
+      enum:
+      - blocked
+      - ready
+      - with_agent
+      - implemented
+      - done
+    TestCase:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: TEST-052
+        level:
+          type: string
+          enum:
+          - unit
+          - integration
+        flow:
+          type: string
+          enum:
+          - positive
+          - negative
+          - affected
+        title:
+          type: string
+        given:
+          type: string
+        when:
+          type: string
+        then:
+          type: string
+        status:
+          type: string
+          enum:
+          - not_run
+          - passing
+          - failing
+      required:
+      - id
+      - level
+      - title
+    TaskSummary:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: TASK-211
+        title:
+          type: string
+        module:
+          type: string
+        feature:
+          type: string
+        area:
+          type: string
+          enum:
+          - backend
+          - frontend
+          - data
+          - integration
+          - test
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        rework: *id004
+        tests:
+          type: object
+          properties:
+            positive:
+              type: integer
+            negative:
+              type: integer
+            affected:
+              type: integer
+            integration:
+              type: integer
+      required:
+      - id
+      - code
+      - title
+      - status
+    Task:
+      allOf:
+      - $ref: '#/components/schemas/TaskSummary'
+      - type: object
+        properties:
+          description:
+            type: string
+          requirements:
+            type: array
+            items:
+              type: string
+          buildsOn:
+            type: object
+            properties:
+              api:
+                type: array
+                items:
+                  type: string
+              tables:
+                type: array
+                items:
+                  type: string
+              env:
+                type: array
+                items:
+                  type: string
+          affects:
+            type: array
+            items:
+              type: string
+          dependsOn:
+            type: array
+            items:
+              type: object
+              properties:
+                code:
+                  type: string
+                status:
+                  $ref: '#/components/schemas/TaskStatus'
+          testCases:
+            type: array
+            items:
+              $ref: '#/components/schemas/TestCase'
+          definitionOfDone:
+            type: array
+            items:
+              type: string
+          pullCommand:
+            type: string
+    TaskGroup:
+      type: object
+      properties:
+        name:
+          type: string
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskSummary'
+        unitTests:
+          type: integer
+        integrationTests:
+          type: integer
+      required:
+      - name
+      - tasks
+    TaskSend:
+      type: object
+      properties:
+        taskIds:
+          type: array
+          items: *id001
+        allReady: *id004
+    TaskSendResult:
+      type: object
+      properties:
+        sent:
+          type: array
+          items:
+            type: string
+        skipped:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+              reason:
+                type: string
+      required:
+      - sent
+      - skipped
+    TaskUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - done
+          - ready
+        note:
+          type: string
+          maxLength: 1000
+      required:
+      - status
+    ChangeRequestCreate:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 160
+        targetVersionId: *id001
+        section:
+          type: string
+        change:
+          type: string
+          maxLength: 4000
+        reason:
+          type: string
+          maxLength: 2000
+        origin:
+          type: string
+          enum:
+          - stakeholder
+          - customer
+          - ux_prototype
+          - coding_agent
+          - team
+      required:
+      - title
+      - targetVersionId
+      - change
+      - reason
+      - origin
+    ChangeRequest:
+      type: object
+      properties:
+        id: *id001
+        code:
+          type: string
+          example: CR-007
+        title:
+          type: string
+        origin:
+          type: string
+        status:
+          type: string
+          enum:
+          - submitted
+          - assessing
+          - approved
+          - implementing
+          - verified
+          - closed
+          - rejected
+          - deferred
+        target:
+          type: string
+          example: PD r4 · PD-REQ-014
+        owner:
+          $ref: '#/components/schemas/User'
+        createdAt: *id007
+      required:
+      - id
+      - code
+      - title
+      - status
+    Impact:
+      type: object
+      properties:
+        itemType:
+          type: string
+          enum:
+          - requirement
+          - document
+          - artifact
+          - task
+          - test
+        ref:
+          type: string
+          example: FR-031
+        effect:
+          type: string
+          enum:
+          - new
+          - changed
+          - unchanged
+        reason:
+          type: string
+      required:
+      - itemType
+      - ref
+      - effect
+    CrDecision:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - approve
+          - reject
+          - defer
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 2000
+      required:
+      - decision
+      - reason
+    TraceRow:
+      type: object
+      properties:
+        requirement:
+          type: string
+          example: PD-REQ-014
+        ux:
+          type:
+          - string
+          - 'null'
+        prd:
+          type:
+          - string
+          - 'null'
+        tdd:
+          type:
+          - string
+          - 'null'
+        adr:
+          type:
+          - string
+          - 'null'
+        aiPipeline:
+          type:
+          - string
+          - 'null'
+        task:
+          type:
+          - string
+          - 'null'
+        test:
+          type:
+          - string
+          - 'null'
+        evidence:
+          type: string
+          enum:
+          - verified
+          - in_progress
+          - planned
+          - no_test
+          - blocked
+          - deferred
+      required:
+      - requirement
+      - evidence
+    Skill:
+      type: object
+      properties:
+        id: *id001
+        name:
+          type: string
+          pattern: ^[a-z0-9-]+$
+          example: pd-discovery
+        templateType:
+          type: string
+          example: clarification_chat
+        activeVersion:
+          type: string
+          example: v3
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+      required:
+      - id
+      - name
+      - templateType
+    SkillVersionCreate:
+      type: object
+      properties:
+        instructionsMd:
+          type: string
+        requiredQuestions:
+          type: array
+          items:
+            type: string
+        outputTemplateMd:
+          type: string
+        outputFormat:
+          type: string
+          enum:
+          - markdown
+          - markdown_json
+          - json
+        checks:
+          type: array
+          items:
+            type: string
+        model:
+          type:
+          - string
+          - 'null'
+          description: Null uses the workspace default
+        temperature:
+          type: number
+          minimum: 0
+          maximum: 1
+        askWhen:
+          type: string
+          enum:
+          - before_writing
+          - while_writing
+          - never
+        note:
+          type: string
+      required:
+      - instructionsMd
+      - outputFormat
+    SkillCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          pattern: ^[a-z0-9-]+$
+        templateType:
+          type: string
+      required:
+      - name
+      - templateType
+    SkillTestRun:
+      type: object
+      properties:
+        projectId: *id001
+      required:
+      - projectId
+    Provider:
+      type: string
+      enum:
+      - anthropic
+      - openai
+      - azure_openai
+      - google
+    LlmProvider:
+      type: object
+      properties:
+        provider:
+          $ref: '#/components/schemas/Provider'
+        connected: *id004
+        keyLast4:
+          type:
+          - string
+          - 'null'
+          example: a91F
+        config:
+          type: object
+          properties:
+            endpoint:
+              type:
+              - string
+              - 'null'
+            deployment:
+              type:
+              - string
+              - 'null'
+            projectId:
+              type:
+              - string
+              - 'null'
+            region:
+              type:
+              - string
+              - 'null'
+        lastTest:
+          type:
+          - object
+          - 'null'
+          properties:
+            passed: *id004
+            latencyMs:
+              type: integer
+            at: *id007
+      required:
+      - provider
+      - connected
+    LlmProviderPut:
+      type: object
+      properties:
+        apiKey:
+          type: string
+          writeOnly: true
+          minLength: 8
+        config:
+          type: object
+          properties:
+            endpoint:
+              type: string
+              format: uri
+            deployment:
+              type: string
+            projectId:
+              type: string
+            region:
+              type: string
+      required:
+      - apiKey
+    LlmSettings:
+      type: object
+      properties:
+        defaults:
+          type: object
+          properties:
+            chat:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/Provider'
+                model:
+                  type: string
+            long_document:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/Provider'
+                model:
+                  type: string
+            vision:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/Provider'
+                model:
+                  type: string
+            code_analysis:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/Provider'
+                model:
+                  type: string
+            embeddings:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/Provider'
+                model:
+                  type: string
+        fallback:
+          type:
+          - object
+          - 'null'
+          properties:
+            provider:
+              $ref: '#/components/schemas/Provider'
+            model:
+              type: string
+        monthlyBudgetUsd:
+          type: number
+          minimum: 0
+        dataHandling:
+          type: object
+          properties:
+            keepPromptsDays:
+              type: integer
+              enum:
+              - 0
+              - 30
+              - 90
+            redactPersonalNames: *id004
+            agentsMayReadRepository: *id004
+      required:
+      - defaults
+    Usage:
+      type: object
+      properties:
+        month:
+          type: string
+          example: 2026-12
+        totalUsd:
+          type: number
+        budgetUsd:
+          type: number
+        rows:
+          type: array
+          items:
+            type: object
+            properties:
+              projectId: *id001
+              provider:
+                $ref: '#/components/schemas/Provider'
+              model:
+                type: string
+              tokensIn:
+                type: integer
+              tokensOut:
+                type: integer
+              costUsd:
+                type: number
+      required:
+      - month
+      - rows
+    AgentToken:
+      type: object
+      properties:
+        id: *id001
+        name:
+          type: string
+        scopes:
+          type: array
+          items:
+            type: string
+            enum:
+            - agent:read
+            - agent:status
+        expiresAt: *id007
+        lastUsedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - id
+      - name
+      - scopes
+    AgentTokenCreated:
+      allOf:
+      - $ref: '#/components/schemas/AgentToken'
+      - type: object
+        properties:
+          token:
+            type: string
+            description: Shown once
+        required:
+        - token
+    AgentTokenCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        expiresInDays:
+          type: integer
+          minimum: 1
+          maximum: 90
+      required:
+      - name
+    TaskBundle:
+      type: object
+      properties:
+        task:
+          $ref: '#/components/schemas/Task'
+        specPack:
+          type: string
+          example: r4
+        contracts:
+          type: object
+          properties:
+            openapiPart:
+              type: string
+            tablesSql:
+              type: string
+        skills:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              contentMd:
+                type: string
+        contextMd:
+          type: string
+      required:
+      - task
+      - specPack
+    AgentStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - implemented
+          - blocked
+        commitSha:
+          type: string
+          pattern: ^[0-9a-f]{7,40}$
+        pullRequestUrl:
+          type: string
+          format: uri
+        tests:
+          type: object
+          properties:
+            passed:
+              type: integer
+            failed:
+              type: integer
+            junitXml:
+              type: string
+              description: Base64 JUnit XML
+        note:
+          type: string
+          maxLength: 4000
+      required:
+      - status
+    AuditEvent:
+      type: object
+      properties:
+        id: *id001
+        actor:
+          type: string
+        action:
+          type: string
+          example: document_version.approved
+        target:
+          type: string
+        at: *id007
+        metadata:
+          type: object
+          additionalProperties: true
+      required:
+      - id
+      - actor
+      - action
+      - at
+    ProjectPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Project'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    SourcePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    QuestionPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    RequirementPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Requirement'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    ChangeRequestPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChangeRequest'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    TraceRowPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceRow'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    AuditEventPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
+    MemberPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Member'
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pageInfo
