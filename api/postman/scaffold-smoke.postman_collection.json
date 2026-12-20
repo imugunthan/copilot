@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "Engineering Co-Pilot scaffold smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "FastAPI health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/healthz"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('health endpoint responds 200', () => pm.response.to.have.status(200));",
+              "pm.test('API reports ok', () => pm.expect(pm.response.json()).to.have.property('status', 'ok'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

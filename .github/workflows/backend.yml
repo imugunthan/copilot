@@ -2,10 +2,10 @@ name: backend
 
 on:
   pull_request:
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".spectral.yaml", ".github/workflows/backend.yml"]
+    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", "api/postman/**", "tools/postman/**", "Makefile", ".spectral.yaml", ".github/workflows/backend.yml"]
   push:
     branches: [main, develop]
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".spectral.yaml", ".github/workflows/backend.yml"]
+    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", "api/postman/**", "tools/postman/**", "Makefile", ".spectral.yaml", ".github/workflows/backend.yml"]
 
 concurrency:
   group: backend-${{ github.ref }}
@@ -98,6 +98,9 @@ jobs:
           python -m app.tools.export_openapi > "$RUNNER_TEMP/generated.yaml"
           # Keep the rollout flag until the published operations are implemented.
           python -m app.tools.diff_openapi ../../api/openapi.yaml "$RUNNER_TEMP/generated.yaml" --allow-unimplemented
+      - name: Verify the generated Postman collection
+        working-directory: .
+        run: make postman-check
       - name: Lint OpenAPI with Spectral
         run: npx --yes --package=@stoplight/spectral-cli@6.17.1 spectral lint ../../api/openapi.yaml --ruleset ../../.spectral.yaml --fail-severity warn
       - name: Check for breaking changes against main
@@ -125,7 +128,41 @@ jobs:
           "$RUNNER_TEMP/oasdiff" breaking "$RUNNER_TEMP/main-openapi.yaml" ../../api/openapi.yaml \
             --severity-levels "$RUNNER_TEMP/oasdiff-levels.txt" --fail-on ERR
 
-  # P0-CI-04 adds the integration job.
+  integration:
+    name: Compose integration smoke
+    needs: [unit, migrations, contract]
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Start the local backend
+        run: |
+          cp apps/api/.env.example apps/api/.env
+          cp apps/web/.env.example apps/web/.env
+          docker compose up -d --wait api worker
+      - name: Check row-level security on the running database
+        run: docker compose exec -T api python -m app.tools.check_rls
+      - name: Run the scaffold smoke collection with Newman
+        # The authenticated contract collection requires the application routes and seeded sessions.
+        run: |
+          npx --yes --package=newman@6.2.3 newman run api/postman/scaffold-smoke.postman_collection.json \
+            -e api/postman/local.postman_environment.json --env-var baseUrl=http://127.0.0.1:8000 \
+            --ignore-redirects --reporters cli,junit --reporter-junit-export "$RUNNER_TEMP/newman.xml"
+      - name: Collect Compose logs
+        if: always()
+        run: docker compose logs --no-color api worker migrate > "$RUNNER_TEMP/compose.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-integration
+          path: |
+            ${{ runner.temp }}/compose.log
+            ${{ runner.temp }}/newman.xml
+
   security:
     name: Dependency and container scan
     needs: lint
