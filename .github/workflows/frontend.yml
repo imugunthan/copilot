@@ -5,7 +5,7 @@ on:
     paths: ["apps/web/**", "api/openapi.yaml", ".github/workflows/frontend.yml"]
   push:
     branches: [main, develop]
-    paths: ["apps/web/**", "api/openapi.yaml"]
+    paths: ["apps/web/**", "api/openapi.yaml", ".github/workflows/frontend.yml"]
 
 concurrency:
   group: frontend-${{ github.ref }}
@@ -28,10 +28,28 @@ jobs:
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - run: npm ci
       - run: npm run lint
-      - run: npm run format
+      - name: Check formatting of hand-written files
+        run: npm run format -- '!src/api/schema.d.ts'
+      - name: Reject secret-looking public environment variables
+        run: |
+          awk -F= '
+            /^[[:space:]]*(export[[:space:]]+)?VITE_[[:alnum:]_]+[[:space:]]*=/ {
+              name = $1
+              sub(/^[[:space:]]*(export[[:space:]]+)?/, "", name)
+              sub(/[[:space:]]+$/, "", name)
+              if (toupper(name) ~ /SECRET|PASSWORD|PRIVATE_KEY|API_KEY|ACCESS_TOKEN/) {
+                print "Secret-looking VITE variable: " name > "/dev/stderr"
+                failed = 1
+              }
+            }
+            END { exit failed }
+          ' .env.example
       - run: npm run typecheck
       - name: Generated API types match api/openapi.yaml
-        run: npm run check:api-drift
+        run: |
+          npm run check:api-drift
+          test -z "$(git status --porcelain -- src/api/schema.d.ts)"
+
 
   unit:
     name: Unit and component tests
@@ -42,7 +60,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - run: npm ci
-      - run: npm test -- --reporter=junit --outputFile=unit.xml
+      - run: npm test -- --exclude 'e2e/**' --reporter=junit --outputFile=unit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: frontend-unit, path: "apps/web/unit.xml\napps/web/coverage" }
@@ -68,24 +86,30 @@ jobs:
         with: { name: web-dist, path: apps/web/dist }
 
   e2e:
-    name: End-to-end and accessibility
+    name: Browser smoke and accessibility
     needs: [unit, build]
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: .
     steps:
       - uses: actions/checkout@v4
-      - name: Start the full stack
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Start the Compose web service and its dependencies
+        working-directory: .
         run: |
           cp apps/api/.env.example apps/api/.env
           cp apps/web/.env.example apps/web/.env
-          docker compose up -d --wait
-      - name: Playwright, including axe accessibility checks
-        run: docker compose --profile e2e run --rm playwright npx playwright test --reporter=junit,html
+          docker compose up -d --wait web
+      - name: Run the Playwright smoke and axe checks
+        run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: playwright-report, path: apps/web/playwright-report }
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
 
   security:
     name: Dependency audit
@@ -95,6 +119,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
       - run: npm audit --audit-level=high --omit=dev
       - name: Licence allow-list
         run: npx --yes license-checker-rseidelsohn --production --failOn "GPL-3.0;AGPL-3.0" --summary
