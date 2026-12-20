@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-18T10:24:51+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-20T08:59:28+00:00. Do not edit by hand; run `task_status.py report`.
 
-**4 of 183 tasks done (2%).** 179 todo, 0 in progress, 0 blocked, 4 done.
+**5 of 183 tasks done (2%).** 178 todo, 0 in progress, 0 blocked, 5 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 4 / 12 | 0 | 0 | 8 | open |
+| 0 | Setup | 5 / 12 | 0 | 0 | 7 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -28,11 +28,11 @@ Generated from `plan/task-status.json` at 2026-12-18T10:24:51+00:00. Do not edit
 | P0-CI-04 | Add the Postman generator and the integration job wiring | infra | todo | P0-CI-02, P0-DEV-01 |  |
 | P0-CI-05 | Add the deploy scripts and lint the deploy workflow | infra | todo | P0-CI-01, P0-CI-03 |  |
 
-### dev-env (0 / 3)
+### dev-env (1 / 3)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
-| P0-DEV-01 | Bring the docker compose stack up healthy | infra | todo | P0-REPO-03, P0-REPO-04 |  |
+| P0-DEV-01 | Bring the docker compose stack up healthy | infra | done | P0-REPO-03, P0-REPO-04 | 2026-12-20 08:59 |
 | P0-DEV-02 | Add the Makefile and the seed command stub | infra | todo | P0-DEV-01 |  |
 | P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | todo | P0-REPO-03 |  |
 
@@ -402,6 +402,8 @@ Generated from `plan/task-status.json` at 2026-12-18T10:24:51+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 08:59 | P0-DEV-01 | in_progress → done | codex | Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred. |
+| 2026-12-18 10:25 | P0-DEV-01 | todo → in_progress | codex |  |
 | 2026-12-18 10:24 | P0-REPO-03 | in_progress → done | codex | Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred. |
 | 2026-12-18 10:24 | P0-REPO-03 | blocked → in_progress | codex | Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage. |
 | 2026-12-18 10:15 | P0-REPO-04 | in_progress → done | codex | Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred. |

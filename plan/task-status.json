@@ -112,15 +112,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-05-add-the-deploy-scripts-and-lint-the-deploy-workflow.feature"
     },
     "P0-DEV-01": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-18T10:25:44+00:00",
+      "completed_at": "2026-12-20T08:59:28+00:00",
+      "commit": "d402cc68fd8427d2825713e15d78ead5bfb64d91",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T08:59:28+00:00",
+          "text": "Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred."
+        }
+      ],
       "title": "Bring the docker compose stack up healthy",
       "phase": 0,
       "module": "dev-env",
@@ -4211,7 +4219,23 @@
       "to": "done",
       "agent": "codex",
       "note": "Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred."
+    },
+    {
+      "at": "2026-12-18T10:25:44+00:00",
+      "task": "P0-DEV-01",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T08:59:28+00:00",
+      "task": "P0-DEV-01",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred."
     }
   ],
-  "updated_at": "2026-12-18T10:24:51+00:00"
+  "updated_at": "2026-12-20T08:59:28+00:00"
 }
