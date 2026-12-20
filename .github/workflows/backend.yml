@@ -2,10 +2,10 @@ name: backend
 
 on:
   pull_request:
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".github/workflows/backend.yml"]
+    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".spectral.yaml", ".github/workflows/backend.yml"]
   push:
     branches: [main, develop]
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".github/workflows/backend.yml"]
+    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", ".spectral.yaml", ".github/workflows/backend.yml"]
 
 concurrency:
   group: backend-${{ github.ref }}
@@ -81,7 +81,51 @@ jobs:
       - name: Every table has a row-level security policy
         run: python -m app.tools.check_rls
 
-  # P0-CI-02 and P0-CI-04 add the contract and integration jobs.
+  contract:
+    name: Contract (OpenAPI)
+    needs: lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: uv pip install --system -r requirements.lock
+      - name: Compare FastAPI operations with the published contract
+        run: |
+          python -m app.tools.export_openapi > "$RUNNER_TEMP/generated.yaml"
+          # Keep the rollout flag until the published operations are implemented.
+          python -m app.tools.diff_openapi ../../api/openapi.yaml "$RUNNER_TEMP/generated.yaml" --allow-unimplemented
+      - name: Lint OpenAPI with Spectral
+        run: npx --yes --package=@stoplight/spectral-cli@6.17.1 spectral lint ../../api/openapi.yaml --ruleset ../../.spectral.yaml --fail-severity warn
+      - name: Check for breaking changes against main
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BRANCH: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          baseline=origin/main
+          if [[ "$EVENT_NAME" == push && "$BRANCH" == refs/heads/main ]] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            baseline="$BEFORE"
+          fi
+          git rev-parse --verify "${baseline}^{commit}" >/dev/null
+          if ! git cat-file -e "$baseline:api/openapi.yaml" 2>/dev/null; then
+            echo "::notice::The baseline commit predates the published OpenAPI contract."
+            exit 0
+          fi
+          git show "$baseline:api/openapi.yaml" > "$RUNNER_TEMP/main-openapi.yaml"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/oasdiff.tar.gz"
+          printf '%s  %s\n' f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9 "$RUNNER_TEMP/oasdiff.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
+          printf '%s\n' 'response-optional-property-removed err' > "$RUNNER_TEMP/oasdiff-levels.txt"
+          "$RUNNER_TEMP/oasdiff" breaking "$RUNNER_TEMP/main-openapi.yaml" ../../api/openapi.yaml \
+            --severity-levels "$RUNNER_TEMP/oasdiff-levels.txt" --fail-on ERR
+
+  # P0-CI-04 adds the integration job.
   security:
     name: Dependency and container scan
     needs: lint
