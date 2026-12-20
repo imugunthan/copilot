@@ -67,15 +67,23 @@
       "file": "plan/tasks/phase-0-setup/P0-CI-02-add-the-contract-tooling-export-diff-spectral-and-oasdiff.feature"
     },
     "P0-CI-03": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T12:20:34+00:00",
+      "completed_at": "2026-12-20T12:24:08+00:00",
+      "commit": "101f37d",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 6,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:24:08+00:00",
+          "text": "Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred."
+        }
+      ],
       "title": "Make the frontend workflow green with the bundle budget",
       "phase": 0,
       "module": "ci",
@@ -4352,7 +4360,23 @@
       "to": "done",
       "agent": "codex",
       "note": "Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T12:20:34+00:00",
+      "task": "P0-CI-03",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:24:08+00:00",
+      "task": "P0-CI-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred."
     }
   ],
-  "updated_at": "2026-12-20T12:17:04+00:00"
+  "updated_at": "2026-12-20T12:24:08+00:00"
 }

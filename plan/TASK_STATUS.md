@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-20T12:17:04+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-20T12:24:08+00:00. Do not edit by hand; run `task_status.py report`.
 
-**9 of 183 tasks done (4%).** 174 todo, 0 in progress, 0 blocked, 9 done.
+**10 of 183 tasks done (5%).** 173 todo, 0 in progress, 0 blocked, 10 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 9 / 12 | 0 | 0 | 3 | open |
+| 0 | Setup | 10 / 12 | 0 | 0 | 2 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -18,13 +18,13 @@ Generated from `plan/task-status.json` at 2026-12-20T12:17:04+00:00. Do not edit
 
 ## Phase 0 · Setup
 
-### ci (2 / 5)
+### ci (3 / 5)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
 | P0-CI-01 | Make the backend workflow green on the empty app | infra | done | P0-REPO-03, P0-DEV-03 | 2026-12-20 10:20 |
 | P0-CI-02 | Add the contract tooling: export, diff, Spectral and oasdiff | infra | done | P0-CI-01 | 2026-12-20 12:17 |
-| P0-CI-03 | Make the frontend workflow green with the bundle budget | infra | todo | P0-REPO-04, P0-CI-02 |  |
+| P0-CI-03 | Make the frontend workflow green with the bundle budget | infra | done | P0-REPO-04, P0-CI-02 | 2026-12-20 12:24 |
 | P0-CI-04 | Add the Postman generator and the integration job wiring | infra | todo | P0-CI-02, P0-DEV-01 |  |
 | P0-CI-05 | Add the deploy scripts and lint the deploy workflow | infra | todo | P0-CI-01, P0-CI-03 |  |
 
@@ -402,6 +402,8 @@ Generated from `plan/task-status.json` at 2026-12-20T12:17:04+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 12:24 | P0-CI-03 | in_progress → done | codex | Verified lint, formatting, typecheck, unit coverage, clean install, API drift, production build, Playwright/axe on Compose, audit, and licence gate. Actual bundle 43.7 KiB gzip, oversized 402.2 KiB fixture rejected. Secret-looking VITE name and stale generated types rejected. CI excludes generated declarations from Prettier and Playwright specs from Vitest. Remote and PR deferred. |
+| 2026-12-20 12:20 | P0-CI-03 | todo → in_progress | codex |  |
 | 2026-12-20 12:17 | P0-CI-02 | in_progress → done | codex | Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred. |
 | 2026-12-20 10:26 | P0-CI-02 | todo → in_progress | codex |  |
 | 2026-12-20 10:20 | P0-CI-01 | in_progress → done | codex | Verified locally: workflow lint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migrations and RLS, PDF round trip, pip-audit, licence gate, and Trivy with no high/critical fixable findings. Default Compose stack healthy. Remote and PR deferred. |
@@ -415,5 +417,3 @@ Generated from `plan/task-status.json` at 2026-12-20T12:17:04+00:00. Do not edit
 | 2026-12-20 08:59 | P0-DEV-01 | in_progress → done | codex | Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred. |
 | 2026-12-18 10:25 | P0-DEV-01 | todo → in_progress | codex |  |
 | 2026-12-18 10:24 | P0-REPO-03 | in_progress → done | codex | Five backend unit tests and the Docker runtime smoke test passed. Docker reported healthy, GET /healthz returned 200 with status ok, and GET /nope returned 404. Git remote and PR deferred. |
-| 2026-12-18 10:24 | P0-REPO-03 | blocked → in_progress | codex | Restarting Docker Desktop restored its engine. The ARM64 runtime image built with native build tools in the dependency stage. |
-| 2026-12-18 10:15 | P0-REPO-04 | in_progress → done | codex | Locally complete. One Vitest test and three acceptance checks passed. Clean install, lint, formatting, types, and build passed. Remote and PR deferred. |
