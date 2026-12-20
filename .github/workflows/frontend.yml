@@ -2,10 +2,8 @@ name: frontend
 
 on:
   pull_request:
-    paths: ["apps/web/**", "api/openapi.yaml", ".github/workflows/frontend.yml"]
   push:
     branches: [main, develop]
-    paths: ["apps/web/**", "api/openapi.yaml", ".github/workflows/frontend.yml"]
 
 concurrency:
   group: frontend-${{ github.ref }}
@@ -19,7 +17,37 @@ defaults:
     working-directory: apps/web
 
 jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-24.04
+    outputs:
+      relevant: ${{ steps.paths.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: paths
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == push ]]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          status=0
+          git diff --quiet "$BASE_SHA" HEAD -- \
+            apps/web api/openapi.yaml \
+            docker-compose.yml infra/local .github/workflows/frontend.yml || status=$?
+          case "$status" in
+            0) echo "relevant=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "relevant=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
   checks:
+    needs: changes
+    if: ${{ needs.changes.outputs.relevant == 'true' }}
     name: Lint, types and API drift
     runs-on: ubuntu-24.04
     steps:
@@ -28,8 +56,7 @@ jobs:
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - run: npm ci
       - run: npm run lint
-      - name: Check formatting of hand-written files
-        run: npm run format -- '!src/api/schema.d.ts'
+      - run: npm run format
       - name: Reject secret-looking public environment variables
         run: |
           awk -F= '
@@ -60,7 +87,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - run: npm ci
-      - run: npm test -- --exclude 'e2e/**' --reporter=junit --outputFile=unit.xml
+      - run: npm test -- --reporter=junit --outputFile=unit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: frontend-unit, path: "apps/web/unit.xml\napps/web/coverage" }
@@ -123,3 +150,23 @@ jobs:
       - run: npm audit --audit-level=high --omit=dev
       - name: Licence allow-list
         run: npx --yes license-checker-rseidelsohn --production --failOn "GPL-3.0;AGPL-3.0" --summary
+
+  required:
+    name: Frontend required checks
+    if: ${{ always() }}
+    needs: [changes, checks, unit, build, e2e, security]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require successful relevant checks
+        working-directory: .
+        env:
+          CLASSIFICATION: ${{ needs.changes.result }}
+          RELEVANT: ${{ needs.changes.outputs.relevant }}
+          CHECKS_PASSED: ${{ needs.checks.result == 'success' && needs.unit.result == 'success' && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.security.result == 'success' }}
+        run: |
+          test "$CLASSIFICATION" = success
+          case "$RELEVANT" in
+            false) echo "No relevant frontend changes." ;;
+            true) test "$CHECKS_PASSED" = true ;;
+            *) exit 1 ;;
+          esac

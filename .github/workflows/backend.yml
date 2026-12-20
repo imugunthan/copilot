@@ -2,10 +2,8 @@ name: backend
 
 on:
   pull_request:
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", "api/postman/**", "tools/postman/**", "Makefile", ".spectral.yaml", ".github/workflows/backend.yml"]
   push:
     branches: [main, develop]
-    paths: ["apps/api/**", "packages/**", "migrations/**", "api/openapi.yaml", "api/postman/**", "tools/postman/**", "Makefile", ".spectral.yaml", ".github/workflows/backend.yml"]
 
 concurrency:
   group: backend-${{ github.ref }}
@@ -19,7 +17,37 @@ defaults:
     working-directory: apps/api
 
 jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-24.04
+    outputs:
+      relevant: ${{ steps.paths.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: paths
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == push ]]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          status=0
+          git diff --quiet "$BASE_SHA" HEAD -- \
+            apps/api packages migrations api/openapi.yaml api/postman tools/postman Makefile .spectral.yaml \
+            docker-compose.yml infra/local .github/workflows/backend.yml || status=$?
+          case "$status" in
+            0) echo "relevant=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "relevant=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
   lint:
+    needs: changes
+    if: ${{ needs.changes.outputs.relevant == 'true' }}
     name: Lint and types
     runs-on: ubuntu-24.04
     steps:
@@ -174,8 +202,9 @@ jobs:
       - run: uv pip install --system --no-deps -r requirements.lock
       - run: pip-audit -r requirements.lock --no-deps --disable-pip --strict
       - run: docker build --target runtime -t copilot-api:${{ github.sha }} .
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: "v0.77.0"
           image-ref: copilot-api:${{ github.sha }}
           severity: CRITICAL,HIGH
           exit-code: "1"
@@ -185,3 +214,23 @@ jobs:
         run: |
           uvx pip-licenses --python "$(command -v python)" --from=mixed \
             --fail-on="GPL-3.0-only;AGPL-3.0-only;GPL-3.0-or-later;AGPL-3.0-or-later;GNU General Public License v3;GNU Affero General Public License;GNU AFFERO GPL 3.0" --partial-match
+
+  required:
+    name: Backend required checks
+    if: ${{ always() }}
+    needs: [changes, lint, unit, migrations, contract, integration, security]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require successful relevant checks
+        working-directory: .
+        env:
+          CLASSIFICATION: ${{ needs.changes.result }}
+          RELEVANT: ${{ needs.changes.outputs.relevant }}
+          CHECKS_PASSED: ${{ needs.lint.result == 'success' && needs.unit.result == 'success' && needs.migrations.result == 'success' && needs.contract.result == 'success' && needs.integration.result == 'success' && needs.security.result == 'success' }}
+        run: |
+          test "$CLASSIFICATION" = success
+          case "$RELEVANT" in
+            false) echo "No relevant backend changes." ;;
+            true) test "$CHECKS_PASSED" = true ;;
+            *) exit 1 ;;
+          esac

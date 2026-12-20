@@ -56,6 +56,8 @@ AWS access uses GitHub OIDC (`id-token: write`) to assume a deploy role; there a
 
 ## Required checks for merging
 
+Require the `Backend required checks` and `Frontend required checks` summary jobs in branch protection. Both report on every pull request. They require the checks below when the pull request changes relevant files. Changes to Compose or `infra/local/` are relevant to both workflows. Pushes to `develop` and `main` run both full workflows.
+
 | Branch | Backend | Frontend |
 | --- | --- | --- |
 | `develop` | lint, unit, migrations, contract, security; integration when `apps/api` or `api/` changed | checks, unit, build, security; e2e when routes or `api/` changed |

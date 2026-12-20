@@ -20,7 +20,7 @@ test-api:
 	$(COMPOSE) exec -T api pytest -m unit
 
 test-web:
-	$(COMPOSE) exec -T web npm test -- --exclude 'e2e/**'
+	$(COMPOSE) exec -T web npm test
 
 migrate:
 	$(COMPOSE) exec -T api alembic upgrade head
