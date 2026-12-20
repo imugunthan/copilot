@@ -30,7 +30,23 @@ No task of phase N+1 starts before gate G(N) has passed (`task_status.py gate N 
 | Backend CI replay | Ruff and mypy passed. All 21 unit tests passed with 96% changed-line coverage against local `develop`. The live RLS and Newman health checks, dependency and license checks, and runtime image scan passed. |
 | Frontend CI replay | Lint, formatting, type-checking, generated API drift, Vitest, Playwright and axe, and dependency and license checks passed. The production bundle measured 43.7 KiB gzip against a 350 KiB budget. |
 
-Before Phase 1 starts, record a successful hosted GitHub Actions run of both the backend and frontend workflows on `develop` with the Phase 0 changes included. Use the hosted run links and commit SHA as evidence when marking G0 passed in the tracker. The Git remote, PR, and deployment remain deferred.
+#### Phase 0 review follow-up
+
+The five review fixes are in `ad12f61` and `cba79e3`. The affected checks were rerun locally.
+
+| Fix | Local evidence |
+| --- | --- |
+| Replace the retired Trivy Action reference | The backend workflow pins the patched v0.36.0 action by commit SHA and selects Trivy v0.77.0. The local v0.77.0 replay found zero fixable high or critical vulnerabilities and zero reported secrets in the backend runtime image. |
+| Track the gate utility | A clean checkout ran plan validation with zero errors or warnings. The tracker rejected an attempt to start Phase 1 while G0 was pending. |
+| Report required checks on every PR | Both workflows have summary jobs. Local fixtures covered docs-only changes, changes specific to each app, shared Compose changes, OpenAPI changes, and pushes. Shared Compose changes select both workflows. Irrelevant PRs still report a successful summary, and failed relevant checks fail their summary. Pushes to `develop` and `main` run both full workflows. |
+| Fix the default frontend commands | Plain `npm test` selects unit tests only. Plain `npm run format` excludes generated API declarations. Both passed, along with lint, type-checking, API drift, and `make test-web`. |
+| Make Compose Playwright self-contained | `make e2e` installed locked dependencies in a container-only volume and reached the web service through its loopback address. The Playwright and axe smoke test passed from a clean checkout without host packages. |
+
+All three workflows passed `actionlint`, and the diff passed `git diff --check`.
+
+Require **Backend required checks** and **Frontend required checks** in branch protection. Both summaries report on every PR. The underlying jobs run when relevant inputs change.
+
+Before Phase 1 starts, verify both hosted workflows and both required summaries pass on the same `develop` commit with the Phase 0 changes included. Use the hosted run links and commit SHA as evidence when marking G0 passed in the tracker. The Git remote, PR creation, and deployment remain deferred.
 
 ## Module map
 
