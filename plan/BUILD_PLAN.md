@@ -18,6 +18,20 @@ This plan has **183 tasks** in 7 phases (0 to 6) and 37 module groups. Each task
 
 No task of phase N+1 starts before gate G(N) has passed (`task_status.py gate N --evidence ...`).
 
+### G0 local verification
+
+**Gate status — Pending hosted CI on `develop`.** All 12 Phase 0 tasks are locally complete. The checks below passed on the Phase 0 task branch at commit `0009386`.
+
+| Check | Local evidence |
+| --- | --- |
+| Compose readiness | `docker compose up -d --no-build --wait` passed. Both initialization jobs exited successfully, Celery replied, and all three MinIO buckets were present. |
+| Alembic baseline | Upgrade, downgrade to base, and re-upgrade passed in a disposable Compose PostgreSQL 16 database. Downgrade removed the baseline extensions and functions. The running database stayed at `0001_baseline`. |
+| OpenAPI contract | Spectral reported zero warnings or errors. FastAPI export comparison, oasdiff against the local scaffold baseline `0566df9`, and Postman drift checks passed. |
+| Backend CI replay | Ruff and mypy passed. All 21 unit tests passed with 96% changed-line coverage against local `develop`. The live RLS and Newman health checks, dependency and license checks, and runtime image scan passed. |
+| Frontend CI replay | Lint, formatting, type-checking, generated API drift, Vitest, Playwright and axe, and dependency and license checks passed. The production bundle measured 43.7 KiB gzip against a 350 KiB budget. |
+
+Before Phase 1 starts, record a successful hosted GitHub Actions run of both the backend and frontend workflows on `develop` with the Phase 0 changes included. Use the hosted run links and commit SHA as evidence when marking G0 passed in the tracker. The Git remote, PR, and deployment remain deferred.
+
 ## Module map
 
 | Phase | Module (code) | Tasks | Backend | Frontend | Data | AI | Infra | Test | Features touched |
