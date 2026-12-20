@@ -38,15 +38,23 @@
       "blocked_from": "in_progress"
     },
     "P0-CI-02": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T10:26:13+00:00",
+      "completed_at": "2026-12-20T12:17:04+00:00",
+      "commit": "429d2fd",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 21,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T12:17:04+00:00",
+          "text": "Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred."
+        }
+      ],
       "title": "Add the contract tooling: export, diff, Spectral and oasdiff",
       "phase": 0,
       "module": "ci",
@@ -4328,7 +4336,23 @@
       "to": "done",
       "agent": "codex",
       "note": "Verified locally: workflow lint, Ruff, mypy, 12 unit tests, 96% changed-line coverage, Compose migrations and RLS, PDF round trip, pip-audit, licence gate, and Trivy with no high/critical fixable findings. Default Compose stack healthy. Remote and PR deferred."
+    },
+    {
+      "at": "2026-12-20T10:26:13+00:00",
+      "task": "P0-CI-02",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T12:17:04+00:00",
+      "task": "P0-CI-02",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Local export and contract comparison, Spectral, oasdiff, and all four scenarios verified. Clean-checkout unit gate passed with 96% changed-line coverage. The local scaffold contract commit stood in for origin/main; the rollout flag allows Phase 0 to omit unimplemented operations. Remote and PR deferred."
     }
   ],
-  "updated_at": "2026-12-20T10:20:57+00:00"
+  "updated_at": "2026-12-20T12:17:04+00:00"
 }
