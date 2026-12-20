@@ -14,7 +14,7 @@ Set up the monorepo, FastAPI and Vite scaffolds, local Docker Compose stack, and
 
 ## Task ID and requirements
 
-Completes the 12 Phase 0 setup tasks in the [build plan](BUILD_PLAN.md#g0-local-verification). The local G0 checks passed. **G0 remains pending hosted CI on `develop`.**
+Completes the 12 Phase 0 setup tasks in the [build plan](BUILD_PLAN.md#g0-local-verification). Final local G0 verification passed at `c8991b9`. **G0 remains pending hosted CI on `develop`.**
 
 ## Tests added
 
@@ -22,7 +22,7 @@ Completes the 12 Phase 0 setup tasks in the [build plan](BUILD_PLAN.md#g0-local-
 - **Negative** — Local checks rejected missing RLS policies, insufficient changed-line coverage, breaking OpenAPI changes, stale generated types and Postman output, secret-looking `VITE_*` names, and an oversized bundle.
 - **Affected flows** — All 21 backend unit tests passed with 96% changed-line coverage. Vitest, Playwright with axe, and Newman passed locally. The frontend bundle measured 43.7 KiB gzip against a 350 KiB budget. Dependency and license checks and the backend runtime image scan passed.
 
-The [review fixes](BUILD_PLAN.md#phase-0-review-follow-up) were verified locally. The workflow fixtures exercised relevant and irrelevant changes and failed relevant checks. Plain `npm test`, `npm run format`, and `make test-web` passed. Containerized Playwright and axe passed from a clean checkout without host packages. The tracked utility validated the plan and blocked Phase 1 with G0 open. All three workflows passed `actionlint`, and the Trivy replay reported zero fixable high or critical vulnerabilities and zero secrets.
+The final replay at `c8991b9` confirmed the [review fixes](BUILD_PLAN.md#phase-0-review-follow-up). Compose was healthy, and upgrade, downgrade, and re-upgrade passed in a disposable PostgreSQL database. The workflow fixtures exercised relevant and irrelevant changes and failed relevant checks. Plain `npm test`, `npm run format`, and `make test-web` passed. Containerized Playwright and axe passed from a clean checkout without host packages. The tracked utility validated the plan and blocked Phase 1 with G0 open. All three workflows passed `actionlint`, and the runtime image built from a clean checkout passed Trivy with zero fixable high or critical findings and zero reported secrets. The deployment scripts passed dry-run checks for all three environments.
 
 ## Contract change
 
@@ -38,7 +38,7 @@ The Vite scaffold renders a placeholder. Playwright verifies that it renders and
 
 ## Risks
 
-Hosted CI on `develop` is the remaining G0 requirement. Newman currently exercises the scaffold health endpoint. The authenticated Postman collection needs application routes and seeded sessions from later phases. The deployment workflow runs in dry-run mode.
+The final local replay found no remaining blockers before hosted CI. Both required summaries still need to pass on the same hosted `develop` commit. Newman currently exercises the scaffold health endpoint. The authenticated Postman collection needs application routes and seeded sessions from later phases. The deployment workflow runs in dry-run mode.
 
 ## Hosted CI checklist for G0
 

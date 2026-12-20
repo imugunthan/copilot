@@ -20,15 +20,15 @@ No task of phase N+1 starts before gate G(N) has passed (`task_status.py gate N 
 
 ### G0 local verification
 
-**Gate status — Pending hosted CI on `develop`.** All 12 Phase 0 tasks are locally complete. The checks below passed on the Phase 0 task branch at commit `0009386`.
+**Gate status — Pending hosted CI on `develop`.** All 12 Phase 0 tasks are locally complete. Final local verification passed at commit `c8991b9`, which includes all five review fixes. The earlier local replay was at `0009386`.
 
 | Check | Local evidence |
 | --- | --- |
 | Compose readiness | `docker compose up -d --no-build --wait` passed. Both initialization jobs exited successfully, Celery replied, and all three MinIO buckets were present. |
 | Alembic baseline | Upgrade, downgrade to base, and re-upgrade passed in a disposable Compose PostgreSQL 16 database. Downgrade removed the baseline extensions and functions. The running database stayed at `0001_baseline`. |
 | OpenAPI contract | Spectral reported zero warnings or errors. FastAPI export comparison, oasdiff against the local scaffold baseline `0566df9`, and Postman drift checks passed. |
-| Backend CI replay | Ruff and mypy passed. All 21 unit tests passed with 96% changed-line coverage against local `develop`. The live RLS and Newman health checks, dependency and license checks, and runtime image scan passed. |
-| Frontend CI replay | Lint, formatting, type-checking, generated API drift, Vitest, Playwright and axe, and dependency and license checks passed. The production bundle measured 43.7 KiB gzip against a 350 KiB budget. |
+| Backend CI replay | Ruff and mypy passed. All 21 unit tests passed with 96% changed-line coverage against local `develop`. The live RLS and Newman health checks and the dependency and license checks passed. The runtime image built from the clean checkout passed Trivy with zero fixable high or critical findings and zero reported secrets. |
+| Frontend CI replay | Clean install, lint, formatting, type-checking, generated API drift, Vitest, and dependency and license checks passed. Containerized Playwright and axe passed against Compose from a clean archive without host packages. The production bundle measured 43.7 KiB gzip against a 350 KiB budget. |
 
 #### Phase 0 review follow-up
 
@@ -42,7 +42,7 @@ The five review fixes are in `ad12f61` and `cba79e3`. The affected checks were r
 | Fix the default frontend commands | Plain `npm test` selects unit tests only. Plain `npm run format` excludes generated API declarations. Both passed, along with lint, type-checking, API drift, and `make test-web`. |
 | Make Compose Playwright self-contained | `make e2e` installed locked dependencies in a container-only volume and reached the web service through its loopback address. The Playwright and axe smoke test passed from a clean checkout without host packages. |
 
-All three workflows passed `actionlint`, and the diff passed `git diff --check`.
+The final replay confirmed that both required summaries handle relevant and irrelevant changes and propagate failures. All three workflows passed `actionlint`, and the diff passed `git diff --check`. Deployment scripts passed dry-run checks for dev, staging, and production. No local blockers were identified.
 
 Require **Backend required checks** and **Frontend required checks** in branch protection. Both summaries report on every PR. The underlying jobs run when relevant inputs change.
 
