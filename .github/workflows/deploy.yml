@@ -2,12 +2,11 @@ name: deploy
 
 on:
   push:
-    branches: [develop]          # dev
-    tags: ["rc-*", "v*"]         # rc-* → staging, v* → production (manual approval)
+    branches: [develop]
+    tags: ["rc-*", "v*"]
 
 permissions:
   contents: read
-  id-token: write                # OIDC to AWS, no long-lived keys
 
 jobs:
   target:
@@ -17,37 +16,31 @@ jobs:
     steps:
       - id: pick
         run: |
-          case "${GITHUB_REF}" in
+          case "$GITHUB_REF" in
             refs/tags/v*)  echo "env=production" >> "$GITHUB_OUTPUT" ;;
             refs/tags/rc-*) echo "env=staging" >> "$GITHUB_OUTPUT" ;;
-            *)             echo "env=dev" >> "$GITHUB_OUTPUT" ;;
+            refs/heads/develop) echo "env=dev" >> "$GITHUB_OUTPUT" ;;
+            *) printf 'Unsupported deployment ref: %s\n' "$GITHUB_REF" >&2; exit 1 ;;
           esac
 
   backend:
+    name: Plan backend rollout
     needs: target
     runs-on: ubuntu-24.04
+    # Set required reviewers on the production GitHub environment before enabling deployment.
     environment: ${{ needs.target.outputs.env }}
     steps:
       - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - uses: aws-actions/amazon-ecr-login@v2
-        id: ecr
-      - name: Build and push the backend image
-        working-directory: apps/api
+      - name: Preview migrations and service rollout
+        env:
+          TARGET_ENV: ${{ needs.target.outputs.env }}
         run: |
-          IMAGE="${{ steps.ecr.outputs.registry }}/copilot-api:${{ github.sha }}"
-          docker build --target runtime -t "$IMAGE" .
-          docker push "$IMAGE"
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-      - name: Run migrations as a one-off task
-        run: ./infra/scripts/run-migrations.sh "${{ needs.target.outputs.env }}" "$IMAGE"
-      - name: Roll out API and workers
-        run: ./infra/scripts/deploy-services.sh "${{ needs.target.outputs.env }}" "$IMAGE" api worker-ingest worker-generate worker-artifacts beat
+          image="copilot-api:$GITHUB_SHA"
+          ./infra/scripts/run-migrations.sh "$TARGET_ENV" "$image" --dry-run
+          ./infra/scripts/deploy-services.sh "$TARGET_ENV" "$image" api worker-ingest worker-generate worker-artifacts beat --dry-run
 
   frontend:
+    name: Build web assets for rollout preview
     needs: [target, backend]
     runs-on: ubuntu-24.04
     environment: ${{ needs.target.outputs.env }}
@@ -55,19 +48,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json }
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - name: Build and upload the web app
+      - name: Build web assets
         working-directory: apps/web
         env:
           VITE_APP_ENV: ${{ needs.target.outputs.env }}
           VITE_API_BASE_URL: ${{ vars.API_BASE_URL }}
           VITE_PROTOTYPE_ORIGIN: ${{ vars.PROTOTYPE_ORIGIN }}
           VITE_BUILD_SHA: ${{ github.sha }}
-        run: |
-          npm ci && npm run build
-          aws s3 sync dist "s3://${{ vars.WEB_BUCKET }}" --delete --cache-control "public,max-age=31536000,immutable" --exclude index.html
-          aws s3 cp dist/index.html "s3://${{ vars.WEB_BUCKET }}/index.html" --cache-control "no-cache"
-          aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_ID }}" --paths /index.html
+        run: npm ci && npm run build
+      - name: Preview web publication
+        env:
+          TARGET_ENV: ${{ needs.target.outputs.env }}
+        run: printf 'Dry run for %s. Web assets are ready for S3 upload and CloudFront invalidation.\n' "$TARGET_ENV"
