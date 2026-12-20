@@ -100,8 +100,6 @@ fastapi==0.168.3
     # via copilot-api (pyproject.toml)
 filelock==4.6.2
     # via cachecontrol
-flatbuffers==26.12.11
-    # via onnxruntime
 google-auth==2.63.7
     # via google-genai
 google-genai==3.11.1
@@ -187,14 +185,6 @@ mypy-extensions==1.2.0
     # via
     #   librt
     #   mypy
-networkx==3.7
-    # via pymupdf
-numpy==2.5.5
-    # via
-    #   onnxruntime
-    #   pymupdf
-onnxruntime==1.32.0
-    # via pymupdf
 openai==3.73.0
     # via copilot-api (pyproject.toml)
 opentelemetry-api==1.46.2
@@ -231,7 +221,6 @@ packageurl-python==0.17.6
 packaging==26.3
     # via
     #   kombu
-    #   onnxruntime
     #   opentelemetry-instrumentation
     #   pip-audit
     #   pip-requirements-parser
@@ -257,10 +246,6 @@ pluggy==1.7.0
     #   pytest-cov
 prompt-toolkit==3.0.53
     # via click-repl
-protobuf==7.37.0
-    # via onnxruntime
-psutil==7.2.2
-    # via pymupdf
 py-serializable==2.2.0
     # via cyclonedx-python-lib
 pyasn1==0.6.5
@@ -288,23 +273,12 @@ pygments==2.21.0
     #   rich
 pyjwt==2.15.1
     # via copilot-api (pyproject.toml)
-pymupdf==2.2
-    # via
-    #   copilot-api (pyproject.toml)
-    #   pymupdf-layout
-    #   pymupdf4llm
-pymupdf-layout==2.2
-    # via
-    #   pymupdf
-    #   pymupdf4llm
-pymupdf4llm==2.2
-    # via
-    #   pymupdf
-    #   pymupdf-layout
 pypandoc==1.17
     # via copilot-api (pyproject.toml)
 pyparsing==3.3.4
     # via pip-requirements-parser
+pypdf==7.4.2
+    # via copilot-api (pyproject.toml)
 pyrate-limiter==4.6.0
     # via schemathesis
 pytest==9.2.0
@@ -332,7 +306,6 @@ python-multipart==0.0.36
     # via copilot-api (pyproject.toml)
 pyyaml==6.0.5
     # via
-    #   pymupdf
     #   schemathesis
     #   uvicorn
 redis==8.2.1
@@ -383,8 +356,6 @@ starlette==1.10.0
     #   sse-starlette
 structlog==26.1.0
     # via copilot-api (pyproject.toml)
-tabulate==0.10.0
-    # via pymupdf
 tenacity==9.1.4
     # via google-genai
 testcontainers==4.15.0

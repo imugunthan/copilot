@@ -22,6 +22,8 @@ COPY requirements.lock ./
 RUN uv pip install --system --no-deps -r requirements.lock
 
 FROM base AS backend
+# Remove the base image's pip before copying the locked Python environment.
+RUN python -m pip uninstall --yes pip
 RUN groupadd --system --gid 10001 copilot && useradd --system --uid 10001 --gid copilot --home /app copilot
 COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=deps /usr/local/bin /usr/local/bin
@@ -39,6 +41,10 @@ FROM backend AS dev
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
 FROM backend AS runtime
+# pip vendors setuptools; dependency installation is complete in the build stage.
+USER root
+RUN python -m pip uninstall --yes pip
+USER 10001:10001
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
   CMD ["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).status == 200 else 1)"]
 # API (default). Workers override the command, e.g.:
