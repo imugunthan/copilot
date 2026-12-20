@@ -171,15 +171,23 @@
       "file": "plan/tasks/phase-0-setup/P0-DEV-02-add-the-makefile-and-the-seed-command-stub.feature"
     },
     "P0-DEV-03": {
-      "status": "todo",
-      "agent": null,
-      "started_at": null,
-      "completed_at": null,
-      "commit": null,
+      "status": "done",
+      "agent": "codex",
+      "started_at": "2026-12-20T09:42:02+00:00",
+      "completed_at": "2026-12-20T09:43:22+00:00",
+      "commit": "9d7f25afa0092b094ec17d634cbdab83d9c00b02",
       "pr": null,
-      "tests": null,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
       "blocked_reason": null,
-      "notes": [],
+      "notes": [
+        {
+          "at": "2026-12-20T09:43:22+00:00",
+          "text": "Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred."
+        }
+      ],
       "title": "Create the empty Alembic baseline with the three extensions",
       "phase": 0,
       "module": "dev-env",
@@ -4259,7 +4267,23 @@
       "to": "done",
       "agent": "codex",
       "note": "All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred."
+    },
+    {
+      "at": "2026-12-20T09:42:02+00:00",
+      "task": "P0-DEV-03",
+      "from": "todo",
+      "to": "in_progress",
+      "agent": "codex",
+      "note": null
+    },
+    {
+      "at": "2026-12-20T09:43:22+00:00",
+      "task": "P0-DEV-03",
+      "from": "in_progress",
+      "to": "done",
+      "agent": "codex",
+      "note": "Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred."
     }
   ],
-  "updated_at": "2026-12-20T09:37:43+00:00"
+  "updated_at": "2026-12-20T09:43:22+00:00"
 }

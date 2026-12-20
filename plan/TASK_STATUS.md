@@ -1,14 +1,14 @@
 # Engineering Co-Pilot · Task status
 
-Generated from `plan/task-status.json` at 2026-12-20T09:37:43+00:00. Do not edit by hand; run `task_status.py report`.
+Generated from `plan/task-status.json` at 2026-12-20T09:43:22+00:00. Do not edit by hand; run `task_status.py report`.
 
-**6 of 183 tasks done (3%).** 177 todo, 0 in progress, 0 blocked, 6 done.
+**7 of 183 tasks done (3%).** 176 todo, 0 in progress, 0 blocked, 7 done.
 
 ## Phases
 
 | Phase | Name | Done | In progress | Blocked | To do | Gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | 6 / 12 | 0 | 0 | 6 | open |
+| 0 | Setup | 7 / 12 | 0 | 0 | 5 | open |
 | 1 | Foundation | 0 / 38 | 0 | 0 | 38 | open |
 | 2 | Inputs and Product Definition | 0 / 44 | 0 | 0 | 44 | open |
 | 3 | Prototype and Spec Pack | 0 / 27 | 0 | 0 | 27 | open |
@@ -28,13 +28,13 @@ Generated from `plan/task-status.json` at 2026-12-20T09:37:43+00:00. Do not edit
 | P0-CI-04 | Add the Postman generator and the integration job wiring | infra | todo | P0-CI-02, P0-DEV-01 |  |
 | P0-CI-05 | Add the deploy scripts and lint the deploy workflow | infra | todo | P0-CI-01, P0-CI-03 |  |
 
-### dev-env (2 / 3)
+### dev-env (3 / 3)
 
 | Task | Title | Area | Status | Depends on | Updated |
 | --- | --- | --- | --- | --- | --- |
 | P0-DEV-01 | Bring the docker compose stack up healthy | infra | done | P0-REPO-03, P0-REPO-04 | 2026-12-20 08:59 |
 | P0-DEV-02 | Add the Makefile and the seed command stub | infra | done | P0-DEV-01 | 2026-12-20 09:37 |
-| P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | todo | P0-REPO-03 |  |
+| P0-DEV-03 | Create the empty Alembic baseline with the three extensions | data | done | P0-REPO-03 | 2026-12-20 09:43 |
 
 ### repo (4 / 4)
 
@@ -402,6 +402,8 @@ Generated from `plan/task-status.json` at 2026-12-20T09:37:43+00:00. Do not edit
 
 | When (UTC) | Task | Change | By | Note |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 09:43 | P0-DEV-03 | in_progress → done | codex | Verified upgrade, downgrade, re-upgrade on Compose PostgreSQL 16 and left 0001_baseline applied. Verified extensions, UUIDv7 time order, trigger functions, RLS template, and restricted app role. Cluster-wide role persists across database-local downgrades. Remote and PR deferred. |
+| 2026-12-20 09:42 | P0-DEV-03 | todo → in_progress | codex |  |
 | 2026-12-20 09:37 | P0-DEV-02 | in_progress → done | codex | All four acceptance scenarios passed. make seed twice, migrate, test-api, and test-web verified against the running Compose stack. Postman generator and Playwright journeys are later tasks. PR and merge deferred. |
 | 2026-12-20 09:36 | P0-DEV-02 | todo → in_progress | codex |  |
 | 2026-12-20 08:59 | P0-DEV-01 | in_progress → done | codex | Local Compose startup, three MinIO buckets, fake-provider defaults, missing DATABASE_URL, and disposable volume reset verified. Default copilot stack running. PR and merge deferred. |
@@ -415,5 +417,3 @@ Generated from `plan/task-status.json` at 2026-12-20T09:37:43+00:00. Do not edit
 | 2026-12-18 10:03 | P0-REPO-02 | in_progress → done | codex | Locally complete on the scaffold branch stack. PR review and merge deferred by request. |
 | 2026-12-18 10:03 | P0-REPO-02 | todo → in_progress | codex |  |
 | 2026-12-18 10:03 | P0-REPO-01 | in_progress → done | codex | Locally complete. Remote, PR review, merge, and hosted branch protection deferred by request. |
-| 2026-12-18 09:59 | P0-REPO-01 | todo → in_progress | codex |  |
-| 2026-12-18 09:58 |  |  → plan synced to version 2 |  | 0 tasks added |
